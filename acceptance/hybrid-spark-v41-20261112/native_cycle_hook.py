@@ -105,9 +105,16 @@ def install(sglang_source, receipt):
 
 def load_cycles(directory, row, max_draft):
     path = cycle_path(directory, row["request_id"])
-    record = json.loads(path.read_text())
     prompt_tokens = len(row["input_ids"])
     meta = row["meta_info"]
+    if meta.get("spec_verify_ct") == 0 and type(meta["spec_verify_ct"]) is int:
+        if (row["completion_tokens"] != 1 or len(row["output_ids"]) != 1
+                or meta.get("spec_num_correct_drafts", 0) != 0 or path.exists()):
+            raise ValueError("invalid prefill-only native response")
+        return dict(request_id=row["request_id"], sample_id=row["sample_id"], source=None,
+                    observation="response attests one prefill output token and zero verify cycles",
+                    prefill_tokens=1, cycles=[])
+    record = json.loads(path.read_text())
     if (record["schema_version"] != 1 or record["request_id"] != row["request_id"]
             or record["prompt_tokens"] != prompt_tokens):
         raise ValueError("native observation request identity mismatch")

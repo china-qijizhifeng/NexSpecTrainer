@@ -38,10 +38,14 @@ def serving_terms(meta, completion_tokens, grouped):
     if grouped:
         raise ValueError("dynamic ctx bins require spec_verify_cycles telemetry; request-level AL is insufficient")
     verifies = meta.get("spec_verify_ct")
-    if type(verifies) is not int or verifies <= 0:
-        raise ValueError("missing positive spec_verify_ct; cannot measure AL")
+    if type(verifies) is not int or verifies < 0:
+        raise ValueError("missing non-negative spec_verify_ct; cannot measure AL")
     if type(completion_tokens) is not int or completion_tokens <= 0:
         raise ValueError("missing positive completion_tokens")
+    if verifies == 0:
+        if completion_tokens != 1:
+            raise ValueError("zero verify cycles require exactly one prefill output token")
+        return []  # Prefill-only responses have no AL denominator.
     return [(None, completion_tokens, verifies)]
 
 
@@ -176,6 +180,14 @@ def run_serving(spec, attempt):
         result["complete"] = True
     finally:
         result.update(request_count=len(receipts), **totals.result())
+        if "al" in spec.metrics:
+            prefill_only = [row for row in receipts if not row["verify_rows"]]
+            result["al_population"] = {
+                "verified_requests": len(receipts) - len(prefill_only),
+                "prefill_only_requests": len(prefill_only),
+                "prefill_only_output_tokens": sum(row["completion_tokens"] for row in prefill_only),
+                "scope": "AL excludes requests completed by prefill; performance and receipts include every request",
+            }
         result["sampling"] = {"temperature": serving.temperature, "top_p": serving.top_p,
                               "max_new_tokens": serving.max_new_tokens, "seed": spec.seed,
                               "concurrency": serving.concurrency, "protocol": serving.protocol,

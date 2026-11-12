@@ -145,6 +145,10 @@ strict three-way greedy output equality remains a separate gate. This serving
 pilot measures acceptance and end-to-end request performance, not SWE task
 success. Its short-suite calibrator is unchanged. The earlier synthetic 64K
 allocation was cancelled before model evaluation.
+Two frozen prefixes precede a recorded EOS. If serving also finishes during
+prefill, these requests remain in performance and equality checks, while AL is
+computed only for requests with observed verify cycles. The result records this
+population explicitly; a zero-cycle request has null individual AL.
 
 Serving-only evals freeze prompts and record an external checkpoint metadata
 identity (config/index content hashes and weight-file size/mtime inventory).

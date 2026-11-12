@@ -37,6 +37,8 @@ def main():
         else acceptance.prepare_prompts(model, folder, encode=fake_encode))
     lengths = sorted({len(row["input_ids"]) for row in prompts})
     count = len(prompts)
+    prefill_ids = ({row["id"] for row in json.loads(args.dataset_manifest.read_text())["samples"]
+                   if row["reference_next_tokens"][0] == 1} if args.prompts else set())
     if not args.prompts:
         assert count == 12 and lengths == [65535, 65536, 65537]
     seen = []
@@ -67,7 +69,11 @@ def main():
             assert "sampling_seed" in body["sampling_params"] and "seed" not in body["sampling_params"]
             seen.append(dict(rid=body["rid"], input_tokens=len(body["input_ids"]),
                              sampling=body["sampling_params"]))
-            self.respond(dict(output_ids=[13, 14, 15, 1], meta_info=dict(completion_tokens=4, spec_verify_ct=1)))
+            prefill_only = any(row["id"] in prefill_ids and row["input_ids"] == body["input_ids"]
+                               for row in prompts)
+            self.respond(dict(output_ids=[1] if prefill_only else [13, 14, 15, 1],
+                meta_info=dict(completion_tokens=1 if prefill_only else 4,
+                               spec_verify_ct=0 if prefill_only else 1, spec_num_correct_drafts=0)))
 
     server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
     thread = threading.Thread(target=server.serve_forever, daemon=True)
@@ -89,7 +95,18 @@ def main():
             rows = list(map(json.loads, (attempt / "requests.jsonl").read_text().splitlines()))
             assert len(rows) == result["stages"]["serving"]["request_count"] == count
             assert {row["sample_id"]: row["input_ids"] for row in rows} == {row["id"]: row["input_ids"] for row in prompts}
-            run_receipts[variant] = dict(id=status["id"], state=status["state"], measured_requests=len(rows))
+            zero_rows = [row for row in rows if row["sample_id"] in prefill_ids]
+            for row in zero_rows:
+                observed = acceptance.load_cycles(folder / "fixture-no-decode", row, 15)
+                assert observed["cycles"] == [] and observed["prefill_tokens"] == 1
+            stage = result["stages"]["serving"]
+            assert stage["performance"]["completion_tokens"] == 4 * (count - len(prefill_ids)) + len(prefill_ids)
+            if variant != "target":
+                assert stage["overall"]["al"] == dict(value=4.0,
+                    numerator=4.0 * (count - len(prefill_ids)), denominator=float(count - len(prefill_ids)))
+                assert stage["al_population"]["prefill_only_requests"] == len(prefill_ids)
+            run_receipts[variant] = dict(id=status["id"], state=status["state"], measured_requests=len(rows),
+                                        prefill_only_requests=len(zero_rows))
     finally:
         server.shutdown()
         server.server_close()
@@ -112,6 +129,7 @@ def main():
         measured_per_variant=count, warmup_per_variant=1, input_lengths=lengths,
         prompts_sha256=acceptance.sha(folder / "measured-prompts.jsonl"),
         input_source="frozen DeNovoSWE validation" if args.prompts else "synthetic encoding fixture",
+        prefill_only_requests_per_variant=len(prefill_ids),
         max_input_output_tokens=max(lengths) + acceptance.MAX_NEW_TOKENS,
         server_context_length=acceptance.CONTEXT_LENGTH, corrupt_context_rejected=rejected)
     acceptance.write(folder / "summary.json", receipt)

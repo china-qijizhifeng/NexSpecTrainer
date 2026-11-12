@@ -1,0 +1,38 @@
+{
+  "passed": true,
+  "scope": "Exercise the 64K harness through real detached nsp Runs and local HTTP.\n\nThis is a transport fixture with synthetic model outputs. Inputs are either\nsynthetic or frozen, officially encoded DeNovoSWE prefixes. Real model\nacceptance is performed separately on YiCloud.\n",
+  "nsp_runs": {
+    "target": {
+      "id": "ev_5d70bdd3098348d1b1257be5",
+      "state": "succeeded",
+      "measured_requests": 16,
+      "prefill_only_requests": 2
+    },
+    "dspark": {
+      "id": "ev_1d4997221d1c48b19accd11d",
+      "state": "succeeded",
+      "measured_requests": 16,
+      "prefill_only_requests": 2
+    },
+    "hybrid": {
+      "id": "ev_01c260f02246407c8683484b",
+      "state": "succeeded",
+      "measured_requests": 16,
+      "prefill_only_requests": 2
+    }
+  },
+  "total_http_requests": 51,
+  "measured_per_variant": 16,
+  "warmup_per_variant": 1,
+  "input_lengths": [
+    65494,
+    65522,
+    65536
+  ],
+  "prompts_sha256": "32eec7bd5b1cd419a036c3dbcccafb831602fed1a5c680f112d5859c7c7ae1e0",
+  "input_source": "frozen DeNovoSWE validation",
+  "prefill_only_requests_per_variant": 2,
+  "max_input_output_tokens": 66048,
+  "server_context_length": 69632,
+  "corrupt_context_rejected": true
+}

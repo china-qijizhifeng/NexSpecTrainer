@@ -198,6 +198,12 @@ This includes actual emitted correction/bonus tokens after EOS/budget truncation
 `1 + accepted_draft/verify` can differ and is not substituted. Missing counters,
 HTTP errors and mismatched server identity fail the stage, preserving receipts.
 
+An ungrouped serving response with `spec_verify_ct: 0` and exactly one output
+token completed during prefill. It remains in performance, equality checks and
+request receipts. It has no AL denominator and is excluded from the AL
+population, reported explicitly in `al_population`. A run containing only these
+responses has null AL. Multiple output tokens with zero verifies are rejected.
+
 Dynamic ctx bins require this additional response telemetry:
 
 ```json

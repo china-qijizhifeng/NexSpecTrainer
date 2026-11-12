@@ -227,12 +227,16 @@ def summarize_cycles(observed, prompts):
     requests_summary = []
     for row in observed:
         entry = groups.setdefault(suites[row["sample_id"]], dict(requests=0, cycles=0, output_tokens=0,
+            prefill_only_requests=0, prefill_only_output_tokens=0,
             verify_committed_tokens=0, maximum_commit=0, ctx_min=None, ctx_max=None))
         entry["requests"] += 1
         entry["cycles"] += len(row["cycles"])
         emitted = sum(c["committed_output_tokens"] for c in row["cycles"])
         entry["verify_committed_tokens"] += emitted
         entry["output_tokens"] += row["prefill_tokens"] + emitted
+        if not row["cycles"]:
+            entry["prefill_only_requests"] += 1
+            entry["prefill_only_output_tokens"] += row["prefill_tokens"]
         expected_ctx = lengths[row["sample_id"]] + row["prefill_tokens"]
         for index, cycle in enumerate(row["cycles"]):
             ctx = cycle["ctx_len"]
@@ -255,12 +259,13 @@ def summarize_cycles(observed, prompts):
             mean_verify_commit=emitted / count if count else None,
             maximum_commit=max((cycle["committed_output_tokens"] for cycle in row["cycles"]), default=0)))
     for entry in groups.values():
-        entry["al"] = entry["output_tokens"] / entry["cycles"] if entry["cycles"] else None
+        entry["al"] = ((entry["output_tokens"] - entry["prefill_only_output_tokens"]) / entry["cycles"]
+                       if entry["cycles"] else None)
         entry["mean_verify_commit"] = entry["verify_committed_tokens"] / entry["cycles"] if entry["cycles"] else None
     return dict(suites=groups, total_cycles=sum(x["cycles"] for x in groups.values()),
         requests=requests_summary,
         long_commits_followed_by_decode=continued,
-        scope="actual context per verify cycle; AL includes initial prefill token, mean_verify_commit excludes it")
+        scope="actual context per verify cycle; AL includes initial prefill token of verified requests, excludes prefill-only requests; mean_verify_commit excludes prefill tokens")
 
 
 def main():

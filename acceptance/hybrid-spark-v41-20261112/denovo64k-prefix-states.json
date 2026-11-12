@@ -1,0 +1,102 @@
+{
+  "prompts_sha256": "32eec7bd5b1cd419a036c3dbcccafb831602fed1a5c680f112d5859c7c7ae1e0",
+  "classification": "token-state after the most recent Assistant header; diagnostic only, did not influence selection",
+  "samples": [
+    {
+      "id": "denovo-3d92a40db805bcd98e10b93a-prefix-65536",
+      "input_tokens": 65536,
+      "assistant_header_offset": 62630,
+      "continuation_state": "post-reasoning-with-dsml"
+    },
+    {
+      "id": "denovo-b7922d72d397549a0b9c0684-prefix-65494",
+      "input_tokens": 65494,
+      "assistant_header_offset": 65255,
+      "continuation_state": "post-reasoning-with-dsml"
+    },
+    {
+      "id": "denovo-d3f036044dbe1e1e2e3333f3-prefix-65536",
+      "input_tokens": 65536,
+      "assistant_header_offset": 61401,
+      "continuation_state": "reasoning"
+    },
+    {
+      "id": "denovo-d18b39ff0d1b8b6786aefa9b-prefix-65536",
+      "input_tokens": 65536,
+      "assistant_header_offset": 62552,
+      "continuation_state": "post-reasoning-with-dsml"
+    },
+    {
+      "id": "denovo-aaed8b011ec055206c02c02e-prefix-65536",
+      "input_tokens": 65536,
+      "assistant_header_offset": 64470,
+      "continuation_state": "reasoning"
+    },
+    {
+      "id": "denovo-9f3e4d043ada559eb4bd7932-prefix-65536",
+      "input_tokens": 65536,
+      "assistant_header_offset": 65505,
+      "continuation_state": "reasoning"
+    },
+    {
+      "id": "denovo-e38565c488931794a45b8f9e-prefix-65536",
+      "input_tokens": 65536,
+      "assistant_header_offset": 63379,
+      "continuation_state": "reasoning"
+    },
+    {
+      "id": "denovo-41153e2e89a4456c79517dd5-prefix-65536",
+      "input_tokens": 65536,
+      "assistant_header_offset": 64458,
+      "continuation_state": "post-reasoning-or-content"
+    },
+    {
+      "id": "denovo-ceea581165389f620fb89626-prefix-65536",
+      "input_tokens": 65536,
+      "assistant_header_offset": 65500,
+      "continuation_state": "reasoning"
+    },
+    {
+      "id": "denovo-d39830ad81d8c5f76c44b63d-prefix-65522",
+      "input_tokens": 65522,
+      "assistant_header_offset": 64642,
+      "continuation_state": "post-reasoning-or-content"
+    },
+    {
+      "id": "denovo-6b1f7b35bedd17b4f9775bf6-prefix-65536",
+      "input_tokens": 65536,
+      "assistant_header_offset": 65179,
+      "continuation_state": "post-reasoning-or-content"
+    },
+    {
+      "id": "denovo-20740c7f2c0f241deb0ee965-prefix-65536",
+      "input_tokens": 65536,
+      "assistant_header_offset": 59781,
+      "continuation_state": "reasoning"
+    },
+    {
+      "id": "denovo-d71fbfb145a0acf001a20716-prefix-65536",
+      "input_tokens": 65536,
+      "assistant_header_offset": 64812,
+      "continuation_state": "post-reasoning-with-dsml"
+    },
+    {
+      "id": "denovo-91b22fd200a227a27718b472-prefix-65536",
+      "input_tokens": 65536,
+      "assistant_header_offset": 64716,
+      "continuation_state": "reasoning"
+    },
+    {
+      "id": "denovo-d4ed0b2942e72478f6eafd0f-prefix-65536",
+      "input_tokens": 65536,
+      "assistant_header_offset": 64539,
+      "continuation_state": "post-reasoning-with-dsml"
+    },
+    {
+      "id": "denovo-7896e204180ee7544d88c76f-prefix-65536",
+      "input_tokens": 65536,
+      "assistant_header_offset": 63304,
+      "continuation_state": "post-reasoning-with-dsml"
+    }
+  ]
+}

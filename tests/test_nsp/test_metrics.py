@@ -48,3 +48,12 @@ def test_cycle_telemetry_is_exact_and_duplicate_cycles_rejected():
         serving_terms({"spec_verify_cycles": cycles}, 5, True)
     with pytest.raises(ValueError, match="duplicate"):
         serving_terms({"spec_verify_cycles": [cycles[0], cycles[0]]}, 6, True)
+
+
+def test_prefill_only_response_has_no_al_denominator():
+    assert serving_terms({"spec_verify_ct": 0}, 1, False) == []
+    with pytest.raises(ValueError, match="exactly one prefill"):
+        serving_terms({"spec_verify_ct": 0}, 2, False)
+    for count in (False, -1, None):
+        with pytest.raises(ValueError, match="spec_verify_ct"):
+            serving_terms({"spec_verify_ct": count}, 1, False)
