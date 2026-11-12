@@ -178,6 +178,23 @@ No active resources remain. Exact request outputs, cycles, independent pooled
 analysis and terminal receipts are preserved under
 `acceptance/hybrid-spark-v41-20261112/denovo64k-r1-*`.
 
+The context sweep uses `prepare_denovo_prompts.py --cohort-manifest` with that
+same frozen set of sixteen validation trajectories. It selects one original
+prefix per trajectory per 8192-token interval from 0–8K through 64–72K, nearest
+the interval midpoint (64K for the final interval). Eligible continuations have
+at least 128 recorded supervised assistant tokens remaining. The 512-token
+generation budget stays within the interval and the 69632-token server context.
+No other instance replaces a missing continuation. The frozen sweep contains
+121 requests, with per-bin counts 2/9/15/16/16/16/16/16/15 and 23 documented
+exclusions. Early bins therefore represent fewer trajectories.
+
+`analyze_denovo_results.py` pools each native verify cycle by its actual starting
+context in 8K intervals. Initial prefill output is attributed to the first
+verify cycle's interval; prefill-only requests remain outside AL. Empty bins
+retain null AL, and counts sum back to the overall native and HTTP receipts.
+Per-bin performance uses total output tokens divided by the sum of observed
+HTTP request durations at concurrency one, including prefill.
+
 Serving-only evals freeze prompts and record an external checkpoint metadata
 identity (config/index content hashes and weight-file size/mtime inventory).
 They do not copy the server's large model directory. This inventory is not a

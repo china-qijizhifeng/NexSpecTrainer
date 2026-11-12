@@ -6,6 +6,7 @@ from collections import Counter, defaultdict
 import hashlib
 import json
 from pathlib import Path
+import statistics
 import sys
 
 
@@ -18,6 +19,65 @@ def token_sha(ids):
     if sys.byteorder != "little":
         packed.byteswap()
     return hashlib.sha256(packed.tobytes()).hexdigest()
+
+
+def context_bin_report(folder, inputs, outputs, width=8192):
+    """Pool native cycles at their actual start context, keeping empty bins."""
+    if width <= 0:
+        raise ValueError("context bin width must be positive")
+    bins = []
+    highest = max(len(row["input_ids"]) + row["completion_tokens"]
+                  for rows in outputs.values() for row in rows.values())
+    for lower in range(0, (highest // width + 1) * width, width):
+        variants = {}
+        for variant, rows in outputs.items():
+            selected = [row for row in rows.values() if lower <= len(row["input_ids"]) + 1 < lower + width]
+            latencies = [row["duration_seconds"] for row in selected]
+            tokens = sum(row["completion_tokens"] for row in selected)
+            variants[variant] = dict(requests=len(selected), output_tokens=tokens,
+                request_http_seconds=sum(latencies),
+                output_tokens_per_http_second=tokens / sum(latencies) if latencies else None,
+                request_latency_p50_seconds=statistics.median(latencies) if latencies else None)
+        bins.append(dict(lower=lower, upper=lower + width, variants=variants))
+    for variant in ("dspark", "hybrid"):
+        observed = read(folder / variant / "observed-measured-cycles.json")
+        counters = [dict(verify_cycles=0, verify_committed_tokens=0, initial_prefill_tokens=0,
+            prefill_only_requests=0, long_commits=0, maximum_commit=0, ctx_min=None, ctx_max=None) for _ in bins]
+        for row in observed:
+            receipt = outputs[variant][row["sample_id"]]
+            declared = next(item["provenance"].get("ctx_bin") for item in inputs["samples"] if item["id"] == row["sample_id"])
+            first_bin = (len(receipt["input_ids"]) + row["prefill_tokens"]) // width
+            if not row["cycles"]:
+                counters[first_bin]["prefill_only_requests"] += 1
+                continue
+            counters[first_bin]["initial_prefill_tokens"] += row["prefill_tokens"]
+            for cycle in row["cycles"]:
+                ctx, committed = cycle["ctx_len"], cycle["committed_output_tokens"]
+                if declared and not declared["lower"] <= ctx < declared["upper"]:
+                    raise ValueError("observed verify context escaped its frozen 8K bin")
+                counter = counters[ctx // width]
+                counter["verify_cycles"] += 1
+                counter["verify_committed_tokens"] += committed
+                counter["long_commits"] += int(committed > 6)
+                counter["maximum_commit"] = max(counter["maximum_commit"], committed)
+                counter["ctx_min"] = ctx if counter["ctx_min"] is None else min(counter["ctx_min"], ctx)
+                counter["ctx_max"] = ctx if counter["ctx_max"] is None else max(counter["ctx_max"], ctx)
+        for entry, counter in zip(bins, counters, strict=True):
+            count = counter["verify_cycles"]
+            numerator = counter["verify_committed_tokens"] + counter["initial_prefill_tokens"]
+            entry["variants"][variant].update(counter,
+                al=dict(numerator=numerator, denominator=count, value=numerator / count if count else None),
+                mean_verify_commit=counter["verify_committed_tokens"] / count if count else None)
+    for entry in bins:
+        ids = [sample_id for sample_id, row in outputs["target"].items()
+               if entry["lower"] <= len(row["input_ids"]) + 1 < entry["upper"]]
+        entry["equal_requests"] = {first + "-vs-" + second: sum(
+            outputs[first][sample_id]["output_ids"] == outputs[second][sample_id]["output_ids"] for sample_id in ids)
+            for first, second in (("target", "dspark"), ("target", "hybrid"), ("dspark", "hybrid"))}
+    return dict(width=width, intervals="lower inclusive, upper exclusive; K=1024 tokens",
+        al_definition="committed verify output plus initial prefill token of verified requests / verify cycles; prefill assigned to first cycle's actual bin; prefill-only excluded",
+        performance_definition="output tokens / sum of nonstreaming HTTP request durations in each bin; includes prefill; no TTFT/TPOT",
+        bins=bins)
 
 
 def summarize(folder):
@@ -75,7 +135,7 @@ def summarize(folder):
                     previous += tokens
                     hist[tokens] += 1
                     contexts.append(ctx)
-                    upper = next(edge for edge in (4096, 8192, 16384, 32768, 65536, 131072, sys.maxsize) if ctx < edge)
+                    upper = (ctx // 8192 + 1) * 8192
                     bins[upper][0] += tokens
                     bins[upper][1] += 1
                     if tokens > 6 and index + 1 < len(cycles) and cycles[index + 1]["committed_output_tokens"] > 0:
@@ -116,8 +176,9 @@ def summarize(folder):
     return dict(gate_passed=summary["passed"], error=summary.get("error"),
         prompts_sha256=inputs["prompts_sha256"], dataset=inputs["dataset"],
         dataset_revision=inputs["dataset_revision"], variants=variants, comparisons=comparisons,
+        context_bins_8k=context_bin_report(folder, inputs, outputs),
         all_variants_same_allocation=summary["all_variants_same_allocation"],
-        claim_limit="16 fixed validation continuations near 64K; unchanged short-suite calibrator; performance includes prefill and all requests; AL excludes prefill-only requests; no SWE task-success measurement")
+        claim_limit=inputs["scope"] + "; unchanged short-suite calibrator; performance includes prefill and all requests; AL excludes prefill-only requests")
 
 
 def main():

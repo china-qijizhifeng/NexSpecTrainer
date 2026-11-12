@@ -1,0 +1,1785 @@
+{
+  "gate_passed": false,
+  "error": {
+    "type": "RuntimeError",
+    "message": "64K strict T=0 output equality failed; original receipts retained"
+  },
+  "prompts_sha256": "32eec7bd5b1cd419a036c3dbcccafb831602fed1a5c680f112d5859c7c7ae1e0",
+  "dataset": "wjn922-01/denovoswe-distill2767-deepseek-v4.1-flash-rollout8-instance720-trajectories4676",
+  "dataset_revision": "a9c33019adbcd00c93e4fdd47c9dc3e4b851d35f",
+  "variants": {
+    "target": {
+      "nsp_run": "ev_defbf9b68fe648dd9ee93bdc",
+      "source_commit": "f338f2107391f52393474c4605bc009a2ae12d02",
+      "requests": 16,
+      "output_tokens": 5674,
+      "performance": {
+        "wall_seconds": 127.34513298422098,
+        "completion_tokens": 5674,
+        "output_tokens_per_second": 44.55608052726327,
+        "request_latency_p50_seconds": 8.53963394742459,
+        "request_latency_p95_seconds": 9.194267334416509,
+        "timing_scope": "nonstreaming HTTP end-to-end; excludes warmup"
+      },
+      "input_tokens_min": 65494,
+      "input_tokens_max": 65536
+    },
+    "dspark": {
+      "nsp_run": "ev_6601a6b8322c4de6b9141391",
+      "source_commit": "f338f2107391f52393474c4605bc009a2ae12d02",
+      "requests": 16,
+      "output_tokens": 5600,
+      "performance": {
+        "wall_seconds": 101.04383135028183,
+        "completion_tokens": 5600,
+        "output_tokens_per_second": 55.42149308043217,
+        "request_latency_p50_seconds": 6.380330367945135,
+        "request_latency_p95_seconds": 7.04823337122798,
+        "timing_scope": "nonstreaming HTTP end-to-end; excludes warmup"
+      },
+      "input_tokens_min": 65494,
+      "input_tokens_max": 65536,
+      "al": {
+        "value": 4.193258426966292,
+        "numerator": 5598.0,
+        "denominator": 1335.0
+      },
+      "verified_requests": 14,
+      "prefill_only_requests": 2,
+      "verify_committed_tokens": 5584,
+      "mean_verify_commit": 4.182771535580525,
+      "maximum_commit": 6,
+      "commit_histogram": {
+        "1": 157,
+        "2": 185,
+        "3": 171,
+        "4": 125,
+        "5": 138,
+        "6": 559
+      },
+      "commits_over_six": 0,
+      "long_commits_followed_by_decode": 0,
+      "observed_ctx_min": 65537,
+      "observed_ctx_max": 66047,
+      "context_bins": [
+        {
+          "upper_exclusive": 73728,
+          "verify_cycles": 1335,
+          "committed_tokens": 5584,
+          "mean_verify_commit": 4.182771535580525
+        }
+      ],
+      "requests_summary": [
+        {
+          "sample_id": "denovo-3d92a40db805bcd98e10b93a-prefix-65536",
+          "input_tokens": 65536,
+          "output_tokens": 392,
+          "verify_cycles": 73,
+          "al": 5.36986301369863,
+          "latency_seconds": 6.162162315100431
+        },
+        {
+          "sample_id": "denovo-b7922d72d397549a0b9c0684-prefix-65494",
+          "input_tokens": 65494,
+          "output_tokens": 1,
+          "verify_cycles": 0,
+          "al": null,
+          "latency_seconds": 5.3599704671651125
+        },
+        {
+          "sample_id": "denovo-d3f036044dbe1e1e2e3333f3-prefix-65536",
+          "input_tokens": 65536,
+          "output_tokens": 225,
+          "verify_cycles": 50,
+          "al": 4.5,
+          "latency_seconds": 5.911903968080878
+        },
+        {
+          "sample_id": "denovo-d18b39ff0d1b8b6786aefa9b-prefix-65536",
+          "input_tokens": 65536,
+          "output_tokens": 512,
+          "verify_cycles": 100,
+          "al": 5.12,
+          "latency_seconds": 6.498743534088135
+        },
+        {
+          "sample_id": "denovo-aaed8b011ec055206c02c02e-prefix-65536",
+          "input_tokens": 65536,
+          "output_tokens": 512,
+          "verify_cycles": 133,
+          "al": 3.8496240601503757,
+          "latency_seconds": 6.8667112197726965
+        },
+        {
+          "sample_id": "denovo-9f3e4d043ada559eb4bd7932-prefix-65536",
+          "input_tokens": 65536,
+          "output_tokens": 499,
+          "verify_cycles": 101,
+          "al": 4.9405940594059405,
+          "latency_seconds": 6.491086004301906
+        },
+        {
+          "sample_id": "denovo-e38565c488931794a45b8f9e-prefix-65536",
+          "input_tokens": 65536,
+          "output_tokens": 512,
+          "verify_cycles": 148,
+          "al": 3.4594594594594597,
+          "latency_seconds": 7.04823337122798
+        },
+        {
+          "sample_id": "denovo-41153e2e89a4456c79517dd5-prefix-65536",
+          "input_tokens": 65536,
+          "output_tokens": 173,
+          "verify_cycles": 49,
+          "al": 3.5306122448979593,
+          "latency_seconds": 5.91718459688127
+        },
+        {
+          "sample_id": "denovo-ceea581165389f620fb89626-prefix-65536",
+          "input_tokens": 65536,
+          "output_tokens": 512,
+          "verify_cycles": 140,
+          "al": 3.657142857142857,
+          "latency_seconds": 6.979979926720262
+        },
+        {
+          "sample_id": "denovo-d39830ad81d8c5f76c44b63d-prefix-65522",
+          "input_tokens": 65522,
+          "output_tokens": 1,
+          "verify_cycles": 0,
+          "al": null,
+          "latency_seconds": 5.351286396384239
+        },
+        {
+          "sample_id": "denovo-6b1f7b35bedd17b4f9775bf6-prefix-65536",
+          "input_tokens": 65536,
+          "output_tokens": 295,
+          "verify_cycles": 80,
+          "al": 3.6875,
+          "latency_seconds": 6.269574731588364
+        },
+        {
+          "sample_id": "denovo-20740c7f2c0f241deb0ee965-prefix-65536",
+          "input_tokens": 65536,
+          "output_tokens": 512,
+          "verify_cycles": 143,
+          "al": 3.5804195804195804,
+          "latency_seconds": 6.9947509765625
+        },
+        {
+          "sample_id": "denovo-d71fbfb145a0acf001a20716-prefix-65536",
+          "input_tokens": 65536,
+          "output_tokens": 319,
+          "verify_cycles": 56,
+          "al": 5.696428571428571,
+          "latency_seconds": 5.991184934973717
+        },
+        {
+          "sample_id": "denovo-91b22fd200a227a27718b472-prefix-65536",
+          "input_tokens": 65536,
+          "output_tokens": 512,
+          "verify_cycles": 142,
+          "al": 3.6056338028169015,
+          "latency_seconds": 6.981215300038457
+        },
+        {
+          "sample_id": "denovo-d4ed0b2942e72478f6eafd0f-prefix-65536",
+          "input_tokens": 65536,
+          "output_tokens": 111,
+          "verify_cycles": 19,
+          "al": 5.842105263157895,
+          "latency_seconds": 5.5600911639630795
+        },
+        {
+          "sample_id": "denovo-7896e204180ee7544d88c76f-prefix-65536",
+          "input_tokens": 65536,
+          "output_tokens": 512,
+          "verify_cycles": 101,
+          "al": 5.069306930693069,
+          "latency_seconds": 6.620033508166671
+        }
+      ]
+    },
+    "hybrid": {
+      "nsp_run": "ev_ad33ff1bc00d4c8786ce3437",
+      "source_commit": "f338f2107391f52393474c4605bc009a2ae12d02",
+      "requests": 16,
+      "output_tokens": 5633,
+      "performance": {
+        "wall_seconds": 103.33168402314186,
+        "completion_tokens": 5633,
+        "output_tokens_per_second": 54.5137733237605,
+        "request_latency_p50_seconds": 6.526354960165918,
+        "request_latency_p95_seconds": 7.4268944300711155,
+        "timing_scope": "nonstreaming HTTP end-to-end; excludes warmup"
+      },
+      "input_tokens_min": 65494,
+      "input_tokens_max": 65536,
+      "al": {
+        "value": 4.308339709257843,
+        "numerator": 5631.0,
+        "denominator": 1307.0
+      },
+      "verified_requests": 14,
+      "prefill_only_requests": 2,
+      "verify_committed_tokens": 5617,
+      "mean_verify_commit": 4.297628156082632,
+      "maximum_commit": 16,
+      "commit_histogram": {
+        "1": 208,
+        "2": 215,
+        "3": 163,
+        "4": 138,
+        "5": 139,
+        "6": 363,
+        "7": 8,
+        "8": 9,
+        "9": 4,
+        "10": 4,
+        "11": 2,
+        "12": 2,
+        "13": 5,
+        "15": 2,
+        "16": 45
+      },
+      "commits_over_six": 81,
+      "long_commits_followed_by_decode": 77,
+      "observed_ctx_min": 65537,
+      "observed_ctx_max": 66047,
+      "context_bins": [
+        {
+          "upper_exclusive": 73728,
+          "verify_cycles": 1307,
+          "committed_tokens": 5617,
+          "mean_verify_commit": 4.297628156082632
+        }
+      ],
+      "requests_summary": [
+        {
+          "sample_id": "denovo-3d92a40db805bcd98e10b93a-prefix-65536",
+          "input_tokens": 65536,
+          "output_tokens": 392,
+          "verify_cycles": 59,
+          "al": 6.6440677966101696,
+          "latency_seconds": 6.136080469936132
+        },
+        {
+          "sample_id": "denovo-b7922d72d397549a0b9c0684-prefix-65494",
+          "input_tokens": 65494,
+          "output_tokens": 1,
+          "verify_cycles": 0,
+          "al": null,
+          "latency_seconds": 5.368838768452406
+        },
+        {
+          "sample_id": "denovo-d3f036044dbe1e1e2e3333f3-prefix-65536",
+          "input_tokens": 65536,
+          "output_tokens": 199,
+          "verify_cycles": 43,
+          "al": 4.627906976744186,
+          "latency_seconds": 5.927124472334981
+        },
+        {
+          "sample_id": "denovo-d18b39ff0d1b8b6786aefa9b-prefix-65536",
+          "input_tokens": 65536,
+          "output_tokens": 512,
+          "verify_cycles": 94,
+          "al": 5.446808510638298,
+          "latency_seconds": 6.619733851402998
+        },
+        {
+          "sample_id": "denovo-aaed8b011ec055206c02c02e-prefix-65536",
+          "input_tokens": 65536,
+          "output_tokens": 512,
+          "verify_cycles": 140,
+          "al": 3.657142857142857,
+          "latency_seconds": 7.247612863779068
+        },
+        {
+          "sample_id": "denovo-9f3e4d043ada559eb4bd7932-prefix-65536",
+          "input_tokens": 65536,
+          "output_tokens": 512,
+          "verify_cycles": 95,
+          "al": 5.389473684210526,
+          "latency_seconds": 6.630829272791743
+        },
+        {
+          "sample_id": "denovo-e38565c488931794a45b8f9e-prefix-65536",
+          "input_tokens": 65536,
+          "output_tokens": 512,
+          "verify_cycles": 152,
+          "al": 3.3684210526315788,
+          "latency_seconds": 7.384503975510597
+        },
+        {
+          "sample_id": "denovo-41153e2e89a4456c79517dd5-prefix-65536",
+          "input_tokens": 65536,
+          "output_tokens": 219,
+          "verify_cycles": 62,
+          "al": 3.532258064516129,
+          "latency_seconds": 6.206558616831899
+        },
+        {
+          "sample_id": "denovo-ceea581165389f620fb89626-prefix-65536",
+          "input_tokens": 65536,
+          "output_tokens": 512,
+          "verify_cycles": 148,
+          "al": 3.4594594594594597,
+          "latency_seconds": 7.3441874627023935
+        },
+        {
+          "sample_id": "denovo-d39830ad81d8c5f76c44b63d-prefix-65522",
+          "input_tokens": 65522,
+          "output_tokens": 1,
+          "verify_cycles": 0,
+          "al": null,
+          "latency_seconds": 5.354160184040666
+        },
+        {
+          "sample_id": "denovo-6b1f7b35bedd17b4f9775bf6-prefix-65536",
+          "input_tokens": 65536,
+          "output_tokens": 295,
+          "verify_cycles": 79,
+          "al": 3.7341772151898733,
+          "latency_seconds": 6.432976068928838
+        },
+        {
+          "sample_id": "denovo-20740c7f2c0f241deb0ee965-prefix-65536",
+          "input_tokens": 65536,
+          "output_tokens": 512,
+          "verify_cycles": 129,
+          "al": 3.9689922480620154,
+          "latency_seconds": 7.103432729840279
+        },
+        {
+          "sample_id": "denovo-d71fbfb145a0acf001a20716-prefix-65536",
+          "input_tokens": 65536,
+          "output_tokens": 319,
+          "verify_cycles": 34,
+          "al": 9.382352941176471,
+          "latency_seconds": 5.826671540737152
+        },
+        {
+          "sample_id": "denovo-91b22fd200a227a27718b472-prefix-65536",
+          "input_tokens": 65536,
+          "output_tokens": 512,
+          "verify_cycles": 155,
+          "al": 3.303225806451613,
+          "latency_seconds": 7.4268944300711155
+        },
+        {
+          "sample_id": "denovo-d4ed0b2942e72478f6eafd0f-prefix-65536",
+          "input_tokens": 65536,
+          "output_tokens": 111,
+          "verify_cycles": 14,
+          "al": 7.928571428571429,
+          "latency_seconds": 5.56173456273973
+        },
+        {
+          "sample_id": "denovo-7896e204180ee7544d88c76f-prefix-65536",
+          "input_tokens": 65536,
+          "output_tokens": 512,
+          "verify_cycles": 103,
+          "al": 4.970873786407767,
+          "latency_seconds": 6.720883430913091
+        }
+      ]
+    }
+  },
+  "comparisons": {
+    "target-vs-dspark": {
+      "equal_requests": 5,
+      "total_requests": 16,
+      "differences": [
+        {
+          "sample_id": "denovo-3d92a40db805bcd98e10b93a-prefix-65536",
+          "first_divergence": 154,
+          "baseline_tokens": [
+            3955,
+            775,
+            7617,
+            31,
+            4696,
+            11802,
+            1253,
+            1698
+          ],
+          "candidate_tokens": [
+            1760,
+            7617,
+            31,
+            4696,
+            11802,
+            1253,
+            1698,
+            27965
+          ],
+          "baseline_length": 393,
+          "candidate_length": 392
+        },
+        {
+          "sample_id": "denovo-d3f036044dbe1e1e2e3333f3-prefix-65536",
+          "first_divergence": 6,
+          "baseline_tokens": [
+            9963,
+            344,
+            8209,
+            339,
+            5718,
+            678,
+            1258,
+            436
+          ],
+          "candidate_tokens": [
+            834,
+            344,
+            8209,
+            339,
+            5718,
+            678,
+            1258,
+            436
+          ],
+          "baseline_length": 215,
+          "candidate_length": 225
+        },
+        {
+          "sample_id": "denovo-aaed8b011ec055206c02c02e-prefix-65536",
+          "first_divergence": 38,
+          "baseline_tokens": [
+            14,
+            38251,
+            2496,
+            344,
+            73615,
+            362,
+            270,
+            1975
+          ],
+          "candidate_tokens": [
+            294,
+            223,
+            20,
+            5486,
+            14,
+            38251,
+            2496,
+            344
+          ],
+          "baseline_length": 512,
+          "candidate_length": 512
+        },
+        {
+          "sample_id": "denovo-9f3e4d043ada559eb4bd7932-prefix-65536",
+          "first_divergence": 39,
+          "baseline_tokens": [
+            18,
+            201,
+            20759,
+            1289,
+            20,
+            41796,
+            343,
+            57452
+          ],
+          "candidate_tokens": [
+            504,
+            201,
+            20759,
+            1289,
+            20,
+            41796,
+            343,
+            57452
+          ],
+          "baseline_length": 483,
+          "candidate_length": 499
+        },
+        {
+          "sample_id": "denovo-e38565c488931794a45b8f9e-prefix-65536",
+          "first_divergence": 23,
+          "baseline_tokens": [
+            25324,
+            1613,
+            1119,
+            339,
+            39059,
+            14,
+            5300,
+            14
+          ],
+          "candidate_tokens": [
+            396,
+            270,
+            21418,
+            52332,
+            1613,
+            1119,
+            339,
+            39059
+          ],
+          "baseline_length": 512,
+          "candidate_length": 512
+        },
+        {
+          "sample_id": "denovo-41153e2e89a4456c79517dd5-prefix-65536",
+          "first_divergence": 36,
+          "baseline_tokens": [
+            666,
+            66,
+            12403,
+            27965,
+            4394,
+            316,
+            78,
+            66
+          ],
+          "candidate_tokens": [
+            795,
+            89691,
+            201,
+            15,
+            2899,
+            2038,
+            2619,
+            21276
+          ],
+          "baseline_length": 208,
+          "candidate_length": 173
+        },
+        {
+          "sample_id": "denovo-ceea581165389f620fb89626-prefix-65536",
+          "first_divergence": 70,
+          "baseline_tokens": [
+            17519,
+            48766,
+            72,
+            9206,
+            3608,
+            65,
+            1185,
+            348
+          ],
+          "candidate_tokens": [
+            660,
+            48766,
+            72,
+            14,
+            3608,
+            1185,
+            2990,
+            66
+          ],
+          "baseline_length": 512,
+          "candidate_length": 512
+        },
+        {
+          "sample_id": "denovo-6b1f7b35bedd17b4f9775bf6-prefix-65536",
+          "first_divergence": 197,
+          "baseline_tokens": [
+            2281,
+            9045,
+            1137,
+            15,
+            50924,
+            288,
+            117025,
+            9056
+          ],
+          "candidate_tokens": [
+            305,
+            710,
+            48978,
+            41218,
+            14355,
+            17503,
+            881,
+            50798
+          ],
+          "baseline_length": 359,
+          "candidate_length": 295
+        },
+        {
+          "sample_id": "denovo-20740c7f2c0f241deb0ee965-prefix-65536",
+          "first_divergence": 142,
+          "baseline_tokens": [
+            20370,
+            339,
+            4146,
+            16372,
+            28,
+            3608,
+            54887,
+            10108
+          ],
+          "candidate_tokens": [
+            2275,
+            855,
+            30640,
+            344,
+            9952,
+            343,
+            93136,
+            754
+          ],
+          "baseline_length": 512,
+          "candidate_length": 512
+        },
+        {
+          "sample_id": "denovo-91b22fd200a227a27718b472-prefix-65536",
+          "first_divergence": 37,
+          "baseline_tokens": [
+            2906,
+            7172,
+            538,
+            270,
+            5508,
+            16,
+            2052,
+            37363
+          ],
+          "candidate_tokens": [
+            7391,
+            538,
+            270,
+            5508,
+            16,
+            2052,
+            37363,
+            14
+          ],
+          "baseline_length": 512,
+          "candidate_length": 512
+        },
+        {
+          "sample_id": "denovo-7896e204180ee7544d88c76f-prefix-65536",
+          "first_divergence": 507,
+          "baseline_tokens": [
+            9200,
+            8201,
+            905,
+            9884,
+            1780
+          ],
+          "candidate_tokens": [
+            8201,
+            905,
+            9884,
+            1780,
+            905
+          ],
+          "baseline_length": 512,
+          "candidate_length": 512
+        }
+      ]
+    },
+    "target-vs-hybrid": {
+      "equal_requests": 5,
+      "total_requests": 16,
+      "differences": [
+        {
+          "sample_id": "denovo-3d92a40db805bcd98e10b93a-prefix-65536",
+          "first_divergence": 47,
+          "baseline_tokens": [
+            270,
+            15175,
+            201,
+            361,
+            43359,
+            4609,
+            7104,
+            344
+          ],
+          "candidate_tokens": [
+            1353,
+            270,
+            201,
+            361,
+            43359,
+            4609,
+            7104,
+            344
+          ],
+          "baseline_length": 393,
+          "candidate_length": 392
+        },
+        {
+          "sample_id": "denovo-d3f036044dbe1e1e2e3333f3-prefix-65536",
+          "first_divergence": 6,
+          "baseline_tokens": [
+            9963,
+            344,
+            8209,
+            339,
+            5718,
+            678,
+            1258,
+            436
+          ],
+          "candidate_tokens": [
+            834,
+            344,
+            8209,
+            339,
+            5718,
+            678,
+            1258,
+            436
+          ],
+          "baseline_length": 215,
+          "candidate_length": 199
+        },
+        {
+          "sample_id": "denovo-aaed8b011ec055206c02c02e-prefix-65536",
+          "first_divergence": 29,
+          "baseline_tokens": [
+            790,
+            11055,
+            2549,
+            270,
+            12175,
+            33,
+            1884,
+            260
+          ],
+          "candidate_tokens": [
+            16,
+            1884,
+            3608,
+            1129,
+            16627,
+            4179,
+            61,
+            88891
+          ],
+          "baseline_length": 512,
+          "candidate_length": 512
+        },
+        {
+          "sample_id": "denovo-9f3e4d043ada559eb4bd7932-prefix-65536",
+          "first_divergence": 84,
+          "baseline_tokens": [
+            4414,
+            16,
+            18,
+            201,
+            643,
+            18,
+            14,
+            1328
+          ],
+          "candidate_tokens": [
+            856,
+            16,
+            18,
+            201,
+            643,
+            18,
+            14,
+            1328
+          ],
+          "baseline_length": 483,
+          "candidate_length": 512
+        },
+        {
+          "sample_id": "denovo-e38565c488931794a45b8f9e-prefix-65536",
+          "first_divergence": 61,
+          "baseline_tokens": [
+            334,
+            6687,
+            4184,
+            1114,
+            1748,
+            15,
+            5134,
+            2196
+          ],
+          "candidate_tokens": [
+            4480,
+            678,
+            3144,
+            21418,
+            1748,
+            15,
+            5134,
+            2399
+          ],
+          "baseline_length": 512,
+          "candidate_length": 512
+        },
+        {
+          "sample_id": "denovo-41153e2e89a4456c79517dd5-prefix-65536",
+          "first_divergence": 52,
+          "baseline_tokens": [
+            8224,
+            14,
+            3608,
+            1668,
+            2963,
+            66,
+            39322,
+            14
+          ],
+          "candidate_tokens": [
+            28586,
+            42936,
+            12403,
+            34246,
+            4249,
+            438,
+            20584,
+            1668
+          ],
+          "baseline_length": 208,
+          "candidate_length": 219
+        },
+        {
+          "sample_id": "denovo-ceea581165389f620fb89626-prefix-65536",
+          "first_divergence": 55,
+          "baseline_tokens": [
+            2136,
+            396,
+            734,
+            15436,
+            16,
+            4480,
+            678,
+            4085
+          ],
+          "candidate_tokens": [
+            790,
+            270,
+            10004,
+            2990,
+            881,
+            8428,
+            16,
+            437
+          ],
+          "baseline_length": 512,
+          "candidate_length": 512
+        },
+        {
+          "sample_id": "denovo-6b1f7b35bedd17b4f9775bf6-prefix-65536",
+          "first_divergence": 197,
+          "baseline_tokens": [
+            2281,
+            9045,
+            1137,
+            15,
+            50924,
+            288,
+            117025,
+            9056
+          ],
+          "candidate_tokens": [
+            305,
+            710,
+            48978,
+            41218,
+            14355,
+            17503,
+            881,
+            50798
+          ],
+          "baseline_length": 359,
+          "candidate_length": 295
+        },
+        {
+          "sample_id": "denovo-20740c7f2c0f241deb0ee965-prefix-65536",
+          "first_divergence": 170,
+          "baseline_tokens": [
+            3283,
+            5452,
+            28,
+            3608,
+            2161,
+            40833,
+            574,
+            91607
+          ],
+          "candidate_tokens": [
+            3295,
+            28,
+            3608,
+            2161,
+            3730,
+            10028,
+            18314,
+            2117
+          ],
+          "baseline_length": 512,
+          "candidate_length": 512
+        },
+        {
+          "sample_id": "denovo-91b22fd200a227a27718b472-prefix-65536",
+          "first_divergence": 37,
+          "baseline_tokens": [
+            2906,
+            7172,
+            538,
+            270,
+            5508,
+            16,
+            2052,
+            37363
+          ],
+          "candidate_tokens": [
+            7391,
+            538,
+            5508,
+            16,
+            2052,
+            37363,
+            14,
+            23490
+          ],
+          "baseline_length": 512,
+          "candidate_length": 512
+        },
+        {
+          "sample_id": "denovo-7896e204180ee7544d88c76f-prefix-65536",
+          "first_divergence": 107,
+          "baseline_tokens": [
+            50383,
+            73,
+            2762,
+            8201,
+            115186,
+            10656,
+            528,
+            34172
+          ],
+          "candidate_tokens": [
+            7736,
+            8201,
+            115186,
+            10656,
+            528,
+            34172,
+            2589,
+            560
+          ],
+          "baseline_length": 512,
+          "candidate_length": 512
+        }
+      ]
+    },
+    "dspark-vs-hybrid": {
+      "equal_requests": 6,
+      "total_requests": 16,
+      "differences": [
+        {
+          "sample_id": "denovo-3d92a40db805bcd98e10b93a-prefix-65536",
+          "first_divergence": 47,
+          "baseline_tokens": [
+            270,
+            15175,
+            201,
+            361,
+            43359,
+            4609,
+            7104,
+            344
+          ],
+          "candidate_tokens": [
+            1353,
+            270,
+            201,
+            361,
+            43359,
+            4609,
+            7104,
+            344
+          ],
+          "baseline_length": 392,
+          "candidate_length": 392
+        },
+        {
+          "sample_id": "denovo-d3f036044dbe1e1e2e3333f3-prefix-65536",
+          "first_divergence": 17,
+          "baseline_tokens": [
+            2658,
+            3241,
+            28,
+            270,
+            1485,
+            4230,
+            582,
+            38206
+          ],
+          "candidate_tokens": [
+            2513,
+            678,
+            990,
+            2118,
+            28,
+            1531,
+            3608,
+            848
+          ],
+          "baseline_length": 225,
+          "candidate_length": 199
+        },
+        {
+          "sample_id": "denovo-aaed8b011ec055206c02c02e-prefix-65536",
+          "first_divergence": 29,
+          "baseline_tokens": [
+            790,
+            11055,
+            2549,
+            270,
+            12175,
+            33,
+            1884,
+            260
+          ],
+          "candidate_tokens": [
+            16,
+            1884,
+            3608,
+            1129,
+            16627,
+            4179,
+            61,
+            88891
+          ],
+          "baseline_length": 512,
+          "candidate_length": 512
+        },
+        {
+          "sample_id": "denovo-9f3e4d043ada559eb4bd7932-prefix-65536",
+          "first_divergence": 39,
+          "baseline_tokens": [
+            504,
+            201,
+            20759,
+            1289,
+            20,
+            41796,
+            343,
+            57452
+          ],
+          "candidate_tokens": [
+            18,
+            201,
+            20759,
+            1289,
+            20,
+            41796,
+            343,
+            57452
+          ],
+          "baseline_length": 499,
+          "candidate_length": 512
+        },
+        {
+          "sample_id": "denovo-e38565c488931794a45b8f9e-prefix-65536",
+          "first_divergence": 23,
+          "baseline_tokens": [
+            396,
+            270,
+            21418,
+            52332,
+            1613,
+            1119,
+            339,
+            39059
+          ],
+          "candidate_tokens": [
+            25324,
+            1613,
+            1119,
+            339,
+            39059,
+            14,
+            5300,
+            14
+          ],
+          "baseline_length": 512,
+          "candidate_length": 512
+        },
+        {
+          "sample_id": "denovo-41153e2e89a4456c79517dd5-prefix-65536",
+          "first_divergence": 36,
+          "baseline_tokens": [
+            795,
+            89691,
+            201,
+            15,
+            2899,
+            2038,
+            2619,
+            21276
+          ],
+          "candidate_tokens": [
+            666,
+            66,
+            12403,
+            27965,
+            4394,
+            316,
+            78,
+            66
+          ],
+          "baseline_length": 173,
+          "candidate_length": 219
+        },
+        {
+          "sample_id": "denovo-ceea581165389f620fb89626-prefix-65536",
+          "first_divergence": 55,
+          "baseline_tokens": [
+            2136,
+            396,
+            734,
+            15436,
+            16,
+            4480,
+            678,
+            4085
+          ],
+          "candidate_tokens": [
+            790,
+            270,
+            10004,
+            2990,
+            881,
+            8428,
+            16,
+            437
+          ],
+          "baseline_length": 512,
+          "candidate_length": 512
+        },
+        {
+          "sample_id": "denovo-20740c7f2c0f241deb0ee965-prefix-65536",
+          "first_divergence": 142,
+          "baseline_tokens": [
+            2275,
+            855,
+            30640,
+            344,
+            9952,
+            343,
+            93136,
+            754
+          ],
+          "candidate_tokens": [
+            20370,
+            339,
+            4146,
+            16372,
+            28,
+            3608,
+            54887,
+            10108
+          ],
+          "baseline_length": 512,
+          "candidate_length": 512
+        },
+        {
+          "sample_id": "denovo-91b22fd200a227a27718b472-prefix-65536",
+          "first_divergence": 39,
+          "baseline_tokens": [
+            270,
+            5508,
+            16,
+            2052,
+            37363,
+            14,
+            436,
+            23490
+          ],
+          "candidate_tokens": [
+            5508,
+            16,
+            2052,
+            37363,
+            14,
+            23490,
+            16,
+            2275
+          ],
+          "baseline_length": 512,
+          "candidate_length": 512
+        },
+        {
+          "sample_id": "denovo-7896e204180ee7544d88c76f-prefix-65536",
+          "first_divergence": 107,
+          "baseline_tokens": [
+            50383,
+            73,
+            2762,
+            8201,
+            115186,
+            10656,
+            528,
+            34172
+          ],
+          "candidate_tokens": [
+            7736,
+            8201,
+            115186,
+            10656,
+            528,
+            34172,
+            2589,
+            560
+          ],
+          "baseline_length": 512,
+          "candidate_length": 512
+        }
+      ]
+    }
+  },
+  "context_bins_8k": {
+    "width": 8192,
+    "intervals": "lower inclusive, upper exclusive; K=1024 tokens",
+    "al_definition": "committed verify output plus initial prefill token of verified requests / verify cycles; prefill assigned to first cycle's actual bin; prefill-only excluded",
+    "performance_definition": "output tokens / sum of nonstreaming HTTP request durations in each bin; includes prefill; no TTFT/TPOT",
+    "bins": [
+      {
+        "lower": 0,
+        "upper": 8192,
+        "variants": {
+          "target": {
+            "requests": 0,
+            "output_tokens": 0,
+            "request_http_seconds": 0,
+            "output_tokens_per_http_second": null,
+            "request_latency_p50_seconds": null
+          },
+          "dspark": {
+            "requests": 0,
+            "output_tokens": 0,
+            "request_http_seconds": 0,
+            "output_tokens_per_http_second": null,
+            "request_latency_p50_seconds": null,
+            "verify_cycles": 0,
+            "verify_committed_tokens": 0,
+            "initial_prefill_tokens": 0,
+            "prefill_only_requests": 0,
+            "long_commits": 0,
+            "maximum_commit": 0,
+            "ctx_min": null,
+            "ctx_max": null,
+            "al": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "mean_verify_commit": null
+          },
+          "hybrid": {
+            "requests": 0,
+            "output_tokens": 0,
+            "request_http_seconds": 0,
+            "output_tokens_per_http_second": null,
+            "request_latency_p50_seconds": null,
+            "verify_cycles": 0,
+            "verify_committed_tokens": 0,
+            "initial_prefill_tokens": 0,
+            "prefill_only_requests": 0,
+            "long_commits": 0,
+            "maximum_commit": 0,
+            "ctx_min": null,
+            "ctx_max": null,
+            "al": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "mean_verify_commit": null
+          }
+        },
+        "equal_requests": {
+          "target-vs-dspark": 0,
+          "target-vs-hybrid": 0,
+          "dspark-vs-hybrid": 0
+        }
+      },
+      {
+        "lower": 8192,
+        "upper": 16384,
+        "variants": {
+          "target": {
+            "requests": 0,
+            "output_tokens": 0,
+            "request_http_seconds": 0,
+            "output_tokens_per_http_second": null,
+            "request_latency_p50_seconds": null
+          },
+          "dspark": {
+            "requests": 0,
+            "output_tokens": 0,
+            "request_http_seconds": 0,
+            "output_tokens_per_http_second": null,
+            "request_latency_p50_seconds": null,
+            "verify_cycles": 0,
+            "verify_committed_tokens": 0,
+            "initial_prefill_tokens": 0,
+            "prefill_only_requests": 0,
+            "long_commits": 0,
+            "maximum_commit": 0,
+            "ctx_min": null,
+            "ctx_max": null,
+            "al": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "mean_verify_commit": null
+          },
+          "hybrid": {
+            "requests": 0,
+            "output_tokens": 0,
+            "request_http_seconds": 0,
+            "output_tokens_per_http_second": null,
+            "request_latency_p50_seconds": null,
+            "verify_cycles": 0,
+            "verify_committed_tokens": 0,
+            "initial_prefill_tokens": 0,
+            "prefill_only_requests": 0,
+            "long_commits": 0,
+            "maximum_commit": 0,
+            "ctx_min": null,
+            "ctx_max": null,
+            "al": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "mean_verify_commit": null
+          }
+        },
+        "equal_requests": {
+          "target-vs-dspark": 0,
+          "target-vs-hybrid": 0,
+          "dspark-vs-hybrid": 0
+        }
+      },
+      {
+        "lower": 16384,
+        "upper": 24576,
+        "variants": {
+          "target": {
+            "requests": 0,
+            "output_tokens": 0,
+            "request_http_seconds": 0,
+            "output_tokens_per_http_second": null,
+            "request_latency_p50_seconds": null
+          },
+          "dspark": {
+            "requests": 0,
+            "output_tokens": 0,
+            "request_http_seconds": 0,
+            "output_tokens_per_http_second": null,
+            "request_latency_p50_seconds": null,
+            "verify_cycles": 0,
+            "verify_committed_tokens": 0,
+            "initial_prefill_tokens": 0,
+            "prefill_only_requests": 0,
+            "long_commits": 0,
+            "maximum_commit": 0,
+            "ctx_min": null,
+            "ctx_max": null,
+            "al": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "mean_verify_commit": null
+          },
+          "hybrid": {
+            "requests": 0,
+            "output_tokens": 0,
+            "request_http_seconds": 0,
+            "output_tokens_per_http_second": null,
+            "request_latency_p50_seconds": null,
+            "verify_cycles": 0,
+            "verify_committed_tokens": 0,
+            "initial_prefill_tokens": 0,
+            "prefill_only_requests": 0,
+            "long_commits": 0,
+            "maximum_commit": 0,
+            "ctx_min": null,
+            "ctx_max": null,
+            "al": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "mean_verify_commit": null
+          }
+        },
+        "equal_requests": {
+          "target-vs-dspark": 0,
+          "target-vs-hybrid": 0,
+          "dspark-vs-hybrid": 0
+        }
+      },
+      {
+        "lower": 24576,
+        "upper": 32768,
+        "variants": {
+          "target": {
+            "requests": 0,
+            "output_tokens": 0,
+            "request_http_seconds": 0,
+            "output_tokens_per_http_second": null,
+            "request_latency_p50_seconds": null
+          },
+          "dspark": {
+            "requests": 0,
+            "output_tokens": 0,
+            "request_http_seconds": 0,
+            "output_tokens_per_http_second": null,
+            "request_latency_p50_seconds": null,
+            "verify_cycles": 0,
+            "verify_committed_tokens": 0,
+            "initial_prefill_tokens": 0,
+            "prefill_only_requests": 0,
+            "long_commits": 0,
+            "maximum_commit": 0,
+            "ctx_min": null,
+            "ctx_max": null,
+            "al": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "mean_verify_commit": null
+          },
+          "hybrid": {
+            "requests": 0,
+            "output_tokens": 0,
+            "request_http_seconds": 0,
+            "output_tokens_per_http_second": null,
+            "request_latency_p50_seconds": null,
+            "verify_cycles": 0,
+            "verify_committed_tokens": 0,
+            "initial_prefill_tokens": 0,
+            "prefill_only_requests": 0,
+            "long_commits": 0,
+            "maximum_commit": 0,
+            "ctx_min": null,
+            "ctx_max": null,
+            "al": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "mean_verify_commit": null
+          }
+        },
+        "equal_requests": {
+          "target-vs-dspark": 0,
+          "target-vs-hybrid": 0,
+          "dspark-vs-hybrid": 0
+        }
+      },
+      {
+        "lower": 32768,
+        "upper": 40960,
+        "variants": {
+          "target": {
+            "requests": 0,
+            "output_tokens": 0,
+            "request_http_seconds": 0,
+            "output_tokens_per_http_second": null,
+            "request_latency_p50_seconds": null
+          },
+          "dspark": {
+            "requests": 0,
+            "output_tokens": 0,
+            "request_http_seconds": 0,
+            "output_tokens_per_http_second": null,
+            "request_latency_p50_seconds": null,
+            "verify_cycles": 0,
+            "verify_committed_tokens": 0,
+            "initial_prefill_tokens": 0,
+            "prefill_only_requests": 0,
+            "long_commits": 0,
+            "maximum_commit": 0,
+            "ctx_min": null,
+            "ctx_max": null,
+            "al": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "mean_verify_commit": null
+          },
+          "hybrid": {
+            "requests": 0,
+            "output_tokens": 0,
+            "request_http_seconds": 0,
+            "output_tokens_per_http_second": null,
+            "request_latency_p50_seconds": null,
+            "verify_cycles": 0,
+            "verify_committed_tokens": 0,
+            "initial_prefill_tokens": 0,
+            "prefill_only_requests": 0,
+            "long_commits": 0,
+            "maximum_commit": 0,
+            "ctx_min": null,
+            "ctx_max": null,
+            "al": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "mean_verify_commit": null
+          }
+        },
+        "equal_requests": {
+          "target-vs-dspark": 0,
+          "target-vs-hybrid": 0,
+          "dspark-vs-hybrid": 0
+        }
+      },
+      {
+        "lower": 40960,
+        "upper": 49152,
+        "variants": {
+          "target": {
+            "requests": 0,
+            "output_tokens": 0,
+            "request_http_seconds": 0,
+            "output_tokens_per_http_second": null,
+            "request_latency_p50_seconds": null
+          },
+          "dspark": {
+            "requests": 0,
+            "output_tokens": 0,
+            "request_http_seconds": 0,
+            "output_tokens_per_http_second": null,
+            "request_latency_p50_seconds": null,
+            "verify_cycles": 0,
+            "verify_committed_tokens": 0,
+            "initial_prefill_tokens": 0,
+            "prefill_only_requests": 0,
+            "long_commits": 0,
+            "maximum_commit": 0,
+            "ctx_min": null,
+            "ctx_max": null,
+            "al": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "mean_verify_commit": null
+          },
+          "hybrid": {
+            "requests": 0,
+            "output_tokens": 0,
+            "request_http_seconds": 0,
+            "output_tokens_per_http_second": null,
+            "request_latency_p50_seconds": null,
+            "verify_cycles": 0,
+            "verify_committed_tokens": 0,
+            "initial_prefill_tokens": 0,
+            "prefill_only_requests": 0,
+            "long_commits": 0,
+            "maximum_commit": 0,
+            "ctx_min": null,
+            "ctx_max": null,
+            "al": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "mean_verify_commit": null
+          }
+        },
+        "equal_requests": {
+          "target-vs-dspark": 0,
+          "target-vs-hybrid": 0,
+          "dspark-vs-hybrid": 0
+        }
+      },
+      {
+        "lower": 49152,
+        "upper": 57344,
+        "variants": {
+          "target": {
+            "requests": 0,
+            "output_tokens": 0,
+            "request_http_seconds": 0,
+            "output_tokens_per_http_second": null,
+            "request_latency_p50_seconds": null
+          },
+          "dspark": {
+            "requests": 0,
+            "output_tokens": 0,
+            "request_http_seconds": 0,
+            "output_tokens_per_http_second": null,
+            "request_latency_p50_seconds": null,
+            "verify_cycles": 0,
+            "verify_committed_tokens": 0,
+            "initial_prefill_tokens": 0,
+            "prefill_only_requests": 0,
+            "long_commits": 0,
+            "maximum_commit": 0,
+            "ctx_min": null,
+            "ctx_max": null,
+            "al": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "mean_verify_commit": null
+          },
+          "hybrid": {
+            "requests": 0,
+            "output_tokens": 0,
+            "request_http_seconds": 0,
+            "output_tokens_per_http_second": null,
+            "request_latency_p50_seconds": null,
+            "verify_cycles": 0,
+            "verify_committed_tokens": 0,
+            "initial_prefill_tokens": 0,
+            "prefill_only_requests": 0,
+            "long_commits": 0,
+            "maximum_commit": 0,
+            "ctx_min": null,
+            "ctx_max": null,
+            "al": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "mean_verify_commit": null
+          }
+        },
+        "equal_requests": {
+          "target-vs-dspark": 0,
+          "target-vs-hybrid": 0,
+          "dspark-vs-hybrid": 0
+        }
+      },
+      {
+        "lower": 57344,
+        "upper": 65536,
+        "variants": {
+          "target": {
+            "requests": 2,
+            "output_tokens": 2,
+            "request_http_seconds": 10.782048676162958,
+            "output_tokens_per_http_second": 0.18549350499795242,
+            "request_latency_p50_seconds": 5.391024338081479
+          },
+          "dspark": {
+            "requests": 2,
+            "output_tokens": 2,
+            "request_http_seconds": 10.711256863549352,
+            "output_tokens_per_http_second": 0.18671945089899253,
+            "request_latency_p50_seconds": 5.355628431774676,
+            "verify_cycles": 0,
+            "verify_committed_tokens": 0,
+            "initial_prefill_tokens": 0,
+            "prefill_only_requests": 2,
+            "long_commits": 0,
+            "maximum_commit": 0,
+            "ctx_min": null,
+            "ctx_max": null,
+            "al": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "mean_verify_commit": null
+          },
+          "hybrid": {
+            "requests": 2,
+            "output_tokens": 2,
+            "request_http_seconds": 10.722998952493072,
+            "output_tokens_per_http_second": 0.186514986046418,
+            "request_latency_p50_seconds": 5.361499476246536,
+            "verify_cycles": 0,
+            "verify_committed_tokens": 0,
+            "initial_prefill_tokens": 0,
+            "prefill_only_requests": 2,
+            "long_commits": 0,
+            "maximum_commit": 0,
+            "ctx_min": null,
+            "ctx_max": null,
+            "al": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "mean_verify_commit": null
+          }
+        },
+        "equal_requests": {
+          "target-vs-dspark": 2,
+          "target-vs-hybrid": 2,
+          "dspark-vs-hybrid": 2
+        }
+      },
+      {
+        "lower": 65536,
+        "upper": 73728,
+        "variants": {
+          "target": {
+            "requests": 14,
+            "output_tokens": 5672,
+            "request_http_seconds": 116.52313447743654,
+            "output_tokens_per_http_second": 48.6770290332202,
+            "request_latency_p50_seconds": 8.984292573295534
+          },
+          "dspark": {
+            "requests": 14,
+            "output_tokens": 5598,
+            "request_http_seconds": 90.29285555146635,
+            "output_tokens_per_http_second": 61.998260724063336,
+            "request_latency_p50_seconds": 6.49491476919502,
+            "verify_cycles": 1335,
+            "verify_committed_tokens": 5584,
+            "initial_prefill_tokens": 14,
+            "prefill_only_requests": 0,
+            "long_commits": 0,
+            "maximum_commit": 6,
+            "ctx_min": 65537,
+            "ctx_max": 66047,
+            "al": {
+              "numerator": 5598,
+              "denominator": 1335,
+              "value": 4.193258426966292
+            },
+            "mean_verify_commit": 4.182771535580525
+          },
+          "hybrid": {
+            "requests": 14,
+            "output_tokens": 5631,
+            "request_http_seconds": 92.56922374852002,
+            "output_tokens_per_http_second": 60.83015252777279,
+            "request_latency_p50_seconds": 6.625281562097371,
+            "verify_cycles": 1307,
+            "verify_committed_tokens": 5617,
+            "initial_prefill_tokens": 14,
+            "prefill_only_requests": 0,
+            "long_commits": 81,
+            "maximum_commit": 16,
+            "ctx_min": 65537,
+            "ctx_max": 66047,
+            "al": {
+              "numerator": 5631,
+              "denominator": 1307,
+              "value": 4.308339709257843
+            },
+            "mean_verify_commit": 4.297628156082632
+          }
+        },
+        "equal_requests": {
+          "target-vs-dspark": 3,
+          "target-vs-hybrid": 3,
+          "dspark-vs-hybrid": 4
+        }
+      }
+    ]
+  },
+  "all_variants_same_allocation": true,
+  "claim_limit": "real validation prefixes starting at original token 0; no filler; finite serving pilot, no SWE task-success measurement; unchanged short-suite calibrator; performance includes prefill and all requests; AL excludes prefill-only requests"
+}

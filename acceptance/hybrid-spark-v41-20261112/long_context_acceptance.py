@@ -1,4 +1,4 @@
-"""Measure native V4.1 target/DSPARK/Hybrid at the 64K context boundary.
+"""Measure native V4.1 target/DSPARK/Hybrid on frozen context prefixes.
 
 All three servers run sequentially in one allocation. Inputs are the synthetic
 boundary suite or frozen DeNovoSWE validation prefixes. The small-suite
@@ -46,7 +46,11 @@ def load_frozen_prompts(model, prompts_path, manifest_path, output):
     if len(rows) != manifest["count"] or len({row["id"] for row in rows}) != len(rows):
         raise ValueError("frozen DeNovoSWE sample count or identity differs")
     expected = {row["id"]: row for row in manifest["samples"]}
+    binned = manifest["selection"].get("ctx_bin_width")
+    if binned is not None and binned != 8192:
+        raise ValueError("DeNovoSWE context sweep requires 8K bins")
     instances = set()
+    instance_bins = set()
     for row in rows:
         ids, provenance = row["input_ids"], row["provenance"]
         packed = array("q", ids)
@@ -55,7 +59,7 @@ def load_frozen_prompts(model, prompts_path, manifest_path, output):
         digest = hashlib.sha256(packed.tobytes()).hexdigest()
         if (not ids or any(type(token) is not int or token < 0 for token in ids)
                 or len(ids) + MAX_NEW_TOKENS > CONTEXT_LENGTH
-                or not 63488 <= len(ids) <= 67584
+                or not (1 <= len(ids) if binned else 63488 <= len(ids) <= 67584)
                 or provenance != expected[row["id"]]["provenance"]
                 or provenance["prefix_end"] != len(ids)
                 or provenance["source_token_offset"] != 0
@@ -65,7 +69,15 @@ def load_frozen_prompts(model, prompts_path, manifest_path, output):
                 or digest != provenance["prefix_token_sha256"]):
             raise ValueError("invalid frozen DeNovoSWE prefix provenance")
         instances.add(provenance["instance_id"])
-    if len(instances) != len(rows) or len(instances) != manifest["instances"]:
+        if binned:
+            bounds = provenance["ctx_bin"]
+            pair = (provenance["instance_id"], bounds["lower"])
+            if (pair in instance_bins or bounds["lower"] % binned or bounds["lower"] < 0
+                    or bounds["upper"] != bounds["lower"] + binned
+                    or not bounds["lower"] <= len(ids) < len(ids) + MAX_NEW_TOKENS <= bounds["upper"]):
+                raise ValueError("DeNovoSWE prefix does not fit its frozen 8K bin")
+            instance_bins.add(pair)
+    if (not binned and len(instances) != len(rows)) or len(instances) != manifest["instances"]:
         raise ValueError("DeNovoSWE instances are not disjoint")
     shutil.copy2(prompts_path, output / "measured-prompts.jsonl")
     write(output / "inputs.json", manifest)

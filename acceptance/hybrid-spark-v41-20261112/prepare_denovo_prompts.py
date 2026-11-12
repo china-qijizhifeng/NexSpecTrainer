@@ -25,7 +25,85 @@ SOURCE_SHA256 = "eae0dcea949f00faa5d3ee5151e2e4cfd8312c1e2cf97bfeb9309e471e570a2
 TARGET_TOKENS = 65536
 RADIUS = 2048
 REFERENCE_TOKENS = 512
+MIN_ASSISTANT_CONTINUATION = 128
 SEED = "hybrid-denovo-64k-v1"
+
+
+def prepare_binned(source, manifest, cohort_path, split, encoder, tokenizer):
+    cohort = json.loads(cohort_path.read_text())
+    if cohort["dataset_revision"] != DATASET_REVISION:
+        raise ValueError("context sweep cohort has the wrong dataset revision")
+    selected = {row["provenance"]["trajectory_id"] for row in cohort["samples"]}
+    samples = {row["trajectory_id"]: row for row in manifest["samples"] if row["trajectory_id"] in selected}
+    if (len(samples) != cohort["count"] or len(selected) != cohort["count"]
+            or len({row["instance_id"] for row in samples.values()}) != cohort["instances"]):
+        raise ValueError("context sweep requires one frozen trajectory per distinct instance")
+    ordered = [samples[row["provenance"]["trajectory_id"]] for row in cohort["samples"]]
+    encoded = {}
+    for batch in pq.ParquetFile(source).iter_batches(batch_size=8):
+        for row in batch.to_pylist():
+            tid = row["trajectory_id"]
+            if tid not in samples:
+                continue
+            sample = samples[tid]
+            if row["instance_id"] != sample["instance_id"] or split[row["instance_id"]] != "validation":
+                raise ValueError("context sweep changed the validation instance split")
+            value = encode_record(row, encoder, tokenizer)
+            ids, mask = value[:2]
+            if (len(ids) != sample["num_tokens"] or token_sha(ids) != sample["token_sha256"]
+                    or hashlib.sha256(mask.astype("u1").tobytes()).hexdigest() != sample["mask_sha256"]):
+                raise ValueError("context sweep official complete tokens/mask differ from historical input")
+            if tid in encoded:
+                raise ValueError("duplicate context sweep trajectory")
+            encoded[tid] = value
+    if set(encoded) != selected:
+        raise ValueError("source is missing a frozen context sweep trajectory")
+    width = 8192
+    prompts, receipts, exclusions = [], [], []
+    bins = []
+    for lower in range(0, 65536 + 1, width):
+        upper = lower + width
+        target = lower + width // 2 if lower < 65536 else 65536
+        # Keep the entire 512-token continuation inside its original 8K bin;
+        # the last bin uses the already validated 69632-token server capacity.
+        maximum = min(upper - REFERENCE_TOKENS, 69632 - REFERENCE_TOKENS - 1)
+        bins.append(dict(lower=lower, upper=upper, target=target))
+        for sample in ordered:
+            ids, mask, offsets, bounds, indices = encoded[sample["trajectory_id"]]
+            supervised_prefix = np.concatenate(([0], np.cumsum(mask, dtype=np.int64)))
+            eligible = [cut for cut in range(max(1, lower), min(maximum, len(ids) - REFERENCE_TOKENS) + 1)
+                        if mask[cut - 1] and
+                        supervised_prefix[cut + MIN_ASSISTANT_CONTINUATION] - supervised_prefix[cut]
+                        == MIN_ASSISTANT_CONTINUATION]
+            if not eligible:
+                exclusions.append(dict(trajectory_id=sample["trajectory_id"], instance_id=sample["instance_id"],
+                    lower=lower, upper=upper, reason="no 128-token supervised assistant continuation fitting this context bin"))
+                continue
+            cut = min(eligible, key=lambda value: (abs(value - target), value))
+            sample_id = sample["id"] + f"-ctx{lower}-{upper}-prefix-{cut}"
+            provenance = dict(trajectory_id=sample["trajectory_id"], instance_id=sample["instance_id"],
+                split="validation", source_token_offset=0, prefix_end=cut,
+                full_trajectory_tokens=len(ids), full_token_sha256=sample["token_sha256"],
+                full_mask_sha256=sample["mask_sha256"], prefix_token_sha256=token_sha(ids[:cut]),
+                official_processed_message_index=int(bounds[indices[cut], 2]), source_role="assistant",
+                previous_and_next_tokens_supervised=True, next_source_character_offset=int(offsets[cut, 0]),
+                continuation_kind="assistant token continuation; may start inside reasoning/content/tool-call",
+                recorded_assistant_continuation_tokens_at_least=MIN_ASSISTANT_CONTINUATION,
+                ctx_bin=dict(lower=lower, upper=upper), target_tokens=target)
+            prompts.append(dict(id=sample_id, suite=f"denovo-swe-ctx-{lower}-{upper}",
+                                input_ids=ids[:cut], provenance=provenance))
+            receipts.append(dict(id=sample_id, input_tokens=cut, provenance=provenance,
+                reference_next_tokens=ids[cut:cut + REFERENCE_TOKENS],
+                reference_scope="recorded trajectory continuation; not the greedy-serving equality reference"))
+        print(json.dumps(dict(ctx_bin=[lower, upper], selected=sum(
+            row["provenance"]["ctx_bin"]["lower"] == lower for row in prompts))), flush=True)
+    selection = dict(cohort_manifest_sha256=sha(cohort_path), cohort_instances=cohort["instances"],
+        cohort_trajectories=len(selected), ctx_bin_width=width, ctx_bins=bins,
+        maximum_output_tokens=REFERENCE_TOKENS, one_prefix_per_instance_per_bin=True,
+        minimum_recorded_assistant_continuation_tokens=MIN_ASSISTANT_CONTINUATION,
+        criterion="nearest supervised assistant continuation to bin target with at least 128 supervised tokens remaining; full prefix from zero; 512-token budget remains inside bin and server capacity",
+        outcome_independent=True, exclusions_retained=True)
+    return prompts, receipts, exclusions, selection
 
 
 def sha(path):
@@ -83,6 +161,8 @@ def main():
     parser.add_argument("--full-input-manifest", type=Path, required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--count", type=int, default=16)
+    parser.add_argument("--cohort-manifest", type=Path,
+                        help="Sweep each 8K bin of these exact frozen validation trajectories")
     args = parser.parse_args()
     if args.count <= 0:
         parser.error("count must be positive")
@@ -106,6 +186,11 @@ def main():
     encoder = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(encoder)
     tokenizer = Tokenizer.from_file(str(args.snapshot / "tokenizer.json"))
+    if args.cohort_manifest:
+        prompts, receipts, exclusions, selection = prepare_binned(
+            source, manifest, args.cohort_manifest, split, encoder, tokenizer)
+        publish_inputs(args, manifest, pins, split_file, prompts, receipts, exclusions, selection)
+        return
     candidates = defaultdict(list)
     for sample in manifest["samples"]:
         if split[sample["instance_id"]] != sample["split"]:
@@ -162,6 +247,14 @@ def main():
             break
     if len(prompts) != args.count:
         raise ValueError("not enough disjoint validation instances with eligible continuations")
+    selection = dict(seed=SEED, order="sha256(seed:instance), then sha256(seed:trajectory)",
+        target_tokens=TARGET_TOKENS, radius=RADIUS, one_prefix_per_instance=True,
+        criterion="nearest assistant continuation to target; two adjacent supervised tokens; at least 512 recorded tokens remain",
+        outcome_independent=True, eligible_instances=len(candidates), eligible_trajectories=len(wanted))
+    publish_inputs(args, manifest, pins, split_file, prompts, receipts, exclusions, selection)
+
+
+def publish_inputs(args, manifest, pins, split_file, prompts, receipts, exclusions, selection):
     prompt_path = args.output_dir / "measured-prompts.jsonl"
     prompt_path.write_text("".join(json.dumps(row, separators=(",", ":")) + "\n" for row in prompts))
     result = dict(dataset=DATASET, dataset_revision=DATASET_REVISION,
@@ -169,10 +262,7 @@ def main():
         split_sha256=sha(split_file), historical_input_manifest_sha256=sha(args.full_input_manifest),
         official_encoding=pins, encoding_options=dict(thinking_mode="thinking", drop_thinking=False,
             reasoning_effort=75, add_special_tokens=False),
-        selection=dict(seed=SEED, order="sha256(seed:instance), then sha256(seed:trajectory)",
-            target_tokens=TARGET_TOKENS, radius=RADIUS, one_prefix_per_instance=True,
-            criterion="nearest assistant continuation to target; two adjacent supervised tokens; at least 512 recorded tokens remain",
-            outcome_independent=True, eligible_instances=len(candidates), eligible_trajectories=len(wanted)),
+        selection=selection,
         count=len(prompts), instances=len({row["provenance"]["instance_id"] for row in prompts}),
         input_lengths=sorted(set(len(row["input_ids"]) for row in prompts)),
         original_split_counts=manifest["counts"], exclusions=exclusions,
