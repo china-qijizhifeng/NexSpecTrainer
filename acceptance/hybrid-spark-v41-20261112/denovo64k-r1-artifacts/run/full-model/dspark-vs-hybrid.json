@@ -1,0 +1,266 @@
+{
+  "equal": false,
+  "requests": 16,
+  "differences": [
+    {
+      "sample_id": "denovo-3d92a40db805bcd98e10b93a-prefix-65536",
+      "first_divergence": 47,
+      "baseline_tokens": [
+        270,
+        15175,
+        201,
+        361,
+        43359,
+        4609,
+        7104,
+        344
+      ],
+      "candidate_tokens": [
+        1353,
+        270,
+        201,
+        361,
+        43359,
+        4609,
+        7104,
+        344
+      ],
+      "baseline_length": 392,
+      "candidate_length": 392
+    },
+    {
+      "sample_id": "denovo-d3f036044dbe1e1e2e3333f3-prefix-65536",
+      "first_divergence": 17,
+      "baseline_tokens": [
+        2658,
+        3241,
+        28,
+        270,
+        1485,
+        4230,
+        582,
+        38206
+      ],
+      "candidate_tokens": [
+        2513,
+        678,
+        990,
+        2118,
+        28,
+        1531,
+        3608,
+        848
+      ],
+      "baseline_length": 225,
+      "candidate_length": 199
+    },
+    {
+      "sample_id": "denovo-aaed8b011ec055206c02c02e-prefix-65536",
+      "first_divergence": 29,
+      "baseline_tokens": [
+        790,
+        11055,
+        2549,
+        270,
+        12175,
+        33,
+        1884,
+        260
+      ],
+      "candidate_tokens": [
+        16,
+        1884,
+        3608,
+        1129,
+        16627,
+        4179,
+        61,
+        88891
+      ],
+      "baseline_length": 512,
+      "candidate_length": 512
+    },
+    {
+      "sample_id": "denovo-9f3e4d043ada559eb4bd7932-prefix-65536",
+      "first_divergence": 39,
+      "baseline_tokens": [
+        504,
+        201,
+        20759,
+        1289,
+        20,
+        41796,
+        343,
+        57452
+      ],
+      "candidate_tokens": [
+        18,
+        201,
+        20759,
+        1289,
+        20,
+        41796,
+        343,
+        57452
+      ],
+      "baseline_length": 499,
+      "candidate_length": 512
+    },
+    {
+      "sample_id": "denovo-e38565c488931794a45b8f9e-prefix-65536",
+      "first_divergence": 23,
+      "baseline_tokens": [
+        396,
+        270,
+        21418,
+        52332,
+        1613,
+        1119,
+        339,
+        39059
+      ],
+      "candidate_tokens": [
+        25324,
+        1613,
+        1119,
+        339,
+        39059,
+        14,
+        5300,
+        14
+      ],
+      "baseline_length": 512,
+      "candidate_length": 512
+    },
+    {
+      "sample_id": "denovo-41153e2e89a4456c79517dd5-prefix-65536",
+      "first_divergence": 36,
+      "baseline_tokens": [
+        795,
+        89691,
+        201,
+        15,
+        2899,
+        2038,
+        2619,
+        21276
+      ],
+      "candidate_tokens": [
+        666,
+        66,
+        12403,
+        27965,
+        4394,
+        316,
+        78,
+        66
+      ],
+      "baseline_length": 173,
+      "candidate_length": 219
+    },
+    {
+      "sample_id": "denovo-ceea581165389f620fb89626-prefix-65536",
+      "first_divergence": 55,
+      "baseline_tokens": [
+        2136,
+        396,
+        734,
+        15436,
+        16,
+        4480,
+        678,
+        4085
+      ],
+      "candidate_tokens": [
+        790,
+        270,
+        10004,
+        2990,
+        881,
+        8428,
+        16,
+        437
+      ],
+      "baseline_length": 512,
+      "candidate_length": 512
+    },
+    {
+      "sample_id": "denovo-20740c7f2c0f241deb0ee965-prefix-65536",
+      "first_divergence": 142,
+      "baseline_tokens": [
+        2275,
+        855,
+        30640,
+        344,
+        9952,
+        343,
+        93136,
+        754
+      ],
+      "candidate_tokens": [
+        20370,
+        339,
+        4146,
+        16372,
+        28,
+        3608,
+        54887,
+        10108
+      ],
+      "baseline_length": 512,
+      "candidate_length": 512
+    },
+    {
+      "sample_id": "denovo-91b22fd200a227a27718b472-prefix-65536",
+      "first_divergence": 39,
+      "baseline_tokens": [
+        270,
+        5508,
+        16,
+        2052,
+        37363,
+        14,
+        436,
+        23490
+      ],
+      "candidate_tokens": [
+        5508,
+        16,
+        2052,
+        37363,
+        14,
+        23490,
+        16,
+        2275
+      ],
+      "baseline_length": 512,
+      "candidate_length": 512
+    },
+    {
+      "sample_id": "denovo-7896e204180ee7544d88c76f-prefix-65536",
+      "first_divergence": 107,
+      "baseline_tokens": [
+        50383,
+        73,
+        2762,
+        8201,
+        115186,
+        10656,
+        528,
+        34172
+      ],
+      "candidate_tokens": [
+        7736,
+        8201,
+        115186,
+        10656,
+        528,
+        34172,
+        2589,
+        560
+      ],
+      "baseline_length": 512,
+      "candidate_length": 512
+    }
+  ]
+}

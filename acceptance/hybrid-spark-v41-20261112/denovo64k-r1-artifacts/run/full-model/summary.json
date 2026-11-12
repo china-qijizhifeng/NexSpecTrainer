@@ -1,0 +1,2988 @@
+{
+  "passed": false,
+  "error": {
+    "type": "RuntimeError",
+    "message": "64K strict T=0 output equality failed; original receipts retained"
+  },
+  "results": {
+    "target": {
+      "schema_version": 1,
+      "stage": "serving",
+      "complete": true,
+      "checkpoint": "/gpfs/shared-model-weight/models/deepseek-ai/DeepSeek-V4.1-Flash-1017",
+      "runtime": {
+        "version": "0.0.0.dev1+g38d9e4a3f",
+        "chunked_prefill_size": 4096,
+        "context_length": 69632,
+        "disable_radix_cache": true,
+        "json_model_override_args": "{}",
+        "max_running_requests": 1,
+        "model_path": "/gpfs/shared-model-weight/models/deepseek-ai/DeepSeek-V4.1-Flash-1017",
+        "random_seed": 42,
+        "speculative_algorithm": null,
+        "speculative_draft_model_path": null,
+        "speculative_num_draft_tokens": null,
+        "weight_version": "default"
+      },
+      "prompts_sha256": "32eec7bd5b1cd419a036c3dbcccafb831602fed1a5c680f112d5859c7c7ae1e0",
+      "checkpoint_identity": {
+        "format": "external-path-config-sha256-shard-stat-v1",
+        "path": "/gpfs/shared-model-weight/models/deepseek-ai/DeepSeek-V4.1-Flash-1017",
+        "files": [
+          {
+            "name": ".gitattributes",
+            "size": 2143,
+            "mtime_ns": 1793798747390931833
+          },
+          {
+            "name": "LICENSE",
+            "size": 1084,
+            "mtime_ns": 1793798747353981231
+          },
+          {
+            "name": "README.md",
+            "size": 5231,
+            "mtime_ns": 1793798747313730000
+          },
+          {
+            "name": "config.json",
+            "size": 3311,
+            "mtime_ns": 1793798747323810098,
+            "sha256": "8be45ce0476004a3f529fd896115a4a2e800a129ad2d3ec05b16050f52e21879"
+          },
+          {
+            "name": "configuration.json",
+            "size": 26,
+            "mtime_ns": 1793798747356952287,
+            "sha256": "563571360b3c5a4cf9b14b09732f686a8ed9da2d0dfcd1728d72140b4aeb1467"
+          },
+          {
+            "name": "encoding/README.md",
+            "size": 12164,
+            "mtime_ns": 1793798747334745212
+          },
+          {
+            "name": "encoding/__pycache__/encoding.cpython-310.pyc",
+            "size": 25581,
+            "mtime_ns": 1793896503472725000
+          },
+          {
+            "name": "encoding/encoding.py",
+            "size": 37962,
+            "mtime_ns": 1793798747397129201
+          },
+          {
+            "name": "encoding/test_encoding.py",
+            "size": 22449,
+            "mtime_ns": 1793798747404769072
+          },
+          {
+            "name": "encoding/tests/test_input_1.json",
+            "size": 2761,
+            "mtime_ns": 1793798747687222030,
+            "sha256": "6a5a86694e47169c8f0c9243a7e24cc5db05447be0d3d3a9891034e913c518de"
+          },
+          {
+            "name": "encoding/tests/test_input_2.json",
+            "size": 527,
+            "mtime_ns": 1793798747638990085,
+            "sha256": "fd985cda88e8640b8e2404d8e659f7006cad204eb41f73c9e6662b1f218c01aa"
+          },
+          {
+            "name": "encoding/tests/test_input_3.json",
+            "size": 2554,
+            "mtime_ns": 1793798747715598026,
+            "sha256": "4207613f15c79b95ad92074bdb8b2b81c5ce9cfdf15b7a67f58ded6bb3ec4fa5"
+          },
+          {
+            "name": "encoding/tests/test_input_4.json",
+            "size": 712,
+            "mtime_ns": 1793798747711304819,
+            "sha256": "4c3890a7bc042ec6396d98d024a39a73cdcffbe1d0253e852da0c35e65296f3e"
+          },
+          {
+            "name": "encoding/tests/test_input_5.json",
+            "size": 1143,
+            "mtime_ns": 1793798747696052473,
+            "sha256": "88289b0aac8d650aa55c4ffeb392818fff3a0ac83c2293ddfd90546804d5e5c4"
+          },
+          {
+            "name": "encoding/tests/test_output_1.txt",
+            "size": 2476,
+            "mtime_ns": 1793798747705659422
+          },
+          {
+            "name": "encoding/tests/test_output_2.txt",
+            "size": 294,
+            "mtime_ns": 1793798747733495947
+          },
+          {
+            "name": "encoding/tests/test_output_3.txt",
+            "size": 2481,
+            "mtime_ns": 1793798747704171814
+          },
+          {
+            "name": "encoding/tests/test_output_4.txt",
+            "size": 574,
+            "mtime_ns": 1793798747976459930
+          },
+          {
+            "name": "encoding/tests/test_output_5.txt",
+            "size": 408,
+            "mtime_ns": 1793798748017283365
+          },
+          {
+            "name": "inference/README.md",
+            "size": 2029,
+            "mtime_ns": 1793798748006655981
+          },
+          {
+            "name": "inference/config.json",
+            "size": 1982,
+            "mtime_ns": 1793798748009085020,
+            "sha256": "2e84f45cf1dac8c7fcbb200e96667d4b913275690668ed496f24c7747207a809"
+          },
+          {
+            "name": "inference/convert.py",
+            "size": 9458,
+            "mtime_ns": 1793798748016266528
+          },
+          {
+            "name": "inference/engram.py",
+            "size": 8138,
+            "mtime_ns": 1793798748034920000
+          },
+          {
+            "name": "inference/examples/example.txt",
+            "size": 332,
+            "mtime_ns": 1793798748004710012
+          },
+          {
+            "name": "inference/examples/example_harmony.json",
+            "size": 2156,
+            "mtime_ns": 1793798748016552938,
+            "sha256": "44ae84a3cbd360b1b8d303ed4006756afb77e5d014c4abb7c61ff9b9a094f6ea"
+          },
+          {
+            "name": "inference/examples/images/carrots.jpeg",
+            "size": 212495,
+            "mtime_ns": 1793798748492899525
+          },
+          {
+            "name": "inference/examples/images/corn.jpeg",
+            "size": 56122,
+            "mtime_ns": 1793798748466897538
+          },
+          {
+            "name": "inference/generate.py",
+            "size": 8722,
+            "mtime_ns": 1793798748347026838
+          },
+          {
+            "name": "inference/image_processor.py",
+            "size": 7699,
+            "mtime_ns": 1793798748341537000
+          },
+          {
+            "name": "inference/kernel.py",
+            "size": 23790,
+            "mtime_ns": 1793798748385362949
+          },
+          {
+            "name": "inference/model.py",
+            "size": 61669,
+            "mtime_ns": 1793798748440612339
+          },
+          {
+            "name": "inference/requirements.txt",
+            "size": 98,
+            "mtime_ns": 1793798748378993279
+          },
+          {
+            "name": "inference/run.sh",
+            "size": 1759,
+            "mtime_ns": 1793798748393312253
+          },
+          {
+            "name": "inference/vision.py",
+            "size": 4457,
+            "mtime_ns": 1793798748664935000
+          },
+          {
+            "name": "model-00001-of-00048.safetensors",
+            "size": 970533624,
+            "mtime_ns": 1793798830570736426
+          },
+          {
+            "name": "model-00002-of-00048.safetensors",
+            "size": 1323858272,
+            "mtime_ns": 1793798819532159527
+          },
+          {
+            "name": "model-00003-of-00048.safetensors",
+            "size": 7389759032,
+            "mtime_ns": 1793799806314524538
+          },
+          {
+            "name": "model-00004-of-00048.safetensors",
+            "size": 7389759032,
+            "mtime_ns": 1793799092441532055
+          },
+          {
+            "name": "model-00005-of-00048.safetensors",
+            "size": 7405953784,
+            "mtime_ns": 1793799117493005989
+          },
+          {
+            "name": "model-00006-of-00048.safetensors",
+            "size": 7389759032,
+            "mtime_ns": 1793799361655116314
+          },
+          {
+            "name": "model-00007-of-00048.safetensors",
+            "size": 7389759032,
+            "mtime_ns": 1793799099441908925
+          },
+          {
+            "name": "model-00008-of-00048.safetensors",
+            "size": 7389759032,
+            "mtime_ns": 1793799117269070738
+          },
+          {
+            "name": "model-00009-of-00048.safetensors",
+            "size": 7389759032,
+            "mtime_ns": 1793799314338409578
+          },
+          {
+            "name": "model-00010-of-00048.safetensors",
+            "size": 7389759032,
+            "mtime_ns": 1793799392909398908
+          },
+          {
+            "name": "model-00011-of-00048.safetensors",
+            "size": 7405953784,
+            "mtime_ns": 1793799417927969598
+          },
+          {
+            "name": "model-00012-of-00048.safetensors",
+            "size": 7389759032,
+            "mtime_ns": 1793799453902975458
+          },
+          {
+            "name": "model-00013-of-00048.safetensors",
+            "size": 7389761368,
+            "mtime_ns": 1793799887390073275
+          },
+          {
+            "name": "model-00014-of-00048.safetensors",
+            "size": 7389761368,
+            "mtime_ns": 1793800648733865157
+          },
+          {
+            "name": "model-00015-of-00048.safetensors",
+            "size": 7389761368,
+            "mtime_ns": 1793800034194189400
+          },
+          {
+            "name": "model-00016-of-00048.safetensors",
+            "size": 7389761368,
+            "mtime_ns": 1793799851326158565
+          },
+          {
+            "name": "model-00017-of-00048.safetensors",
+            "size": 7405956128,
+            "mtime_ns": 1793801711442948104
+          },
+          {
+            "name": "model-00018-of-00048.safetensors",
+            "size": 7389761368,
+            "mtime_ns": 1793802436630078371
+          },
+          {
+            "name": "model-00019-of-00048.safetensors",
+            "size": 7389761368,
+            "mtime_ns": 1793799727710910613
+          },
+          {
+            "name": "model-00020-of-00048.safetensors",
+            "size": 7389761368,
+            "mtime_ns": 1793799959084625377
+          },
+          {
+            "name": "model-00021-of-00048.safetensors",
+            "size": 7389761368,
+            "mtime_ns": 1793800317345128751
+          },
+          {
+            "name": "model-00022-of-00048.safetensors",
+            "size": 7389761368,
+            "mtime_ns": 1793800442690309368
+          },
+          {
+            "name": "model-00023-of-00048.safetensors",
+            "size": 7400713088,
+            "mtime_ns": 1793800529369778435
+          },
+          {
+            "name": "model-00024-of-00048.safetensors",
+            "size": 7389761368,
+            "mtime_ns": 1793800325260974036
+          },
+          {
+            "name": "model-00025-of-00048.safetensors",
+            "size": 7389761368,
+            "mtime_ns": 1793800761325647401
+          },
+          {
+            "name": "model-00026-of-00048.safetensors",
+            "size": 7389761368,
+            "mtime_ns": 1793800941814209522
+          },
+          {
+            "name": "model-00027-of-00048.safetensors",
+            "size": 7395337384,
+            "mtime_ns": 1793800846504151964
+          },
+          {
+            "name": "model-00028-of-00048.safetensors",
+            "size": 7389761368,
+            "mtime_ns": 1793800967169044378
+          },
+          {
+            "name": "model-00029-of-00048.safetensors",
+            "size": 7389761368,
+            "mtime_ns": 1793801625694327739
+          },
+          {
+            "name": "model-00030-of-00048.safetensors",
+            "size": 7389761368,
+            "mtime_ns": 1793800940272311588
+          },
+          {
+            "name": "model-00031-of-00048.safetensors",
+            "size": 7395337384,
+            "mtime_ns": 1793801141939436639
+          },
+          {
+            "name": "model-00032-of-00048.safetensors",
+            "size": 7389761368,
+            "mtime_ns": 1793802300988926888
+          },
+          {
+            "name": "model-00033-of-00048.safetensors",
+            "size": 7389761368,
+            "mtime_ns": 1793801269169703784
+          },
+          {
+            "name": "model-00034-of-00048.safetensors",
+            "size": 7389761368,
+            "mtime_ns": 1793801268387681238
+          },
+          {
+            "name": "model-00035-of-00048.safetensors",
+            "size": 7395337384,
+            "mtime_ns": 1793801331020724038
+          },
+          {
+            "name": "model-00036-of-00048.safetensors",
+            "size": 7389761368,
+            "mtime_ns": 1793801470442489224
+          },
+          {
+            "name": "model-00037-of-00048.safetensors",
+            "size": 7389761368,
+            "mtime_ns": 1793801585123611073
+          },
+          {
+            "name": "model-00038-of-00048.safetensors",
+            "size": 7389761368,
+            "mtime_ns": 1793801580655244688
+          },
+          {
+            "name": "model-00039-of-00048.safetensors",
+            "size": 7395337384,
+            "mtime_ns": 1793801824842226139
+          },
+          {
+            "name": "model-00040-of-00048.safetensors",
+            "size": 7389761368,
+            "mtime_ns": 1793802031439228456
+          },
+          {
+            "name": "model-00041-of-00048.safetensors",
+            "size": 7389761368,
+            "mtime_ns": 1793801786717210035
+          },
+          {
+            "name": "model-00042-of-00048.safetensors",
+            "size": 7389761368,
+            "mtime_ns": 1793802037712280735
+          },
+          {
+            "name": "model-00043-of-00048.safetensors",
+            "size": 1323837624,
+            "mtime_ns": 1793801699213395957
+          },
+          {
+            "name": "model-00044-of-00048.safetensors",
+            "size": 2652728736,
+            "mtime_ns": 1793802632855191648
+          },
+          {
+            "name": "model-00045-of-00048.safetensors",
+            "size": 2573998176,
+            "mtime_ns": 1793801846034941270
+          },
+          {
+            "name": "model-00046-of-00048.safetensors",
+            "size": 2706402896,
+            "mtime_ns": 1793802142519867519
+          },
+          {
+            "name": "model-00047-of-00048.safetensors",
+            "size": 101535150936,
+            "mtime_ns": 1793804673822314347
+          },
+          {
+            "name": "model-00048-of-00048.safetensors",
+            "size": 101537926640,
+            "mtime_ns": 1793804720755082684
+          },
+          {
+            "name": "model.safetensors.index.json",
+            "size": 7470294,
+            "mtime_ns": 1793802043721152374,
+            "sha256": "74b0686a3d2891980d5e303251b075a3bccae2c2ff650747db2620a649b98fa8"
+          },
+          {
+            "name": "tokenizer.json",
+            "size": 6367257,
+            "mtime_ns": 1793802045082547794,
+            "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+          },
+          {
+            "name": "tokenizer_config.json",
+            "size": 801,
+            "mtime_ns": 1793802046262036294,
+            "sha256": "6ac8c8dc065ed118161d02dd532749ae3f52c243deac27872134fae2f50d8547"
+          }
+        ],
+        "fingerprint": "5d82ad0f6d268a07d547fce2aa04fbbe225ddb073519ffddb1ed57ee87053663"
+      },
+      "request_count": 16,
+      "overall": {},
+      "bins": [],
+      "sampling": {
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "max_new_tokens": 512,
+        "seed": 42,
+        "concurrency": 1,
+        "protocol": "native",
+        "warmup_requests": 1
+      },
+      "performance": {
+        "wall_seconds": 127.34513298422098,
+        "completion_tokens": 5674,
+        "output_tokens_per_second": 44.55608052726327,
+        "request_latency_p50_seconds": 8.53963394742459,
+        "request_latency_p95_seconds": 9.194267334416509,
+        "timing_scope": "nonstreaming HTTP end-to-end; excludes warmup"
+      }
+    },
+    "dspark": {
+      "schema_version": 1,
+      "stage": "serving",
+      "complete": true,
+      "checkpoint": "/gpfs/shared-model-weight/models/deepseek-ai/DeepSeek-V4.1-Flash-1017",
+      "runtime": {
+        "version": "0.0.0.dev1+g38d9e4a3f",
+        "chunked_prefill_size": 4096,
+        "context_length": 69632,
+        "disable_radix_cache": true,
+        "json_model_override_args": "{}",
+        "max_running_requests": 1,
+        "model_path": "/gpfs/shared-model-weight/models/deepseek-ai/DeepSeek-V4.1-Flash-1017",
+        "random_seed": 42,
+        "speculative_algorithm": "DSPARK",
+        "speculative_draft_model_path": "/gpfs/shared-model-weight/models/deepseek-ai/DeepSeek-V4.1-Flash-1017",
+        "speculative_num_draft_tokens": 6,
+        "weight_version": "default"
+      },
+      "prompts_sha256": "32eec7bd5b1cd419a036c3dbcccafb831602fed1a5c680f112d5859c7c7ae1e0",
+      "checkpoint_identity": {
+        "format": "external-path-config-sha256-shard-stat-v1",
+        "path": "/gpfs/shared-model-weight/models/deepseek-ai/DeepSeek-V4.1-Flash-1017",
+        "files": [
+          {
+            "name": ".gitattributes",
+            "size": 2143,
+            "mtime_ns": 1793798747390931833
+          },
+          {
+            "name": "LICENSE",
+            "size": 1084,
+            "mtime_ns": 1793798747353981231
+          },
+          {
+            "name": "README.md",
+            "size": 5231,
+            "mtime_ns": 1793798747313730000
+          },
+          {
+            "name": "config.json",
+            "size": 3311,
+            "mtime_ns": 1793798747323810098,
+            "sha256": "8be45ce0476004a3f529fd896115a4a2e800a129ad2d3ec05b16050f52e21879"
+          },
+          {
+            "name": "configuration.json",
+            "size": 26,
+            "mtime_ns": 1793798747356952287,
+            "sha256": "563571360b3c5a4cf9b14b09732f686a8ed9da2d0dfcd1728d72140b4aeb1467"
+          },
+          {
+            "name": "encoding/README.md",
+            "size": 12164,
+            "mtime_ns": 1793798747334745212
+          },
+          {
+            "name": "encoding/__pycache__/encoding.cpython-310.pyc",
+            "size": 25581,
+            "mtime_ns": 1793896503472725000
+          },
+          {
+            "name": "encoding/encoding.py",
+            "size": 37962,
+            "mtime_ns": 1793798747397129201
+          },
+          {
+            "name": "encoding/test_encoding.py",
+            "size": 22449,
+            "mtime_ns": 1793798747404769072
+          },
+          {
+            "name": "encoding/tests/test_input_1.json",
+            "size": 2761,
+            "mtime_ns": 1793798747687222030,
+            "sha256": "6a5a86694e47169c8f0c9243a7e24cc5db05447be0d3d3a9891034e913c518de"
+          },
+          {
+            "name": "encoding/tests/test_input_2.json",
+            "size": 527,
+            "mtime_ns": 1793798747638990085,
+            "sha256": "fd985cda88e8640b8e2404d8e659f7006cad204eb41f73c9e6662b1f218c01aa"
+          },
+          {
+            "name": "encoding/tests/test_input_3.json",
+            "size": 2554,
+            "mtime_ns": 1793798747715598026,
+            "sha256": "4207613f15c79b95ad92074bdb8b2b81c5ce9cfdf15b7a67f58ded6bb3ec4fa5"
+          },
+          {
+            "name": "encoding/tests/test_input_4.json",
+            "size": 712,
+            "mtime_ns": 1793798747711304819,
+            "sha256": "4c3890a7bc042ec6396d98d024a39a73cdcffbe1d0253e852da0c35e65296f3e"
+          },
+          {
+            "name": "encoding/tests/test_input_5.json",
+            "size": 1143,
+            "mtime_ns": 1793798747696052473,
+            "sha256": "88289b0aac8d650aa55c4ffeb392818fff3a0ac83c2293ddfd90546804d5e5c4"
+          },
+          {
+            "name": "encoding/tests/test_output_1.txt",
+            "size": 2476,
+            "mtime_ns": 1793798747705659422
+          },
+          {
+            "name": "encoding/tests/test_output_2.txt",
+            "size": 294,
+            "mtime_ns": 1793798747733495947
+          },
+          {
+            "name": "encoding/tests/test_output_3.txt",
+            "size": 2481,
+            "mtime_ns": 1793798747704171814
+          },
+          {
+            "name": "encoding/tests/test_output_4.txt",
+            "size": 574,
+            "mtime_ns": 1793798747976459930
+          },
+          {
+            "name": "encoding/tests/test_output_5.txt",
+            "size": 408,
+            "mtime_ns": 1793798748017283365
+          },
+          {
+            "name": "inference/README.md",
+            "size": 2029,
+            "mtime_ns": 1793798748006655981
+          },
+          {
+            "name": "inference/config.json",
+            "size": 1982,
+            "mtime_ns": 1793798748009085020,
+            "sha256": "2e84f45cf1dac8c7fcbb200e96667d4b913275690668ed496f24c7747207a809"
+          },
+          {
+            "name": "inference/convert.py",
+            "size": 9458,
+            "mtime_ns": 1793798748016266528
+          },
+          {
+            "name": "inference/engram.py",
+            "size": 8138,
+            "mtime_ns": 1793798748034920000
+          },
+          {
+            "name": "inference/examples/example.txt",
+            "size": 332,
+            "mtime_ns": 1793798748004710012
+          },
+          {
+            "name": "inference/examples/example_harmony.json",
+            "size": 2156,
+            "mtime_ns": 1793798748016552938,
+            "sha256": "44ae84a3cbd360b1b8d303ed4006756afb77e5d014c4abb7c61ff9b9a094f6ea"
+          },
+          {
+            "name": "inference/examples/images/carrots.jpeg",
+            "size": 212495,
+            "mtime_ns": 1793798748492899525
+          },
+          {
+            "name": "inference/examples/images/corn.jpeg",
+            "size": 56122,
+            "mtime_ns": 1793798748466897538
+          },
+          {
+            "name": "inference/generate.py",
+            "size": 8722,
+            "mtime_ns": 1793798748347026838
+          },
+          {
+            "name": "inference/image_processor.py",
+            "size": 7699,
+            "mtime_ns": 1793798748341537000
+          },
+          {
+            "name": "inference/kernel.py",
+            "size": 23790,
+            "mtime_ns": 1793798748385362949
+          },
+          {
+            "name": "inference/model.py",
+            "size": 61669,
+            "mtime_ns": 1793798748440612339
+          },
+          {
+            "name": "inference/requirements.txt",
+            "size": 98,
+            "mtime_ns": 1793798748378993279
+          },
+          {
+            "name": "inference/run.sh",
+            "size": 1759,
+            "mtime_ns": 1793798748393312253
+          },
+          {
+            "name": "inference/vision.py",
+            "size": 4457,
+            "mtime_ns": 1793798748664935000
+          },
+          {
+            "name": "model-00001-of-00048.safetensors",
+            "size": 970533624,
+            "mtime_ns": 1793798830570736426
+          },
+          {
+            "name": "model-00002-of-00048.safetensors",
+            "size": 1323858272,
+            "mtime_ns": 1793798819532159527
+          },
+          {
+            "name": "model-00003-of-00048.safetensors",
+            "size": 7389759032,
+            "mtime_ns": 1793799806314524538
+          },
+          {
+            "name": "model-00004-of-00048.safetensors",
+            "size": 7389759032,
+            "mtime_ns": 1793799092441532055
+          },
+          {
+            "name": "model-00005-of-00048.safetensors",
+            "size": 7405953784,
+            "mtime_ns": 1793799117493005989
+          },
+          {
+            "name": "model-00006-of-00048.safetensors",
+            "size": 7389759032,
+            "mtime_ns": 1793799361655116314
+          },
+          {
+            "name": "model-00007-of-00048.safetensors",
+            "size": 7389759032,
+            "mtime_ns": 1793799099441908925
+          },
+          {
+            "name": "model-00008-of-00048.safetensors",
+            "size": 7389759032,
+            "mtime_ns": 1793799117269070738
+          },
+          {
+            "name": "model-00009-of-00048.safetensors",
+            "size": 7389759032,
+            "mtime_ns": 1793799314338409578
+          },
+          {
+            "name": "model-00010-of-00048.safetensors",
+            "size": 7389759032,
+            "mtime_ns": 1793799392909398908
+          },
+          {
+            "name": "model-00011-of-00048.safetensors",
+            "size": 7405953784,
+            "mtime_ns": 1793799417927969598
+          },
+          {
+            "name": "model-00012-of-00048.safetensors",
+            "size": 7389759032,
+            "mtime_ns": 1793799453902975458
+          },
+          {
+            "name": "model-00013-of-00048.safetensors",
+            "size": 7389761368,
+            "mtime_ns": 1793799887390073275
+          },
+          {
+            "name": "model-00014-of-00048.safetensors",
+            "size": 7389761368,
+            "mtime_ns": 1793800648733865157
+          },
+          {
+            "name": "model-00015-of-00048.safetensors",
+            "size": 7389761368,
+            "mtime_ns": 1793800034194189400
+          },
+          {
+            "name": "model-00016-of-00048.safetensors",
+            "size": 7389761368,
+            "mtime_ns": 1793799851326158565
+          },
+          {
+            "name": "model-00017-of-00048.safetensors",
+            "size": 7405956128,
+            "mtime_ns": 1793801711442948104
+          },
+          {
+            "name": "model-00018-of-00048.safetensors",
+            "size": 7389761368,
+            "mtime_ns": 1793802436630078371
+          },
+          {
+            "name": "model-00019-of-00048.safetensors",
+            "size": 7389761368,
+            "mtime_ns": 1793799727710910613
+          },
+          {
+            "name": "model-00020-of-00048.safetensors",
+            "size": 7389761368,
+            "mtime_ns": 1793799959084625377
+          },
+          {
+            "name": "model-00021-of-00048.safetensors",
+            "size": 7389761368,
+            "mtime_ns": 1793800317345128751
+          },
+          {
+            "name": "model-00022-of-00048.safetensors",
+            "size": 7389761368,
+            "mtime_ns": 1793800442690309368
+          },
+          {
+            "name": "model-00023-of-00048.safetensors",
+            "size": 7400713088,
+            "mtime_ns": 1793800529369778435
+          },
+          {
+            "name": "model-00024-of-00048.safetensors",
+            "size": 7389761368,
+            "mtime_ns": 1793800325260974036
+          },
+          {
+            "name": "model-00025-of-00048.safetensors",
+            "size": 7389761368,
+            "mtime_ns": 1793800761325647401
+          },
+          {
+            "name": "model-00026-of-00048.safetensors",
+            "size": 7389761368,
+            "mtime_ns": 1793800941814209522
+          },
+          {
+            "name": "model-00027-of-00048.safetensors",
+            "size": 7395337384,
+            "mtime_ns": 1793800846504151964
+          },
+          {
+            "name": "model-00028-of-00048.safetensors",
+            "size": 7389761368,
+            "mtime_ns": 1793800967169044378
+          },
+          {
+            "name": "model-00029-of-00048.safetensors",
+            "size": 7389761368,
+            "mtime_ns": 1793801625694327739
+          },
+          {
+            "name": "model-00030-of-00048.safetensors",
+            "size": 7389761368,
+            "mtime_ns": 1793800940272311588
+          },
+          {
+            "name": "model-00031-of-00048.safetensors",
+            "size": 7395337384,
+            "mtime_ns": 1793801141939436639
+          },
+          {
+            "name": "model-00032-of-00048.safetensors",
+            "size": 7389761368,
+            "mtime_ns": 1793802300988926888
+          },
+          {
+            "name": "model-00033-of-00048.safetensors",
+            "size": 7389761368,
+            "mtime_ns": 1793801269169703784
+          },
+          {
+            "name": "model-00034-of-00048.safetensors",
+            "size": 7389761368,
+            "mtime_ns": 1793801268387681238
+          },
+          {
+            "name": "model-00035-of-00048.safetensors",
+            "size": 7395337384,
+            "mtime_ns": 1793801331020724038
+          },
+          {
+            "name": "model-00036-of-00048.safetensors",
+            "size": 7389761368,
+            "mtime_ns": 1793801470442489224
+          },
+          {
+            "name": "model-00037-of-00048.safetensors",
+            "size": 7389761368,
+            "mtime_ns": 1793801585123611073
+          },
+          {
+            "name": "model-00038-of-00048.safetensors",
+            "size": 7389761368,
+            "mtime_ns": 1793801580655244688
+          },
+          {
+            "name": "model-00039-of-00048.safetensors",
+            "size": 7395337384,
+            "mtime_ns": 1793801824842226139
+          },
+          {
+            "name": "model-00040-of-00048.safetensors",
+            "size": 7389761368,
+            "mtime_ns": 1793802031439228456
+          },
+          {
+            "name": "model-00041-of-00048.safetensors",
+            "size": 7389761368,
+            "mtime_ns": 1793801786717210035
+          },
+          {
+            "name": "model-00042-of-00048.safetensors",
+            "size": 7389761368,
+            "mtime_ns": 1793802037712280735
+          },
+          {
+            "name": "model-00043-of-00048.safetensors",
+            "size": 1323837624,
+            "mtime_ns": 1793801699213395957
+          },
+          {
+            "name": "model-00044-of-00048.safetensors",
+            "size": 2652728736,
+            "mtime_ns": 1793802632855191648
+          },
+          {
+            "name": "model-00045-of-00048.safetensors",
+            "size": 2573998176,
+            "mtime_ns": 1793801846034941270
+          },
+          {
+            "name": "model-00046-of-00048.safetensors",
+            "size": 2706402896,
+            "mtime_ns": 1793802142519867519
+          },
+          {
+            "name": "model-00047-of-00048.safetensors",
+            "size": 101535150936,
+            "mtime_ns": 1793804673822314347
+          },
+          {
+            "name": "model-00048-of-00048.safetensors",
+            "size": 101537926640,
+            "mtime_ns": 1793804720755082684
+          },
+          {
+            "name": "model.safetensors.index.json",
+            "size": 7470294,
+            "mtime_ns": 1793802043721152374,
+            "sha256": "74b0686a3d2891980d5e303251b075a3bccae2c2ff650747db2620a649b98fa8"
+          },
+          {
+            "name": "tokenizer.json",
+            "size": 6367257,
+            "mtime_ns": 1793802045082547794,
+            "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+          },
+          {
+            "name": "tokenizer_config.json",
+            "size": 801,
+            "mtime_ns": 1793802046262036294,
+            "sha256": "6ac8c8dc065ed118161d02dd532749ae3f52c243deac27872134fae2f50d8547"
+          }
+        ],
+        "fingerprint": "5d82ad0f6d268a07d547fce2aa04fbbe225ddb073519ffddb1ed57ee87053663"
+      },
+      "request_count": 16,
+      "overall": {
+        "al": {
+          "value": 4.193258426966292,
+          "numerator": 5598.0,
+          "denominator": 1335.0
+        }
+      },
+      "bins": [],
+      "al_population": {
+        "verified_requests": 14,
+        "prefill_only_requests": 2,
+        "prefill_only_output_tokens": 2,
+        "scope": "AL excludes requests completed by prefill; performance and receipts include every request"
+      },
+      "sampling": {
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "max_new_tokens": 512,
+        "seed": 42,
+        "concurrency": 1,
+        "protocol": "native",
+        "warmup_requests": 1
+      },
+      "performance": {
+        "wall_seconds": 101.04383135028183,
+        "completion_tokens": 5600,
+        "output_tokens_per_second": 55.42149308043217,
+        "request_latency_p50_seconds": 6.380330367945135,
+        "request_latency_p95_seconds": 7.04823337122798,
+        "timing_scope": "nonstreaming HTTP end-to-end; excludes warmup"
+      },
+      "definition": "committed output tokens / verify cycles, including actual correction/bonus tokens"
+    },
+    "hybrid": {
+      "schema_version": 1,
+      "stage": "serving",
+      "complete": true,
+      "checkpoint": "/gpfs/shared-model-weight/models/deepseek-ai/DeepSeek-V4.1-Flash-1017",
+      "runtime": {
+        "version": "0.0.0.dev1+g38d9e4a3f",
+        "chunked_prefill_size": 4096,
+        "context_length": 69632,
+        "disable_radix_cache": true,
+        "json_model_override_args": "{}",
+        "max_running_requests": 1,
+        "model_path": "/gpfs/shared-model-weight/models/deepseek-ai/DeepSeek-V4.1-Flash-1017",
+        "random_seed": 42,
+        "speculative_algorithm": "DSPARK",
+        "speculative_draft_model_path": "/gpfs/shared-model-weight/models/deepseek-ai/DeepSeek-V4.1-Flash-1017",
+        "speculative_num_draft_tokens": 16,
+        "weight_version": "default"
+      },
+      "prompts_sha256": "32eec7bd5b1cd419a036c3dbcccafb831602fed1a5c680f112d5859c7c7ae1e0",
+      "checkpoint_identity": {
+        "format": "external-path-config-sha256-shard-stat-v1",
+        "path": "/gpfs/shared-model-weight/models/deepseek-ai/DeepSeek-V4.1-Flash-1017",
+        "files": [
+          {
+            "name": ".gitattributes",
+            "size": 2143,
+            "mtime_ns": 1793798747390931833
+          },
+          {
+            "name": "LICENSE",
+            "size": 1084,
+            "mtime_ns": 1793798747353981231
+          },
+          {
+            "name": "README.md",
+            "size": 5231,
+            "mtime_ns": 1793798747313730000
+          },
+          {
+            "name": "config.json",
+            "size": 3311,
+            "mtime_ns": 1793798747323810098,
+            "sha256": "8be45ce0476004a3f529fd896115a4a2e800a129ad2d3ec05b16050f52e21879"
+          },
+          {
+            "name": "configuration.json",
+            "size": 26,
+            "mtime_ns": 1793798747356952287,
+            "sha256": "563571360b3c5a4cf9b14b09732f686a8ed9da2d0dfcd1728d72140b4aeb1467"
+          },
+          {
+            "name": "encoding/README.md",
+            "size": 12164,
+            "mtime_ns": 1793798747334745212
+          },
+          {
+            "name": "encoding/__pycache__/encoding.cpython-310.pyc",
+            "size": 25581,
+            "mtime_ns": 1793896503472725000
+          },
+          {
+            "name": "encoding/encoding.py",
+            "size": 37962,
+            "mtime_ns": 1793798747397129201
+          },
+          {
+            "name": "encoding/test_encoding.py",
+            "size": 22449,
+            "mtime_ns": 1793798747404769072
+          },
+          {
+            "name": "encoding/tests/test_input_1.json",
+            "size": 2761,
+            "mtime_ns": 1793798747687222030,
+            "sha256": "6a5a86694e47169c8f0c9243a7e24cc5db05447be0d3d3a9891034e913c518de"
+          },
+          {
+            "name": "encoding/tests/test_input_2.json",
+            "size": 527,
+            "mtime_ns": 1793798747638990085,
+            "sha256": "fd985cda88e8640b8e2404d8e659f7006cad204eb41f73c9e6662b1f218c01aa"
+          },
+          {
+            "name": "encoding/tests/test_input_3.json",
+            "size": 2554,
+            "mtime_ns": 1793798747715598026,
+            "sha256": "4207613f15c79b95ad92074bdb8b2b81c5ce9cfdf15b7a67f58ded6bb3ec4fa5"
+          },
+          {
+            "name": "encoding/tests/test_input_4.json",
+            "size": 712,
+            "mtime_ns": 1793798747711304819,
+            "sha256": "4c3890a7bc042ec6396d98d024a39a73cdcffbe1d0253e852da0c35e65296f3e"
+          },
+          {
+            "name": "encoding/tests/test_input_5.json",
+            "size": 1143,
+            "mtime_ns": 1793798747696052473,
+            "sha256": "88289b0aac8d650aa55c4ffeb392818fff3a0ac83c2293ddfd90546804d5e5c4"
+          },
+          {
+            "name": "encoding/tests/test_output_1.txt",
+            "size": 2476,
+            "mtime_ns": 1793798747705659422
+          },
+          {
+            "name": "encoding/tests/test_output_2.txt",
+            "size": 294,
+            "mtime_ns": 1793798747733495947
+          },
+          {
+            "name": "encoding/tests/test_output_3.txt",
+            "size": 2481,
+            "mtime_ns": 1793798747704171814
+          },
+          {
+            "name": "encoding/tests/test_output_4.txt",
+            "size": 574,
+            "mtime_ns": 1793798747976459930
+          },
+          {
+            "name": "encoding/tests/test_output_5.txt",
+            "size": 408,
+            "mtime_ns": 1793798748017283365
+          },
+          {
+            "name": "inference/README.md",
+            "size": 2029,
+            "mtime_ns": 1793798748006655981
+          },
+          {
+            "name": "inference/config.json",
+            "size": 1982,
+            "mtime_ns": 1793798748009085020,
+            "sha256": "2e84f45cf1dac8c7fcbb200e96667d4b913275690668ed496f24c7747207a809"
+          },
+          {
+            "name": "inference/convert.py",
+            "size": 9458,
+            "mtime_ns": 1793798748016266528
+          },
+          {
+            "name": "inference/engram.py",
+            "size": 8138,
+            "mtime_ns": 1793798748034920000
+          },
+          {
+            "name": "inference/examples/example.txt",
+            "size": 332,
+            "mtime_ns": 1793798748004710012
+          },
+          {
+            "name": "inference/examples/example_harmony.json",
+            "size": 2156,
+            "mtime_ns": 1793798748016552938,
+            "sha256": "44ae84a3cbd360b1b8d303ed4006756afb77e5d014c4abb7c61ff9b9a094f6ea"
+          },
+          {
+            "name": "inference/examples/images/carrots.jpeg",
+            "size": 212495,
+            "mtime_ns": 1793798748492899525
+          },
+          {
+            "name": "inference/examples/images/corn.jpeg",
+            "size": 56122,
+            "mtime_ns": 1793798748466897538
+          },
+          {
+            "name": "inference/generate.py",
+            "size": 8722,
+            "mtime_ns": 1793798748347026838
+          },
+          {
+            "name": "inference/image_processor.py",
+            "size": 7699,
+            "mtime_ns": 1793798748341537000
+          },
+          {
+            "name": "inference/kernel.py",
+            "size": 23790,
+            "mtime_ns": 1793798748385362949
+          },
+          {
+            "name": "inference/model.py",
+            "size": 61669,
+            "mtime_ns": 1793798748440612339
+          },
+          {
+            "name": "inference/requirements.txt",
+            "size": 98,
+            "mtime_ns": 1793798748378993279
+          },
+          {
+            "name": "inference/run.sh",
+            "size": 1759,
+            "mtime_ns": 1793798748393312253
+          },
+          {
+            "name": "inference/vision.py",
+            "size": 4457,
+            "mtime_ns": 1793798748664935000
+          },
+          {
+            "name": "model-00001-of-00048.safetensors",
+            "size": 970533624,
+            "mtime_ns": 1793798830570736426
+          },
+          {
+            "name": "model-00002-of-00048.safetensors",
+            "size": 1323858272,
+            "mtime_ns": 1793798819532159527
+          },
+          {
+            "name": "model-00003-of-00048.safetensors",
+            "size": 7389759032,
+            "mtime_ns": 1793799806314524538
+          },
+          {
+            "name": "model-00004-of-00048.safetensors",
+            "size": 7389759032,
+            "mtime_ns": 1793799092441532055
+          },
+          {
+            "name": "model-00005-of-00048.safetensors",
+            "size": 7405953784,
+            "mtime_ns": 1793799117493005989
+          },
+          {
+            "name": "model-00006-of-00048.safetensors",
+            "size": 7389759032,
+            "mtime_ns": 1793799361655116314
+          },
+          {
+            "name": "model-00007-of-00048.safetensors",
+            "size": 7389759032,
+            "mtime_ns": 1793799099441908925
+          },
+          {
+            "name": "model-00008-of-00048.safetensors",
+            "size": 7389759032,
+            "mtime_ns": 1793799117269070738
+          },
+          {
+            "name": "model-00009-of-00048.safetensors",
+            "size": 7389759032,
+            "mtime_ns": 1793799314338409578
+          },
+          {
+            "name": "model-00010-of-00048.safetensors",
+            "size": 7389759032,
+            "mtime_ns": 1793799392909398908
+          },
+          {
+            "name": "model-00011-of-00048.safetensors",
+            "size": 7405953784,
+            "mtime_ns": 1793799417927969598
+          },
+          {
+            "name": "model-00012-of-00048.safetensors",
+            "size": 7389759032,
+            "mtime_ns": 1793799453902975458
+          },
+          {
+            "name": "model-00013-of-00048.safetensors",
+            "size": 7389761368,
+            "mtime_ns": 1793799887390073275
+          },
+          {
+            "name": "model-00014-of-00048.safetensors",
+            "size": 7389761368,
+            "mtime_ns": 1793800648733865157
+          },
+          {
+            "name": "model-00015-of-00048.safetensors",
+            "size": 7389761368,
+            "mtime_ns": 1793800034194189400
+          },
+          {
+            "name": "model-00016-of-00048.safetensors",
+            "size": 7389761368,
+            "mtime_ns": 1793799851326158565
+          },
+          {
+            "name": "model-00017-of-00048.safetensors",
+            "size": 7405956128,
+            "mtime_ns": 1793801711442948104
+          },
+          {
+            "name": "model-00018-of-00048.safetensors",
+            "size": 7389761368,
+            "mtime_ns": 1793802436630078371
+          },
+          {
+            "name": "model-00019-of-00048.safetensors",
+            "size": 7389761368,
+            "mtime_ns": 1793799727710910613
+          },
+          {
+            "name": "model-00020-of-00048.safetensors",
+            "size": 7389761368,
+            "mtime_ns": 1793799959084625377
+          },
+          {
+            "name": "model-00021-of-00048.safetensors",
+            "size": 7389761368,
+            "mtime_ns": 1793800317345128751
+          },
+          {
+            "name": "model-00022-of-00048.safetensors",
+            "size": 7389761368,
+            "mtime_ns": 1793800442690309368
+          },
+          {
+            "name": "model-00023-of-00048.safetensors",
+            "size": 7400713088,
+            "mtime_ns": 1793800529369778435
+          },
+          {
+            "name": "model-00024-of-00048.safetensors",
+            "size": 7389761368,
+            "mtime_ns": 1793800325260974036
+          },
+          {
+            "name": "model-00025-of-00048.safetensors",
+            "size": 7389761368,
+            "mtime_ns": 1793800761325647401
+          },
+          {
+            "name": "model-00026-of-00048.safetensors",
+            "size": 7389761368,
+            "mtime_ns": 1793800941814209522
+          },
+          {
+            "name": "model-00027-of-00048.safetensors",
+            "size": 7395337384,
+            "mtime_ns": 1793800846504151964
+          },
+          {
+            "name": "model-00028-of-00048.safetensors",
+            "size": 7389761368,
+            "mtime_ns": 1793800967169044378
+          },
+          {
+            "name": "model-00029-of-00048.safetensors",
+            "size": 7389761368,
+            "mtime_ns": 1793801625694327739
+          },
+          {
+            "name": "model-00030-of-00048.safetensors",
+            "size": 7389761368,
+            "mtime_ns": 1793800940272311588
+          },
+          {
+            "name": "model-00031-of-00048.safetensors",
+            "size": 7395337384,
+            "mtime_ns": 1793801141939436639
+          },
+          {
+            "name": "model-00032-of-00048.safetensors",
+            "size": 7389761368,
+            "mtime_ns": 1793802300988926888
+          },
+          {
+            "name": "model-00033-of-00048.safetensors",
+            "size": 7389761368,
+            "mtime_ns": 1793801269169703784
+          },
+          {
+            "name": "model-00034-of-00048.safetensors",
+            "size": 7389761368,
+            "mtime_ns": 1793801268387681238
+          },
+          {
+            "name": "model-00035-of-00048.safetensors",
+            "size": 7395337384,
+            "mtime_ns": 1793801331020724038
+          },
+          {
+            "name": "model-00036-of-00048.safetensors",
+            "size": 7389761368,
+            "mtime_ns": 1793801470442489224
+          },
+          {
+            "name": "model-00037-of-00048.safetensors",
+            "size": 7389761368,
+            "mtime_ns": 1793801585123611073
+          },
+          {
+            "name": "model-00038-of-00048.safetensors",
+            "size": 7389761368,
+            "mtime_ns": 1793801580655244688
+          },
+          {
+            "name": "model-00039-of-00048.safetensors",
+            "size": 7395337384,
+            "mtime_ns": 1793801824842226139
+          },
+          {
+            "name": "model-00040-of-00048.safetensors",
+            "size": 7389761368,
+            "mtime_ns": 1793802031439228456
+          },
+          {
+            "name": "model-00041-of-00048.safetensors",
+            "size": 7389761368,
+            "mtime_ns": 1793801786717210035
+          },
+          {
+            "name": "model-00042-of-00048.safetensors",
+            "size": 7389761368,
+            "mtime_ns": 1793802037712280735
+          },
+          {
+            "name": "model-00043-of-00048.safetensors",
+            "size": 1323837624,
+            "mtime_ns": 1793801699213395957
+          },
+          {
+            "name": "model-00044-of-00048.safetensors",
+            "size": 2652728736,
+            "mtime_ns": 1793802632855191648
+          },
+          {
+            "name": "model-00045-of-00048.safetensors",
+            "size": 2573998176,
+            "mtime_ns": 1793801846034941270
+          },
+          {
+            "name": "model-00046-of-00048.safetensors",
+            "size": 2706402896,
+            "mtime_ns": 1793802142519867519
+          },
+          {
+            "name": "model-00047-of-00048.safetensors",
+            "size": 101535150936,
+            "mtime_ns": 1793804673822314347
+          },
+          {
+            "name": "model-00048-of-00048.safetensors",
+            "size": 101537926640,
+            "mtime_ns": 1793804720755082684
+          },
+          {
+            "name": "model.safetensors.index.json",
+            "size": 7470294,
+            "mtime_ns": 1793802043721152374,
+            "sha256": "74b0686a3d2891980d5e303251b075a3bccae2c2ff650747db2620a649b98fa8"
+          },
+          {
+            "name": "tokenizer.json",
+            "size": 6367257,
+            "mtime_ns": 1793802045082547794,
+            "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+          },
+          {
+            "name": "tokenizer_config.json",
+            "size": 801,
+            "mtime_ns": 1793802046262036294,
+            "sha256": "6ac8c8dc065ed118161d02dd532749ae3f52c243deac27872134fae2f50d8547"
+          }
+        ],
+        "fingerprint": "5d82ad0f6d268a07d547fce2aa04fbbe225ddb073519ffddb1ed57ee87053663"
+      },
+      "request_count": 16,
+      "overall": {
+        "al": {
+          "value": 4.308339709257843,
+          "numerator": 5631.0,
+          "denominator": 1307.0
+        }
+      },
+      "bins": [],
+      "al_population": {
+        "verified_requests": 14,
+        "prefill_only_requests": 2,
+        "prefill_only_output_tokens": 2,
+        "scope": "AL excludes requests completed by prefill; performance and receipts include every request"
+      },
+      "sampling": {
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "max_new_tokens": 512,
+        "seed": 42,
+        "concurrency": 1,
+        "protocol": "native",
+        "warmup_requests": 1
+      },
+      "performance": {
+        "wall_seconds": 103.33168402314186,
+        "completion_tokens": 5633,
+        "output_tokens_per_second": 54.5137733237605,
+        "request_latency_p50_seconds": 6.526354960165918,
+        "request_latency_p95_seconds": 7.4268944300711155,
+        "timing_scope": "nonstreaming HTTP end-to-end; excludes warmup"
+      },
+      "definition": "committed output tokens / verify cycles, including actual correction/bonus tokens"
+    }
+  },
+  "comparisons": {
+    "target-vs-dspark": false,
+    "target-vs-hybrid": false,
+    "dspark-vs-hybrid": false
+  },
+  "cycles": {
+    "dspark": {
+      "suites": {
+        "denovo-swe-validation-64k": {
+          "requests": 16,
+          "cycles": 1335,
+          "output_tokens": 5600,
+          "prefill_only_requests": 2,
+          "prefill_only_output_tokens": 2,
+          "verify_committed_tokens": 5584,
+          "maximum_commit": 6,
+          "ctx_min": 65537,
+          "ctx_max": 66047,
+          "al": 4.193258426966292,
+          "mean_verify_commit": 4.182771535580525
+        }
+      },
+      "total_cycles": 1335,
+      "requests": [
+        {
+          "sample_id": "denovo-3d92a40db805bcd98e10b93a-prefix-65536",
+          "input_tokens": 65536,
+          "output_tokens": 392,
+          "verify_cycles": 73,
+          "al": 5.36986301369863,
+          "mean_verify_commit": 5.3561643835616435,
+          "maximum_commit": 6
+        },
+        {
+          "sample_id": "denovo-b7922d72d397549a0b9c0684-prefix-65494",
+          "input_tokens": 65494,
+          "output_tokens": 1,
+          "verify_cycles": 0,
+          "al": null,
+          "mean_verify_commit": null,
+          "maximum_commit": 0
+        },
+        {
+          "sample_id": "denovo-d3f036044dbe1e1e2e3333f3-prefix-65536",
+          "input_tokens": 65536,
+          "output_tokens": 225,
+          "verify_cycles": 50,
+          "al": 4.5,
+          "mean_verify_commit": 4.48,
+          "maximum_commit": 6
+        },
+        {
+          "sample_id": "denovo-d18b39ff0d1b8b6786aefa9b-prefix-65536",
+          "input_tokens": 65536,
+          "output_tokens": 512,
+          "verify_cycles": 100,
+          "al": 5.12,
+          "mean_verify_commit": 5.11,
+          "maximum_commit": 6
+        },
+        {
+          "sample_id": "denovo-aaed8b011ec055206c02c02e-prefix-65536",
+          "input_tokens": 65536,
+          "output_tokens": 512,
+          "verify_cycles": 133,
+          "al": 3.8496240601503757,
+          "mean_verify_commit": 3.8421052631578947,
+          "maximum_commit": 6
+        },
+        {
+          "sample_id": "denovo-9f3e4d043ada559eb4bd7932-prefix-65536",
+          "input_tokens": 65536,
+          "output_tokens": 499,
+          "verify_cycles": 101,
+          "al": 4.9405940594059405,
+          "mean_verify_commit": 4.930693069306931,
+          "maximum_commit": 6
+        },
+        {
+          "sample_id": "denovo-e38565c488931794a45b8f9e-prefix-65536",
+          "input_tokens": 65536,
+          "output_tokens": 512,
+          "verify_cycles": 148,
+          "al": 3.4594594594594597,
+          "mean_verify_commit": 3.4527027027027026,
+          "maximum_commit": 6
+        },
+        {
+          "sample_id": "denovo-41153e2e89a4456c79517dd5-prefix-65536",
+          "input_tokens": 65536,
+          "output_tokens": 173,
+          "verify_cycles": 49,
+          "al": 3.5306122448979593,
+          "mean_verify_commit": 3.510204081632653,
+          "maximum_commit": 6
+        },
+        {
+          "sample_id": "denovo-ceea581165389f620fb89626-prefix-65536",
+          "input_tokens": 65536,
+          "output_tokens": 512,
+          "verify_cycles": 140,
+          "al": 3.657142857142857,
+          "mean_verify_commit": 3.65,
+          "maximum_commit": 6
+        },
+        {
+          "sample_id": "denovo-d39830ad81d8c5f76c44b63d-prefix-65522",
+          "input_tokens": 65522,
+          "output_tokens": 1,
+          "verify_cycles": 0,
+          "al": null,
+          "mean_verify_commit": null,
+          "maximum_commit": 0
+        },
+        {
+          "sample_id": "denovo-6b1f7b35bedd17b4f9775bf6-prefix-65536",
+          "input_tokens": 65536,
+          "output_tokens": 295,
+          "verify_cycles": 80,
+          "al": 3.6875,
+          "mean_verify_commit": 3.675,
+          "maximum_commit": 6
+        },
+        {
+          "sample_id": "denovo-20740c7f2c0f241deb0ee965-prefix-65536",
+          "input_tokens": 65536,
+          "output_tokens": 512,
+          "verify_cycles": 143,
+          "al": 3.5804195804195804,
+          "mean_verify_commit": 3.5734265734265733,
+          "maximum_commit": 6
+        },
+        {
+          "sample_id": "denovo-d71fbfb145a0acf001a20716-prefix-65536",
+          "input_tokens": 65536,
+          "output_tokens": 319,
+          "verify_cycles": 56,
+          "al": 5.696428571428571,
+          "mean_verify_commit": 5.678571428571429,
+          "maximum_commit": 6
+        },
+        {
+          "sample_id": "denovo-91b22fd200a227a27718b472-prefix-65536",
+          "input_tokens": 65536,
+          "output_tokens": 512,
+          "verify_cycles": 142,
+          "al": 3.6056338028169015,
+          "mean_verify_commit": 3.5985915492957745,
+          "maximum_commit": 6
+        },
+        {
+          "sample_id": "denovo-d4ed0b2942e72478f6eafd0f-prefix-65536",
+          "input_tokens": 65536,
+          "output_tokens": 111,
+          "verify_cycles": 19,
+          "al": 5.842105263157895,
+          "mean_verify_commit": 5.7894736842105265,
+          "maximum_commit": 6
+        },
+        {
+          "sample_id": "denovo-7896e204180ee7544d88c76f-prefix-65536",
+          "input_tokens": 65536,
+          "output_tokens": 512,
+          "verify_cycles": 101,
+          "al": 5.069306930693069,
+          "mean_verify_commit": 5.0594059405940595,
+          "maximum_commit": 6
+        }
+      ],
+      "long_commits_followed_by_decode": [],
+      "scope": "actual context per verify cycle; AL includes initial prefill token of verified requests, excludes prefill-only requests; mean_verify_commit excludes prefill tokens"
+    },
+    "hybrid": {
+      "suites": {
+        "denovo-swe-validation-64k": {
+          "requests": 16,
+          "cycles": 1307,
+          "output_tokens": 5633,
+          "prefill_only_requests": 2,
+          "prefill_only_output_tokens": 2,
+          "verify_committed_tokens": 5617,
+          "maximum_commit": 16,
+          "ctx_min": 65537,
+          "ctx_max": 66047,
+          "al": 4.308339709257843,
+          "mean_verify_commit": 4.297628156082632
+        }
+      },
+      "total_cycles": 1307,
+      "requests": [
+        {
+          "sample_id": "denovo-3d92a40db805bcd98e10b93a-prefix-65536",
+          "input_tokens": 65536,
+          "output_tokens": 392,
+          "verify_cycles": 59,
+          "al": 6.6440677966101696,
+          "mean_verify_commit": 6.627118644067797,
+          "maximum_commit": 16
+        },
+        {
+          "sample_id": "denovo-b7922d72d397549a0b9c0684-prefix-65494",
+          "input_tokens": 65494,
+          "output_tokens": 1,
+          "verify_cycles": 0,
+          "al": null,
+          "mean_verify_commit": null,
+          "maximum_commit": 0
+        },
+        {
+          "sample_id": "denovo-d3f036044dbe1e1e2e3333f3-prefix-65536",
+          "input_tokens": 65536,
+          "output_tokens": 199,
+          "verify_cycles": 43,
+          "al": 4.627906976744186,
+          "mean_verify_commit": 4.604651162790698,
+          "maximum_commit": 16
+        },
+        {
+          "sample_id": "denovo-d18b39ff0d1b8b6786aefa9b-prefix-65536",
+          "input_tokens": 65536,
+          "output_tokens": 512,
+          "verify_cycles": 94,
+          "al": 5.446808510638298,
+          "mean_verify_commit": 5.4361702127659575,
+          "maximum_commit": 16
+        },
+        {
+          "sample_id": "denovo-aaed8b011ec055206c02c02e-prefix-65536",
+          "input_tokens": 65536,
+          "output_tokens": 512,
+          "verify_cycles": 140,
+          "al": 3.657142857142857,
+          "mean_verify_commit": 3.65,
+          "maximum_commit": 16
+        },
+        {
+          "sample_id": "denovo-9f3e4d043ada559eb4bd7932-prefix-65536",
+          "input_tokens": 65536,
+          "output_tokens": 512,
+          "verify_cycles": 95,
+          "al": 5.389473684210526,
+          "mean_verify_commit": 5.378947368421053,
+          "maximum_commit": 16
+        },
+        {
+          "sample_id": "denovo-e38565c488931794a45b8f9e-prefix-65536",
+          "input_tokens": 65536,
+          "output_tokens": 512,
+          "verify_cycles": 152,
+          "al": 3.3684210526315788,
+          "mean_verify_commit": 3.361842105263158,
+          "maximum_commit": 16
+        },
+        {
+          "sample_id": "denovo-41153e2e89a4456c79517dd5-prefix-65536",
+          "input_tokens": 65536,
+          "output_tokens": 219,
+          "verify_cycles": 62,
+          "al": 3.532258064516129,
+          "mean_verify_commit": 3.5161290322580645,
+          "maximum_commit": 6
+        },
+        {
+          "sample_id": "denovo-ceea581165389f620fb89626-prefix-65536",
+          "input_tokens": 65536,
+          "output_tokens": 512,
+          "verify_cycles": 148,
+          "al": 3.4594594594594597,
+          "mean_verify_commit": 3.4527027027027026,
+          "maximum_commit": 13
+        },
+        {
+          "sample_id": "denovo-d39830ad81d8c5f76c44b63d-prefix-65522",
+          "input_tokens": 65522,
+          "output_tokens": 1,
+          "verify_cycles": 0,
+          "al": null,
+          "mean_verify_commit": null,
+          "maximum_commit": 0
+        },
+        {
+          "sample_id": "denovo-6b1f7b35bedd17b4f9775bf6-prefix-65536",
+          "input_tokens": 65536,
+          "output_tokens": 295,
+          "verify_cycles": 79,
+          "al": 3.7341772151898733,
+          "mean_verify_commit": 3.721518987341772,
+          "maximum_commit": 6
+        },
+        {
+          "sample_id": "denovo-20740c7f2c0f241deb0ee965-prefix-65536",
+          "input_tokens": 65536,
+          "output_tokens": 512,
+          "verify_cycles": 129,
+          "al": 3.9689922480620154,
+          "mean_verify_commit": 3.9612403100775193,
+          "maximum_commit": 16
+        },
+        {
+          "sample_id": "denovo-d71fbfb145a0acf001a20716-prefix-65536",
+          "input_tokens": 65536,
+          "output_tokens": 319,
+          "verify_cycles": 34,
+          "al": 9.382352941176471,
+          "mean_verify_commit": 9.352941176470589,
+          "maximum_commit": 16
+        },
+        {
+          "sample_id": "denovo-91b22fd200a227a27718b472-prefix-65536",
+          "input_tokens": 65536,
+          "output_tokens": 512,
+          "verify_cycles": 155,
+          "al": 3.303225806451613,
+          "mean_verify_commit": 3.296774193548387,
+          "maximum_commit": 6
+        },
+        {
+          "sample_id": "denovo-d4ed0b2942e72478f6eafd0f-prefix-65536",
+          "input_tokens": 65536,
+          "output_tokens": 111,
+          "verify_cycles": 14,
+          "al": 7.928571428571429,
+          "mean_verify_commit": 7.857142857142857,
+          "maximum_commit": 16
+        },
+        {
+          "sample_id": "denovo-7896e204180ee7544d88c76f-prefix-65536",
+          "input_tokens": 65536,
+          "output_tokens": 512,
+          "verify_cycles": 103,
+          "al": 4.970873786407767,
+          "mean_verify_commit": 4.961165048543689,
+          "maximum_commit": 11
+        }
+      ],
+      "long_commits_followed_by_decode": [
+        {
+          "sample_id": "denovo-3d92a40db805bcd98e10b93a-prefix-65536",
+          "commit": {
+            "cycle_id": 14,
+            "ctx_len": 65608,
+            "committed_output_tokens": 16,
+            "accepted_draft_tokens": 15
+          },
+          "next_cycle": {
+            "cycle_id": 15,
+            "ctx_len": 65624,
+            "committed_output_tokens": 16,
+            "accepted_draft_tokens": 15
+          }
+        },
+        {
+          "sample_id": "denovo-3d92a40db805bcd98e10b93a-prefix-65536",
+          "commit": {
+            "cycle_id": 15,
+            "ctx_len": 65624,
+            "committed_output_tokens": 16,
+            "accepted_draft_tokens": 15
+          },
+          "next_cycle": {
+            "cycle_id": 16,
+            "ctx_len": 65640,
+            "committed_output_tokens": 6,
+            "accepted_draft_tokens": 5
+          }
+        },
+        {
+          "sample_id": "denovo-3d92a40db805bcd98e10b93a-prefix-65536",
+          "commit": {
+            "cycle_id": 21,
+            "ctx_len": 65664,
+            "committed_output_tokens": 16,
+            "accepted_draft_tokens": 15
+          },
+          "next_cycle": {
+            "cycle_id": 22,
+            "ctx_len": 65680,
+            "committed_output_tokens": 5,
+            "accepted_draft_tokens": 4
+          }
+        },
+        {
+          "sample_id": "denovo-3d92a40db805bcd98e10b93a-prefix-65536",
+          "commit": {
+            "cycle_id": 28,
+            "ctx_len": 65709,
+            "committed_output_tokens": 16,
+            "accepted_draft_tokens": 15
+          },
+          "next_cycle": {
+            "cycle_id": 29,
+            "ctx_len": 65725,
+            "committed_output_tokens": 16,
+            "accepted_draft_tokens": 15
+          }
+        },
+        {
+          "sample_id": "denovo-3d92a40db805bcd98e10b93a-prefix-65536",
+          "commit": {
+            "cycle_id": 29,
+            "ctx_len": 65725,
+            "committed_output_tokens": 16,
+            "accepted_draft_tokens": 15
+          },
+          "next_cycle": {
+            "cycle_id": 30,
+            "ctx_len": 65741,
+            "committed_output_tokens": 8,
+            "accepted_draft_tokens": 7
+          }
+        },
+        {
+          "sample_id": "denovo-3d92a40db805bcd98e10b93a-prefix-65536",
+          "commit": {
+            "cycle_id": 30,
+            "ctx_len": 65741,
+            "committed_output_tokens": 8,
+            "accepted_draft_tokens": 7
+          },
+          "next_cycle": {
+            "cycle_id": 31,
+            "ctx_len": 65749,
+            "committed_output_tokens": 6,
+            "accepted_draft_tokens": 5
+          }
+        },
+        {
+          "sample_id": "denovo-3d92a40db805bcd98e10b93a-prefix-65536",
+          "commit": {
+            "cycle_id": 35,
+            "ctx_len": 65768,
+            "committed_output_tokens": 16,
+            "accepted_draft_tokens": 15
+          },
+          "next_cycle": {
+            "cycle_id": 36,
+            "ctx_len": 65784,
+            "committed_output_tokens": 16,
+            "accepted_draft_tokens": 15
+          }
+        },
+        {
+          "sample_id": "denovo-3d92a40db805bcd98e10b93a-prefix-65536",
+          "commit": {
+            "cycle_id": 36,
+            "ctx_len": 65784,
+            "committed_output_tokens": 16,
+            "accepted_draft_tokens": 15
+          },
+          "next_cycle": {
+            "cycle_id": 37,
+            "ctx_len": 65800,
+            "committed_output_tokens": 16,
+            "accepted_draft_tokens": 15
+          }
+        },
+        {
+          "sample_id": "denovo-3d92a40db805bcd98e10b93a-prefix-65536",
+          "commit": {
+            "cycle_id": 37,
+            "ctx_len": 65800,
+            "committed_output_tokens": 16,
+            "accepted_draft_tokens": 15
+          },
+          "next_cycle": {
+            "cycle_id": 38,
+            "ctx_len": 65816,
+            "committed_output_tokens": 3,
+            "accepted_draft_tokens": 2
+          }
+        },
+        {
+          "sample_id": "denovo-3d92a40db805bcd98e10b93a-prefix-65536",
+          "commit": {
+            "cycle_id": 47,
+            "ctx_len": 65856,
+            "committed_output_tokens": 13,
+            "accepted_draft_tokens": 12
+          },
+          "next_cycle": {
+            "cycle_id": 48,
+            "ctx_len": 65869,
+            "committed_output_tokens": 6,
+            "accepted_draft_tokens": 5
+          }
+        },
+        {
+          "sample_id": "denovo-d3f036044dbe1e1e2e3333f3-prefix-65536",
+          "commit": {
+            "cycle_id": 26,
+            "ctx_len": 65620,
+            "committed_output_tokens": 16,
+            "accepted_draft_tokens": 15
+          },
+          "next_cycle": {
+            "cycle_id": 27,
+            "ctx_len": 65636,
+            "committed_output_tokens": 6,
+            "accepted_draft_tokens": 5
+          }
+        },
+        {
+          "sample_id": "denovo-d3f036044dbe1e1e2e3333f3-prefix-65536",
+          "commit": {
+            "cycle_id": 28,
+            "ctx_len": 65642,
+            "committed_output_tokens": 16,
+            "accepted_draft_tokens": 15
+          },
+          "next_cycle": {
+            "cycle_id": 29,
+            "ctx_len": 65658,
+            "committed_output_tokens": 2,
+            "accepted_draft_tokens": 1
+          }
+        },
+        {
+          "sample_id": "denovo-d3f036044dbe1e1e2e3333f3-prefix-65536",
+          "commit": {
+            "cycle_id": 41,
+            "ctx_len": 65718,
+            "committed_output_tokens": 9,
+            "accepted_draft_tokens": 8
+          },
+          "next_cycle": {
+            "cycle_id": 42,
+            "ctx_len": 65727,
+            "committed_output_tokens": 8,
+            "accepted_draft_tokens": 8
+          }
+        },
+        {
+          "sample_id": "denovo-d18b39ff0d1b8b6786aefa9b-prefix-65536",
+          "commit": {
+            "cycle_id": 0,
+            "ctx_len": 65537,
+            "committed_output_tokens": 13,
+            "accepted_draft_tokens": 12
+          },
+          "next_cycle": {
+            "cycle_id": 1,
+            "ctx_len": 65550,
+            "committed_output_tokens": 6,
+            "accepted_draft_tokens": 5
+          }
+        },
+        {
+          "sample_id": "denovo-d18b39ff0d1b8b6786aefa9b-prefix-65536",
+          "commit": {
+            "cycle_id": 8,
+            "ctx_len": 65592,
+            "committed_output_tokens": 9,
+            "accepted_draft_tokens": 8
+          },
+          "next_cycle": {
+            "cycle_id": 9,
+            "ctx_len": 65601,
+            "committed_output_tokens": 3,
+            "accepted_draft_tokens": 2
+          }
+        },
+        {
+          "sample_id": "denovo-d18b39ff0d1b8b6786aefa9b-prefix-65536",
+          "commit": {
+            "cycle_id": 72,
+            "ctx_len": 65917,
+            "committed_output_tokens": 7,
+            "accepted_draft_tokens": 6
+          },
+          "next_cycle": {
+            "cycle_id": 73,
+            "ctx_len": 65924,
+            "committed_output_tokens": 1,
+            "accepted_draft_tokens": 0
+          }
+        },
+        {
+          "sample_id": "denovo-d18b39ff0d1b8b6786aefa9b-prefix-65536",
+          "commit": {
+            "cycle_id": 80,
+            "ctx_len": 65947,
+            "committed_output_tokens": 16,
+            "accepted_draft_tokens": 15
+          },
+          "next_cycle": {
+            "cycle_id": 81,
+            "ctx_len": 65963,
+            "committed_output_tokens": 7,
+            "accepted_draft_tokens": 6
+          }
+        },
+        {
+          "sample_id": "denovo-d18b39ff0d1b8b6786aefa9b-prefix-65536",
+          "commit": {
+            "cycle_id": 81,
+            "ctx_len": 65963,
+            "committed_output_tokens": 7,
+            "accepted_draft_tokens": 6
+          },
+          "next_cycle": {
+            "cycle_id": 82,
+            "ctx_len": 65970,
+            "committed_output_tokens": 6,
+            "accepted_draft_tokens": 5
+          }
+        },
+        {
+          "sample_id": "denovo-d18b39ff0d1b8b6786aefa9b-prefix-65536",
+          "commit": {
+            "cycle_id": 84,
+            "ctx_len": 65982,
+            "committed_output_tokens": 9,
+            "accepted_draft_tokens": 8
+          },
+          "next_cycle": {
+            "cycle_id": 85,
+            "ctx_len": 65991,
+            "committed_output_tokens": 8,
+            "accepted_draft_tokens": 7
+          }
+        },
+        {
+          "sample_id": "denovo-d18b39ff0d1b8b6786aefa9b-prefix-65536",
+          "commit": {
+            "cycle_id": 85,
+            "ctx_len": 65991,
+            "committed_output_tokens": 8,
+            "accepted_draft_tokens": 7
+          },
+          "next_cycle": {
+            "cycle_id": 86,
+            "ctx_len": 65999,
+            "committed_output_tokens": 6,
+            "accepted_draft_tokens": 5
+          }
+        },
+        {
+          "sample_id": "denovo-d18b39ff0d1b8b6786aefa9b-prefix-65536",
+          "commit": {
+            "cycle_id": 88,
+            "ctx_len": 66011,
+            "committed_output_tokens": 16,
+            "accepted_draft_tokens": 15
+          },
+          "next_cycle": {
+            "cycle_id": 89,
+            "ctx_len": 66027,
+            "committed_output_tokens": 6,
+            "accepted_draft_tokens": 5
+          }
+        },
+        {
+          "sample_id": "denovo-aaed8b011ec055206c02c02e-prefix-65536",
+          "commit": {
+            "cycle_id": 107,
+            "ctx_len": 65853,
+            "committed_output_tokens": 16,
+            "accepted_draft_tokens": 15
+          },
+          "next_cycle": {
+            "cycle_id": 108,
+            "ctx_len": 65869,
+            "committed_output_tokens": 1,
+            "accepted_draft_tokens": 0
+          }
+        },
+        {
+          "sample_id": "denovo-aaed8b011ec055206c02c02e-prefix-65536",
+          "commit": {
+            "cycle_id": 113,
+            "ctx_len": 65891,
+            "committed_output_tokens": 13,
+            "accepted_draft_tokens": 12
+          },
+          "next_cycle": {
+            "cycle_id": 114,
+            "ctx_len": 65904,
+            "committed_output_tokens": 6,
+            "accepted_draft_tokens": 5
+          }
+        },
+        {
+          "sample_id": "denovo-aaed8b011ec055206c02c02e-prefix-65536",
+          "commit": {
+            "cycle_id": 115,
+            "ctx_len": 65910,
+            "committed_output_tokens": 7,
+            "accepted_draft_tokens": 6
+          },
+          "next_cycle": {
+            "cycle_id": 116,
+            "ctx_len": 65917,
+            "committed_output_tokens": 10,
+            "accepted_draft_tokens": 9
+          }
+        },
+        {
+          "sample_id": "denovo-aaed8b011ec055206c02c02e-prefix-65536",
+          "commit": {
+            "cycle_id": 116,
+            "ctx_len": 65917,
+            "committed_output_tokens": 10,
+            "accepted_draft_tokens": 9
+          },
+          "next_cycle": {
+            "cycle_id": 117,
+            "ctx_len": 65927,
+            "committed_output_tokens": 6,
+            "accepted_draft_tokens": 5
+          }
+        },
+        {
+          "sample_id": "denovo-aaed8b011ec055206c02c02e-prefix-65536",
+          "commit": {
+            "cycle_id": 119,
+            "ctx_len": 65939,
+            "committed_output_tokens": 16,
+            "accepted_draft_tokens": 15
+          },
+          "next_cycle": {
+            "cycle_id": 120,
+            "ctx_len": 65955,
+            "committed_output_tokens": 1,
+            "accepted_draft_tokens": 0
+          }
+        },
+        {
+          "sample_id": "denovo-aaed8b011ec055206c02c02e-prefix-65536",
+          "commit": {
+            "cycle_id": 124,
+            "ctx_len": 65963,
+            "committed_output_tokens": 12,
+            "accepted_draft_tokens": 11
+          },
+          "next_cycle": {
+            "cycle_id": 125,
+            "ctx_len": 65975,
+            "committed_output_tokens": 3,
+            "accepted_draft_tokens": 2
+          }
+        },
+        {
+          "sample_id": "denovo-aaed8b011ec055206c02c02e-prefix-65536",
+          "commit": {
+            "cycle_id": 137,
+            "ctx_len": 66023,
+            "committed_output_tokens": 16,
+            "accepted_draft_tokens": 15
+          },
+          "next_cycle": {
+            "cycle_id": 138,
+            "ctx_len": 66039,
+            "committed_output_tokens": 6,
+            "accepted_draft_tokens": 5
+          }
+        },
+        {
+          "sample_id": "denovo-9f3e4d043ada559eb4bd7932-prefix-65536",
+          "commit": {
+            "cycle_id": 45,
+            "ctx_len": 65718,
+            "committed_output_tokens": 15,
+            "accepted_draft_tokens": 14
+          },
+          "next_cycle": {
+            "cycle_id": 46,
+            "ctx_len": 65733,
+            "committed_output_tokens": 5,
+            "accepted_draft_tokens": 4
+          }
+        },
+        {
+          "sample_id": "denovo-9f3e4d043ada559eb4bd7932-prefix-65536",
+          "commit": {
+            "cycle_id": 51,
+            "ctx_len": 65760,
+            "committed_output_tokens": 16,
+            "accepted_draft_tokens": 15
+          },
+          "next_cycle": {
+            "cycle_id": 52,
+            "ctx_len": 65776,
+            "committed_output_tokens": 16,
+            "accepted_draft_tokens": 15
+          }
+        },
+        {
+          "sample_id": "denovo-9f3e4d043ada559eb4bd7932-prefix-65536",
+          "commit": {
+            "cycle_id": 52,
+            "ctx_len": 65776,
+            "committed_output_tokens": 16,
+            "accepted_draft_tokens": 15
+          },
+          "next_cycle": {
+            "cycle_id": 53,
+            "ctx_len": 65792,
+            "committed_output_tokens": 8,
+            "accepted_draft_tokens": 7
+          }
+        },
+        {
+          "sample_id": "denovo-9f3e4d043ada559eb4bd7932-prefix-65536",
+          "commit": {
+            "cycle_id": 53,
+            "ctx_len": 65792,
+            "committed_output_tokens": 8,
+            "accepted_draft_tokens": 7
+          },
+          "next_cycle": {
+            "cycle_id": 54,
+            "ctx_len": 65800,
+            "committed_output_tokens": 6,
+            "accepted_draft_tokens": 5
+          }
+        },
+        {
+          "sample_id": "denovo-9f3e4d043ada559eb4bd7932-prefix-65536",
+          "commit": {
+            "cycle_id": 58,
+            "ctx_len": 65820,
+            "committed_output_tokens": 16,
+            "accepted_draft_tokens": 15
+          },
+          "next_cycle": {
+            "cycle_id": 59,
+            "ctx_len": 65836,
+            "committed_output_tokens": 16,
+            "accepted_draft_tokens": 15
+          }
+        },
+        {
+          "sample_id": "denovo-9f3e4d043ada559eb4bd7932-prefix-65536",
+          "commit": {
+            "cycle_id": 59,
+            "ctx_len": 65836,
+            "committed_output_tokens": 16,
+            "accepted_draft_tokens": 15
+          },
+          "next_cycle": {
+            "cycle_id": 60,
+            "ctx_len": 65852,
+            "committed_output_tokens": 16,
+            "accepted_draft_tokens": 15
+          }
+        },
+        {
+          "sample_id": "denovo-9f3e4d043ada559eb4bd7932-prefix-65536",
+          "commit": {
+            "cycle_id": 60,
+            "ctx_len": 65852,
+            "committed_output_tokens": 16,
+            "accepted_draft_tokens": 15
+          },
+          "next_cycle": {
+            "cycle_id": 61,
+            "ctx_len": 65868,
+            "committed_output_tokens": 16,
+            "accepted_draft_tokens": 15
+          }
+        },
+        {
+          "sample_id": "denovo-9f3e4d043ada559eb4bd7932-prefix-65536",
+          "commit": {
+            "cycle_id": 61,
+            "ctx_len": 65868,
+            "committed_output_tokens": 16,
+            "accepted_draft_tokens": 15
+          },
+          "next_cycle": {
+            "cycle_id": 62,
+            "ctx_len": 65884,
+            "committed_output_tokens": 11,
+            "accepted_draft_tokens": 10
+          }
+        },
+        {
+          "sample_id": "denovo-9f3e4d043ada559eb4bd7932-prefix-65536",
+          "commit": {
+            "cycle_id": 62,
+            "ctx_len": 65884,
+            "committed_output_tokens": 11,
+            "accepted_draft_tokens": 10
+          },
+          "next_cycle": {
+            "cycle_id": 63,
+            "ctx_len": 65895,
+            "committed_output_tokens": 6,
+            "accepted_draft_tokens": 5
+          }
+        },
+        {
+          "sample_id": "denovo-9f3e4d043ada559eb4bd7932-prefix-65536",
+          "commit": {
+            "cycle_id": 71,
+            "ctx_len": 65921,
+            "committed_output_tokens": 15,
+            "accepted_draft_tokens": 14
+          },
+          "next_cycle": {
+            "cycle_id": 72,
+            "ctx_len": 65936,
+            "committed_output_tokens": 6,
+            "accepted_draft_tokens": 5
+          }
+        },
+        {
+          "sample_id": "denovo-9f3e4d043ada559eb4bd7932-prefix-65536",
+          "commit": {
+            "cycle_id": 75,
+            "ctx_len": 65954,
+            "committed_output_tokens": 12,
+            "accepted_draft_tokens": 11
+          },
+          "next_cycle": {
+            "cycle_id": 76,
+            "ctx_len": 65966,
+            "committed_output_tokens": 6,
+            "accepted_draft_tokens": 5
+          }
+        },
+        {
+          "sample_id": "denovo-e38565c488931794a45b8f9e-prefix-65536",
+          "commit": {
+            "cycle_id": 36,
+            "ctx_len": 65660,
+            "committed_output_tokens": 10,
+            "accepted_draft_tokens": 9
+          },
+          "next_cycle": {
+            "cycle_id": 37,
+            "ctx_len": 65670,
+            "committed_output_tokens": 1,
+            "accepted_draft_tokens": 0
+          }
+        },
+        {
+          "sample_id": "denovo-e38565c488931794a45b8f9e-prefix-65536",
+          "commit": {
+            "cycle_id": 43,
+            "ctx_len": 65694,
+            "committed_output_tokens": 10,
+            "accepted_draft_tokens": 9
+          },
+          "next_cycle": {
+            "cycle_id": 44,
+            "ctx_len": 65704,
+            "committed_output_tokens": 1,
+            "accepted_draft_tokens": 0
+          }
+        },
+        {
+          "sample_id": "denovo-e38565c488931794a45b8f9e-prefix-65536",
+          "commit": {
+            "cycle_id": 69,
+            "ctx_len": 65784,
+            "committed_output_tokens": 16,
+            "accepted_draft_tokens": 15
+          },
+          "next_cycle": {
+            "cycle_id": 70,
+            "ctx_len": 65800,
+            "committed_output_tokens": 5,
+            "accepted_draft_tokens": 4
+          }
+        },
+        {
+          "sample_id": "denovo-e38565c488931794a45b8f9e-prefix-65536",
+          "commit": {
+            "cycle_id": 111,
+            "ctx_len": 65917,
+            "committed_output_tokens": 7,
+            "accepted_draft_tokens": 6
+          },
+          "next_cycle": {
+            "cycle_id": 112,
+            "ctx_len": 65924,
+            "committed_output_tokens": 1,
+            "accepted_draft_tokens": 0
+          }
+        },
+        {
+          "sample_id": "denovo-e38565c488931794a45b8f9e-prefix-65536",
+          "commit": {
+            "cycle_id": 118,
+            "ctx_len": 65943,
+            "committed_output_tokens": 16,
+            "accepted_draft_tokens": 15
+          },
+          "next_cycle": {
+            "cycle_id": 119,
+            "ctx_len": 65959,
+            "committed_output_tokens": 2,
+            "accepted_draft_tokens": 1
+          }
+        },
+        {
+          "sample_id": "denovo-ceea581165389f620fb89626-prefix-65536",
+          "commit": {
+            "cycle_id": 59,
+            "ctx_len": 65738,
+            "committed_output_tokens": 7,
+            "accepted_draft_tokens": 6
+          },
+          "next_cycle": {
+            "cycle_id": 60,
+            "ctx_len": 65745,
+            "committed_output_tokens": 5,
+            "accepted_draft_tokens": 4
+          }
+        },
+        {
+          "sample_id": "denovo-ceea581165389f620fb89626-prefix-65536",
+          "commit": {
+            "cycle_id": 69,
+            "ctx_len": 65783,
+            "committed_output_tokens": 13,
+            "accepted_draft_tokens": 12
+          },
+          "next_cycle": {
+            "cycle_id": 70,
+            "ctx_len": 65796,
+            "committed_output_tokens": 5,
+            "accepted_draft_tokens": 4
+          }
+        },
+        {
+          "sample_id": "denovo-20740c7f2c0f241deb0ee965-prefix-65536",
+          "commit": {
+            "cycle_id": 4,
+            "ctx_len": 65558,
+            "committed_output_tokens": 16,
+            "accepted_draft_tokens": 15
+          },
+          "next_cycle": {
+            "cycle_id": 5,
+            "ctx_len": 65574,
+            "committed_output_tokens": 16,
+            "accepted_draft_tokens": 15
+          }
+        },
+        {
+          "sample_id": "denovo-20740c7f2c0f241deb0ee965-prefix-65536",
+          "commit": {
+            "cycle_id": 5,
+            "ctx_len": 65574,
+            "committed_output_tokens": 16,
+            "accepted_draft_tokens": 15
+          },
+          "next_cycle": {
+            "cycle_id": 6,
+            "ctx_len": 65590,
+            "committed_output_tokens": 16,
+            "accepted_draft_tokens": 15
+          }
+        },
+        {
+          "sample_id": "denovo-20740c7f2c0f241deb0ee965-prefix-65536",
+          "commit": {
+            "cycle_id": 6,
+            "ctx_len": 65590,
+            "committed_output_tokens": 16,
+            "accepted_draft_tokens": 15
+          },
+          "next_cycle": {
+            "cycle_id": 7,
+            "ctx_len": 65606,
+            "committed_output_tokens": 1,
+            "accepted_draft_tokens": 0
+          }
+        },
+        {
+          "sample_id": "denovo-20740c7f2c0f241deb0ee965-prefix-65536",
+          "commit": {
+            "cycle_id": 16,
+            "ctx_len": 65641,
+            "committed_output_tokens": 10,
+            "accepted_draft_tokens": 9
+          },
+          "next_cycle": {
+            "cycle_id": 17,
+            "ctx_len": 65651,
+            "committed_output_tokens": 5,
+            "accepted_draft_tokens": 4
+          }
+        },
+        {
+          "sample_id": "denovo-20740c7f2c0f241deb0ee965-prefix-65536",
+          "commit": {
+            "cycle_id": 110,
+            "ctx_len": 65959,
+            "committed_output_tokens": 16,
+            "accepted_draft_tokens": 15
+          },
+          "next_cycle": {
+            "cycle_id": 111,
+            "ctx_len": 65975,
+            "committed_output_tokens": 16,
+            "accepted_draft_tokens": 15
+          }
+        },
+        {
+          "sample_id": "denovo-20740c7f2c0f241deb0ee965-prefix-65536",
+          "commit": {
+            "cycle_id": 111,
+            "ctx_len": 65975,
+            "committed_output_tokens": 16,
+            "accepted_draft_tokens": 15
+          },
+          "next_cycle": {
+            "cycle_id": 112,
+            "ctx_len": 65991,
+            "committed_output_tokens": 2,
+            "accepted_draft_tokens": 1
+          }
+        },
+        {
+          "sample_id": "denovo-d71fbfb145a0acf001a20716-prefix-65536",
+          "commit": {
+            "cycle_id": 0,
+            "ctx_len": 65537,
+            "committed_output_tokens": 16,
+            "accepted_draft_tokens": 15
+          },
+          "next_cycle": {
+            "cycle_id": 1,
+            "ctx_len": 65553,
+            "committed_output_tokens": 16,
+            "accepted_draft_tokens": 15
+          }
+        },
+        {
+          "sample_id": "denovo-d71fbfb145a0acf001a20716-prefix-65536",
+          "commit": {
+            "cycle_id": 1,
+            "ctx_len": 65553,
+            "committed_output_tokens": 16,
+            "accepted_draft_tokens": 15
+          },
+          "next_cycle": {
+            "cycle_id": 2,
+            "ctx_len": 65569,
+            "committed_output_tokens": 1,
+            "accepted_draft_tokens": 0
+          }
+        },
+        {
+          "sample_id": "denovo-d71fbfb145a0acf001a20716-prefix-65536",
+          "commit": {
+            "cycle_id": 7,
+            "ctx_len": 65591,
+            "committed_output_tokens": 16,
+            "accepted_draft_tokens": 15
+          },
+          "next_cycle": {
+            "cycle_id": 8,
+            "ctx_len": 65607,
+            "committed_output_tokens": 3,
+            "accepted_draft_tokens": 2
+          }
+        },
+        {
+          "sample_id": "denovo-d71fbfb145a0acf001a20716-prefix-65536",
+          "commit": {
+            "cycle_id": 9,
+            "ctx_len": 65610,
+            "committed_output_tokens": 16,
+            "accepted_draft_tokens": 15
+          },
+          "next_cycle": {
+            "cycle_id": 10,
+            "ctx_len": 65626,
+            "committed_output_tokens": 8,
+            "accepted_draft_tokens": 7
+          }
+        },
+        {
+          "sample_id": "denovo-d71fbfb145a0acf001a20716-prefix-65536",
+          "commit": {
+            "cycle_id": 10,
+            "ctx_len": 65626,
+            "committed_output_tokens": 8,
+            "accepted_draft_tokens": 7
+          },
+          "next_cycle": {
+            "cycle_id": 11,
+            "ctx_len": 65634,
+            "committed_output_tokens": 1,
+            "accepted_draft_tokens": 0
+          }
+        },
+        {
+          "sample_id": "denovo-d71fbfb145a0acf001a20716-prefix-65536",
+          "commit": {
+            "cycle_id": 12,
+            "ctx_len": 65635,
+            "committed_output_tokens": 16,
+            "accepted_draft_tokens": 15
+          },
+          "next_cycle": {
+            "cycle_id": 13,
+            "ctx_len": 65651,
+            "committed_output_tokens": 3,
+            "accepted_draft_tokens": 2
+          }
+        },
+        {
+          "sample_id": "denovo-d71fbfb145a0acf001a20716-prefix-65536",
+          "commit": {
+            "cycle_id": 14,
+            "ctx_len": 65654,
+            "committed_output_tokens": 16,
+            "accepted_draft_tokens": 15
+          },
+          "next_cycle": {
+            "cycle_id": 15,
+            "ctx_len": 65670,
+            "committed_output_tokens": 16,
+            "accepted_draft_tokens": 15
+          }
+        },
+        {
+          "sample_id": "denovo-d71fbfb145a0acf001a20716-prefix-65536",
+          "commit": {
+            "cycle_id": 15,
+            "ctx_len": 65670,
+            "committed_output_tokens": 16,
+            "accepted_draft_tokens": 15
+          },
+          "next_cycle": {
+            "cycle_id": 16,
+            "ctx_len": 65686,
+            "committed_output_tokens": 16,
+            "accepted_draft_tokens": 15
+          }
+        },
+        {
+          "sample_id": "denovo-d71fbfb145a0acf001a20716-prefix-65536",
+          "commit": {
+            "cycle_id": 16,
+            "ctx_len": 65686,
+            "committed_output_tokens": 16,
+            "accepted_draft_tokens": 15
+          },
+          "next_cycle": {
+            "cycle_id": 17,
+            "ctx_len": 65702,
+            "committed_output_tokens": 8,
+            "accepted_draft_tokens": 7
+          }
+        },
+        {
+          "sample_id": "denovo-d71fbfb145a0acf001a20716-prefix-65536",
+          "commit": {
+            "cycle_id": 17,
+            "ctx_len": 65702,
+            "committed_output_tokens": 8,
+            "accepted_draft_tokens": 7
+          },
+          "next_cycle": {
+            "cycle_id": 18,
+            "ctx_len": 65710,
+            "committed_output_tokens": 16,
+            "accepted_draft_tokens": 15
+          }
+        },
+        {
+          "sample_id": "denovo-d71fbfb145a0acf001a20716-prefix-65536",
+          "commit": {
+            "cycle_id": 18,
+            "ctx_len": 65710,
+            "committed_output_tokens": 16,
+            "accepted_draft_tokens": 15
+          },
+          "next_cycle": {
+            "cycle_id": 19,
+            "ctx_len": 65726,
+            "committed_output_tokens": 16,
+            "accepted_draft_tokens": 15
+          }
+        },
+        {
+          "sample_id": "denovo-d71fbfb145a0acf001a20716-prefix-65536",
+          "commit": {
+            "cycle_id": 19,
+            "ctx_len": 65726,
+            "committed_output_tokens": 16,
+            "accepted_draft_tokens": 15
+          },
+          "next_cycle": {
+            "cycle_id": 20,
+            "ctx_len": 65742,
+            "committed_output_tokens": 5,
+            "accepted_draft_tokens": 4
+          }
+        },
+        {
+          "sample_id": "denovo-d71fbfb145a0acf001a20716-prefix-65536",
+          "commit": {
+            "cycle_id": 23,
+            "ctx_len": 65759,
+            "committed_output_tokens": 16,
+            "accepted_draft_tokens": 15
+          },
+          "next_cycle": {
+            "cycle_id": 24,
+            "ctx_len": 65775,
+            "committed_output_tokens": 1,
+            "accepted_draft_tokens": 0
+          }
+        },
+        {
+          "sample_id": "denovo-d71fbfb145a0acf001a20716-prefix-65536",
+          "commit": {
+            "cycle_id": 26,
+            "ctx_len": 65777,
+            "committed_output_tokens": 16,
+            "accepted_draft_tokens": 15
+          },
+          "next_cycle": {
+            "cycle_id": 27,
+            "ctx_len": 65793,
+            "committed_output_tokens": 4,
+            "accepted_draft_tokens": 3
+          }
+        },
+        {
+          "sample_id": "denovo-d71fbfb145a0acf001a20716-prefix-65536",
+          "commit": {
+            "cycle_id": 29,
+            "ctx_len": 65802,
+            "committed_output_tokens": 16,
+            "accepted_draft_tokens": 15
+          },
+          "next_cycle": {
+            "cycle_id": 30,
+            "ctx_len": 65818,
+            "committed_output_tokens": 16,
+            "accepted_draft_tokens": 15
+          }
+        },
+        {
+          "sample_id": "denovo-d71fbfb145a0acf001a20716-prefix-65536",
+          "commit": {
+            "cycle_id": 30,
+            "ctx_len": 65818,
+            "committed_output_tokens": 16,
+            "accepted_draft_tokens": 15
+          },
+          "next_cycle": {
+            "cycle_id": 31,
+            "ctx_len": 65834,
+            "committed_output_tokens": 8,
+            "accepted_draft_tokens": 7
+          }
+        },
+        {
+          "sample_id": "denovo-d71fbfb145a0acf001a20716-prefix-65536",
+          "commit": {
+            "cycle_id": 31,
+            "ctx_len": 65834,
+            "committed_output_tokens": 8,
+            "accepted_draft_tokens": 7
+          },
+          "next_cycle": {
+            "cycle_id": 32,
+            "ctx_len": 65842,
+            "committed_output_tokens": 5,
+            "accepted_draft_tokens": 4
+          }
+        },
+        {
+          "sample_id": "denovo-d4ed0b2942e72478f6eafd0f-prefix-65536",
+          "commit": {
+            "cycle_id": 0,
+            "ctx_len": 65537,
+            "committed_output_tokens": 16,
+            "accepted_draft_tokens": 15
+          },
+          "next_cycle": {
+            "cycle_id": 1,
+            "ctx_len": 65553,
+            "committed_output_tokens": 16,
+            "accepted_draft_tokens": 15
+          }
+        },
+        {
+          "sample_id": "denovo-d4ed0b2942e72478f6eafd0f-prefix-65536",
+          "commit": {
+            "cycle_id": 1,
+            "ctx_len": 65553,
+            "committed_output_tokens": 16,
+            "accepted_draft_tokens": 15
+          },
+          "next_cycle": {
+            "cycle_id": 2,
+            "ctx_len": 65569,
+            "committed_output_tokens": 5,
+            "accepted_draft_tokens": 4
+          }
+        },
+        {
+          "sample_id": "denovo-d4ed0b2942e72478f6eafd0f-prefix-65536",
+          "commit": {
+            "cycle_id": 3,
+            "ctx_len": 65574,
+            "committed_output_tokens": 9,
+            "accepted_draft_tokens": 8
+          },
+          "next_cycle": {
+            "cycle_id": 4,
+            "ctx_len": 65583,
+            "committed_output_tokens": 2,
+            "accepted_draft_tokens": 1
+          }
+        },
+        {
+          "sample_id": "denovo-d4ed0b2942e72478f6eafd0f-prefix-65536",
+          "commit": {
+            "cycle_id": 9,
+            "ctx_len": 65602,
+            "committed_output_tokens": 16,
+            "accepted_draft_tokens": 15
+          },
+          "next_cycle": {
+            "cycle_id": 10,
+            "ctx_len": 65618,
+            "committed_output_tokens": 13,
+            "accepted_draft_tokens": 12
+          }
+        },
+        {
+          "sample_id": "denovo-d4ed0b2942e72478f6eafd0f-prefix-65536",
+          "commit": {
+            "cycle_id": 10,
+            "ctx_len": 65618,
+            "committed_output_tokens": 13,
+            "accepted_draft_tokens": 12
+          },
+          "next_cycle": {
+            "cycle_id": 11,
+            "ctx_len": 65631,
+            "committed_output_tokens": 3,
+            "accepted_draft_tokens": 2
+          }
+        },
+        {
+          "sample_id": "denovo-7896e204180ee7544d88c76f-prefix-65536",
+          "commit": {
+            "cycle_id": 0,
+            "ctx_len": 65537,
+            "committed_output_tokens": 11,
+            "accepted_draft_tokens": 10
+          },
+          "next_cycle": {
+            "cycle_id": 1,
+            "ctx_len": 65548,
+            "committed_output_tokens": 7,
+            "accepted_draft_tokens": 6
+          }
+        },
+        {
+          "sample_id": "denovo-7896e204180ee7544d88c76f-prefix-65536",
+          "commit": {
+            "cycle_id": 1,
+            "ctx_len": 65548,
+            "committed_output_tokens": 7,
+            "accepted_draft_tokens": 6
+          },
+          "next_cycle": {
+            "cycle_id": 2,
+            "ctx_len": 65555,
+            "committed_output_tokens": 6,
+            "accepted_draft_tokens": 5
+          }
+        },
+        {
+          "sample_id": "denovo-7896e204180ee7544d88c76f-prefix-65536",
+          "commit": {
+            "cycle_id": 81,
+            "ctx_len": 65950,
+            "committed_output_tokens": 7,
+            "accepted_draft_tokens": 6
+          },
+          "next_cycle": {
+            "cycle_id": 82,
+            "ctx_len": 65957,
+            "committed_output_tokens": 3,
+            "accepted_draft_tokens": 2
+          }
+        }
+      ],
+      "scope": "actual context per verify cycle; AL includes initial prefill token of verified requests, excludes prefill-only requests; mean_verify_commit excludes prefill tokens"
+    }
+  },
+  "all_variants_same_allocation": true,
+  "temperature": 0,
+  "claim_limit": "real validation prefixes starting at original token 0; no filler; finite serving pilot, no SWE task-success measurement; unchanged short-suite calibrator; no production claim"
+}

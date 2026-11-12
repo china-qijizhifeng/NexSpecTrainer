@@ -194,6 +194,69 @@ interpreted only after correctness passes. No AV throughput, general model
 quality, fitted calibration quality or production deployment claim follows from
 this small engineering population.
 
+## DeNovoSWE validation at 64K
+
+The real-data pilot uses dataset
+`wjn922-01/denovoswe-distill2767-deepseek-v4.1-flash-rollout8-instance720-trajectories4676`
+revision `a9c33019adbcd00c93e4fdd47c9dc3e4b851d35f`. Fixed hash order selects
+16 different validation instances without looking at model outputs or n-gram
+matches. The official V4.1 renderer/tokenizer reproduces complete historical
+trajectory token/mask hashes. Every input starts at original token zero and ends
+at a supervised assistant continuation: fourteen at 65536 tokens, one at 65494
+and one at 65522. There is no synthetic filler. Frozen identities and selection
+receipts are in [denovo64k-inputs-r2/inputs.json](denovo64k-inputs-r2/inputs.json).
+
+The managed Run is `b3a6524a-4a2b-47b5-97a7-9db1b306ede4`, source
+`f338f2107391f52393474c4605bc009a2ae12d02`, GPU job `j-1794501042-375250`.
+Target, DSPARK and Hybrid ran sequentially on the same eight H200 GPUs, with
+T=0/seed42, concurrency1, max output512, context69632, token capacity98304,
+4096-token prefill chunks and disabled radix caching. The r4 calibrator remains
+unchanged. The 16 requests cover seven reasoning prefixes, six post-reasoning
+prefixes containing DSML and three other content prefixes; these diagnostic
+categories did not influence selection. Both nonexact-64K inputs precede EOS
+and completed during prefill in all three modes.
+
+| Mode | Verified-request AL | Verify cycles | All output tokens | HTTP wall seconds | Output tokens/s | p50 seconds |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Target | — | — | 5674 | 127.35 | 44.56 | 8.54 |
+| DSPARK | 4.1933 | 1335 | 5600 | 101.04 | 55.42 | 6.38 |
+| Hybrid | 4.3083 | 1307 | 5633 | 103.33 | 54.51 | 6.53 |
+
+AL includes the initial prefill token of each verified request. Its populations
+are 5598/1335 for DSPARK and 5631/1307 for Hybrid, each over fourteen requests;
+the two one-token prefill-only responses remain in performance and equality.
+Hybrid's mean tokens committed by verify alone is 4.2976 versus 4.1828. Its
+81 commits beyond six tokens include 77 followed by another decode, maximum16.
+Actual verify contexts are 65537–66047. The AL gain is 2.74%; measured throughput
+is 1.64% lower than DSPARK. Full prefill dominates much of this request timing.
+
+Strict token equality failed. Only 5/16 requests match between target and
+DSPARK, 5/16 between target and Hybrid, and 6/16 between DSPARK and Hybrid.
+All three nsp Runs succeeded; the enclosing engineering gate failed. These
+are descriptive timings over different outputs, not an equivalent-output
+speedup or SWE task-success result. The source of the differences remains
+unresolved. No new GPU diagnosis or retry was launched after observing them.
+
+[analyze_denovo_results.py](analyze_denovo_results.py) independently checks
+all frozen prefix hashes and pools native counters against the HTTP receipts.
+Its result is [denovo64k-r1-analysis.json](denovo64k-r1-analysis.json). Raw
+requests, exact outputs, cycles, comparisons and nsp results are in
+`denovo64k-r1-artifacts/run/full-model/`. The gzip receipt archive is
+11,767,946 bytes, SHA256
+`1ea29a977e4cb945a57f0f99a3dd63664a897d86064f8c056eefa7fdc078d493`;
+187 files totaling 54,370,091 bytes were recovered, with archive integrity and
+the file index's 186 content hashes verified.
+
+GPU parent/replica ended `Failed` at `2026-11-12T16:55:25Z`; controller and
+observer parents/replicas ended `Succeeded`. Managed reconciliation recorded
+release at `2026-11-12T16:55:45.653263+00:00`; no active replicas remain.
+The exact job identities, transfer jobs and terminal evidence are in
+[denovo64k-r1-resource-receipts.json](denovo64k-r1-resource-receipts.json), with
+source/toolchain/input pins in
+[denovo64k-r1-source-receipts.json](denovo64k-r1-source-receipts.json).
+The earlier synthetic 64K Run was cancelled before model evaluation, as recorded
+in [ctx64k-r1-cancelled.json](ctx64k-r1-cancelled.json).
+
 ## Environment and transport
 
 Image digest:

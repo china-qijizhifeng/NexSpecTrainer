@@ -1,0 +1,158 @@
+{
+  "schema_version": 1,
+  "uuid": "b3a6524a-4a2b-47b5-97a7-9db1b306ede4",
+  "source_commit": "f338f2107391f52393474c4605bc009a2ae12d02",
+  "run_dir": "/mnt/work/shom/training_runs/hybrid-v41-denovo64k-f338f21-r1",
+  "result": "All 48 measured requests completed; strict T=0 equality failed; original outputs retained",
+  "managed_reconciliation": {
+    "terminal_phase": "Failed",
+    "terminal_reconciled_at": "2026-11-12T16:55:45.653263+00:00",
+    "final_receipt": {
+      "job_id": "j-1794501042-375250",
+      "job_phase": "Failed",
+      "job_terminal": true,
+      "expected_replicas": 1,
+      "observed_replica_indexes": [
+        "0"
+      ],
+      "replica_phases": [
+        "Failed"
+      ],
+      "replicas_terminal": true,
+      "replicas_absent_after_stop": false,
+      "terminal": true,
+      "run": "/mnt/work/shom/training_runs/hybrid-v41-denovo64k-f338f21-r1",
+      "execute": true,
+      "cleanup": {
+        "run": "/mnt/work/shom/training_runs/hybrid-v41-denovo64k-f338f21-r1",
+        "workspace": "/mnt/work/shom/hybrid-spark-native-v41-20261113-denovo64k-r1/source",
+        "workspace_lifecycle": "source-worktree",
+        "exists": true,
+        "cleanup_required": false,
+        "execute": true,
+        "removed": false,
+        "preserved": true
+      }
+    },
+    "manifest": "denovo64k-r1-artifacts/run/run.json",
+    "stream": "denovo64k-r1-artifacts/control/reconciliation.stdout"
+  },
+  "resources": [
+    {
+      "kind": "control",
+      "job_id": "j-1794501027-715489",
+      "parent_phase": "Succeeded",
+      "replicas": [
+        {
+          "Name": "j-1794501027-715489-x2xw6",
+          "ReplicaIndex": "0",
+          "Phase": "Succeeded",
+          "NodeName": "lg-cmc-cpu-0220.host.lg.shzhisuan.com",
+          "EndTime": "2026-11-12T16:55:51Z"
+        }
+      ],
+      "active_replicas": 0,
+      "GetJob_receipt": "denovo64k-r1-control-final-GetJob.json",
+      "ListJobReplicas_receipt": "denovo64k-r1-control-final-ListJobReplicas.json"
+    },
+    {
+      "kind": "gpu",
+      "job_id": "j-1794501042-375250",
+      "parent_phase": "Failed",
+      "replicas": [
+        {
+          "Name": "j-1794501042-375250-cfcd2",
+          "ReplicaIndex": "0",
+          "Phase": "Failed",
+          "NodeName": "lg-cmc-gpu-0702.host.lg.shzhisuan.com",
+          "EndTime": "2026-11-12T16:55:25Z"
+        }
+      ],
+      "active_replicas": 0,
+      "GetJob_receipt": "denovo64k-r1-gpu-final-GetJob.json",
+      "ListJobReplicas_receipt": "denovo64k-r1-gpu-final-ListJobReplicas.json"
+    },
+    {
+      "kind": "observer",
+      "job_id": "j-1794501141-461873",
+      "parent_phase": "Succeeded",
+      "replicas": [
+        {
+          "Name": "j-1794501141-461873-hph79",
+          "ReplicaIndex": "0",
+          "Phase": "Succeeded",
+          "NodeName": "lg-cmc-cpu-0161.host.lg.shzhisuan.com",
+          "EndTime": "2026-11-12T16:55:37Z"
+        }
+      ],
+      "active_replicas": 0,
+      "GetJob_receipt": "denovo64k-r1-observer-final-GetJob.json",
+      "ListJobReplicas_receipt": "denovo64k-r1-observer-final-ListJobReplicas.json"
+    }
+  ],
+  "active_jobs": 0,
+  "active_replicas": 0,
+  "active_gpus": 0,
+  "scope": "Exact DeNovo r1 JobIds only; unrelated jobs untouched",
+  "data_transfer_resources": {
+    "total_jobs": 11,
+    "succeeded_jobs": 9,
+    "stopped_before_replica_jobs": 2,
+    "active_jobs": 0,
+    "verified_content_parts": 9,
+    "detail": "denovo64k-r1-transfers-verified.json",
+    "failure_recovery": "denovo64k-r1-transfer-admission-recovery.json"
+  },
+  "receipts": {
+    "files": 187,
+    "bytes": 54370091,
+    "archive_bytes": 11767946,
+    "sha256": "1ea29a977e4cb945a57f0f99a3dd63664a897d86064f8c056eefa7fdc078d493",
+    "archive_file": "denovo64k-r1-receipts.tar.gz",
+    "artifact_root": "denovo64k-r1-artifacts",
+    "per_file_sha256_verified": 186,
+    "file_index": "denovo64k-r1-artifacts/control/artifact-index.json"
+  },
+  "pinned_receipts": {
+    "source": {
+      "source": "/mnt/work/shom/hybrid-spark-native-v41-20261113-denovo64k-r1/source",
+      "commit": "f338f2107391f52393474c4605bc009a2ae12d02",
+      "clean": true,
+      "bundle_sha256": "00eae0e95a74ecc5a5e131cdb9a8bb63a38e8af5c5e10a183791ed0c4bd7fb7b"
+    },
+    "skill": {
+      "commit": "1ba7959d6a2b839205781ef9c99255df220e2cf2",
+      "branch": "main",
+      "clean": true,
+      "local_upstream_sync": {
+        "commit": "1ba7959d6a2b839205781ef9c99255df220e2cf2",
+        "branch": "main",
+        "clean": true,
+        "fetched_remote": true
+      }
+    },
+    "inputs": {
+      "directory": "/mnt/work/shom/hybrid-spark-native-v41-20261113-denovo64k-r1/control/frozen-inputs",
+      "files": {
+        "measured-prompts.jsonl": {
+          "bytes": 5013100,
+          "sha256": "32eec7bd5b1cd419a036c3dbcccafb831602fed1a5c680f112d5859c7c7ae1e0"
+        },
+        "inputs.json": {
+          "bytes": 132966,
+          "sha256": "408ae594d31bb0ee7a0bd646a96804a884f479e5783279c0bb469dd48aebb317"
+        }
+      },
+      "archive_sha256": "3281ba0c8ec3df12558dc4593a067a3f4d89b7f92dd2a5d2162a40a463377e98"
+    }
+  },
+  "source_receipt_paths": {
+    "manifest": "denovo64k-r1-artifacts/run/run.json",
+    "source_checkout_stdout": "denovo64k-r1-artifacts/control/source-checkout.stdout",
+    "source_checkout_stderr": "denovo64k-r1-artifacts/control/source-checkout.stderr",
+    "controller_log": "denovo64k-r1-control-combined.log",
+    "source_bundle_verification": "denovo64k-r1-source-delta-verification.txt",
+    "cpu_preflight": "denovo64k-r1-artifacts/control/cpu-preflight.stdout",
+    "gpu_inventory": "denovo64k-r1-artifacts/run/gpu-inventory.json"
+  }
+}

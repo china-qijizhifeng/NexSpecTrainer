@@ -1,0 +1,33 @@
+{
+  "source": {
+    "source": "/mnt/work/shom/hybrid-spark-native-v41-20261113-denovo64k-r1/source",
+    "commit": "f338f2107391f52393474c4605bc009a2ae12d02",
+    "clean": true,
+    "bundle_sha256": "00eae0e95a74ecc5a5e131cdb9a8bb63a38e8af5c5e10a183791ed0c4bd7fb7b"
+  },
+  "skill": {
+    "commit": "1ba7959d6a2b839205781ef9c99255df220e2cf2",
+    "branch": "main",
+    "clean": true,
+    "local_upstream_sync": {
+      "commit": "1ba7959d6a2b839205781ef9c99255df220e2cf2",
+      "branch": "main",
+      "clean": true,
+      "fetched_remote": true
+    }
+  },
+  "inputs": {
+    "directory": "/mnt/work/shom/hybrid-spark-native-v41-20261113-denovo64k-r1/control/frozen-inputs",
+    "files": {
+      "measured-prompts.jsonl": {
+        "bytes": 5013100,
+        "sha256": "32eec7bd5b1cd419a036c3dbcccafb831602fed1a5c680f112d5859c7c7ae1e0"
+      },
+      "inputs.json": {
+        "bytes": 132966,
+        "sha256": "408ae594d31bb0ee7a0bd646a96804a884f479e5783279c0bb469dd48aebb317"
+      }
+    },
+    "archive_sha256": "3281ba0c8ec3df12558dc4593a067a3f4d89b7f92dd2a5d2162a40a463377e98"
+  }
+}

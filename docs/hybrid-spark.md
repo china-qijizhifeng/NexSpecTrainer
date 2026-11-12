@@ -150,6 +150,34 @@ prefill, these requests remain in performance and equality checks, while AL is
 computed only for requests with observed verify cycles. The result records this
 population explicitly; a zero-cycle request has null individual AL.
 
+The DeNovoSWE pilot completed on 2026-11-13 (Asia/Shanghai), Run
+`b3a6524a-4a2b-47b5-97a7-9db1b306ede4`, source
+`f338f2107391f52393474c4605bc009a2ae12d02`, using eight H200 GPUs. All three
+nsp evaluations succeeded, with 16 measured requests and a separate warmup in
+each mode. The two EOS inputs completed during prefill in every mode.
+
+| Mode | Verified-request AL | Verify cycles | All output tokens | HTTP wall seconds | Output tokens/s | p50 seconds |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Target | — | — | 5674 | 127.35 | 44.56 | 8.54 |
+| DSPARK | 4.1933 | 1335 | 5600 | 101.04 | 55.42 | 6.38 |
+| Hybrid | 4.3083 | 1307 | 5633 | 103.33 | 54.51 | 6.53 |
+
+Hybrid's AL is 2.74% higher, while measured output throughput is 1.64% lower
+than DSPARK. These times include complete 64K prefill with radix caching
+disabled. They are descriptive measurements of outputs that differ, not an
+equivalent-output speedup. Hybrid committed more than six tokens in 81 cycles;
+77 were followed by continued decoding, with a maximum of 16. Verified decode
+contexts span 65537–66047 tokens.
+
+Strict equality failed: target/DSPARK match on 5/16 requests, target/Hybrid on
+5/16, and DSPARK/Hybrid on 6/16. No samples were replaced. This run does not
+resolve the cause of the token differences, and does not establish lossless or
+production-ready serving. The managed GPU job and sole replica ended `Failed`
+after that gate; controller and observer parents/replicas ended `Succeeded`.
+No active resources remain. Exact request outputs, cycles, independent pooled
+analysis and terminal receipts are preserved under
+`acceptance/hybrid-spark-v41-20261112/denovo64k-r1-*`.
+
 Serving-only evals freeze prompts and record an external checkpoint metadata
 identity (config/index content hashes and weight-file size/mtime inventory).
 They do not copy the server's large model directory. This inventory is not a
