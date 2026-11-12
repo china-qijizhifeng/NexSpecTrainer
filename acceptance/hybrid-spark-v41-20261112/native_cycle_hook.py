@@ -1,7 +1,8 @@
 """Observe committed native DSPARK cycles in a dedicated acceptance server.
 
 The hook reads existing CPU request fields immediately before output streaming.
-It does not alter responses, model state, or introduce CUDA synchronizations.
+For prefill-only completions, it also exposes the existing zero verify counters
+in native response metadata. It does not alter model state or synchronize CUDA.
 """
 
 import ast
@@ -13,6 +14,8 @@ from pathlib import Path
 
 PROCESSOR_PATH = "srt/managers/scheduler_components/batch_result_processor.py"
 PROCESSOR_SHA256 = "31870b8591b10ce6232546ff89171f49c20f066a40cbc848ee2901f5a53aaaa3"
+TOKENIZER_PATH = "srt/managers/tokenizer_manager.py"
+TOKENIZER_SHA256 = "a284c62b5980b27d2bc5e2c13b90f702bc187ce9a69dcf33608c7c4e5e7fae8a"
 DIRECTORY_ENV = "HYBRID_ACCEPTANCE_VERIFY_CYCLES_DIR"
 
 
@@ -33,6 +36,16 @@ def capture_before(reqs):
         return []
     return [(req, req.spec_verify_ct, len(req.output_ids_through_stop), req.spec_num_correct_drafts)
             for req in reqs]
+
+
+def expose_zero_verify(meta, received, index):
+    if not os.environ.get(DIRECTORY_ENV):
+        return
+    verifies = getattr(received, "spec_verify_ct", None)
+    accepted = getattr(received, "spec_num_correct_drafts", None)
+    if (verifies is not None and len(verifies) > index and verifies[index] == 0
+            and accepted is not None and len(accepted) > index and accepted[index] == 0):
+        meta.update(spec_verify_ct=verifies[index], spec_num_correct_drafts=accepted[index])
 
 
 def capture_after(before):
@@ -89,18 +102,42 @@ def instrument_text(text):
     return result
 
 
+def instrument_tokenizer_text(text):
+    method = "    def _calculate_spec_decoding_metrics("
+    start = "        if not (\n            hasattr(recv_obj, \"spec_verify_ct\")"
+    if text.count(method) != 1:
+        raise ValueError("expected one pinned speculative metadata calculation")
+    position = text.index(method)
+    end = text.index("\n    def ", position + len(method))
+    body = text[position:end]
+    if body.count(start) != 1:
+        raise ValueError("native zero-verify observation anchor changed")
+    body = body.replace(start, "        from native_cycle_hook import expose_zero_verify\n"
+                              "        expose_zero_verify(meta_info, recv_obj, i)\n" + start, 1)
+    result = text[:position] + body + text[end:]
+    ast.parse(result)
+    return result
+
+
 def install(sglang_source, receipt):
     path = Path(sglang_source) / PROCESSOR_PATH
+    tokenizer = Path(sglang_source) / TOKENIZER_PATH
     original = path.read_bytes()
+    tokenizer_original = tokenizer.read_bytes()
     before = hashlib.sha256(original).hexdigest()
-    if before != PROCESSOR_SHA256:
-        raise ValueError(f"acceptance processor source drift: {before}")
+    tokenizer_before = hashlib.sha256(tokenizer_original).hexdigest()
+    if before != PROCESSOR_SHA256 or tokenizer_before != TOKENIZER_SHA256:
+        raise ValueError(f"acceptance observer source drift: {before}, {tokenizer_before}")
     patched = instrument_text(original.decode()).encode()
+    tokenizer_patched = instrument_tokenizer_text(tokenizer_original.decode()).encode()
     path.write_bytes(patched)
+    tokenizer.write_bytes(tokenizer_patched)
     atomic_json(receipt, dict(source_path=str(path), before_sha256=before,
         after_sha256=hashlib.sha256(patched).hexdigest(),
+        zero_verify_metadata=dict(source_path=str(tokenizer), before_sha256=tokenizer_before,
+            after_sha256=hashlib.sha256(tokenizer_patched).hexdigest()),
         observer_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
-        scope="dedicated acceptance server only; CPU request counters; no response schema change"))
+        scope="dedicated acceptance server only; CPU counters; zero-verify counters exposed in native metadata; no model changes"))
 
 
 def load_cycles(directory, row, max_draft):
