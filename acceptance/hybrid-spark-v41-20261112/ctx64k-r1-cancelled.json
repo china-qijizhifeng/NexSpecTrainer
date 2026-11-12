@@ -1,0 +1,157 @@
+{
+  "run_uuid": "73b200c1-77b5-46cf-ad70-5cc61f72545a",
+  "source_commit": "edea5d4e4355eb0f2c1a4c6d051f91c5d5513de3",
+  "reason": "User paused the synthetic 64K test and requested DeNovoSWE data instead.",
+  "cancel_action": {
+    "action": "BatchStopJobs",
+    "job_id": "j-1794498613-805839",
+    "response_code": 0,
+    "response_file": "ctx64k-r1-cancel-gpu-stop-response.json"
+  },
+  "terminal_reconciled_at": "2026-11-12T15:52:56.777161+00:00",
+  "resource_terminals": {
+    "control": {
+      "job_id": "j-1794498441-543599",
+      "parent_phase": "Succeeded",
+      "replicas": [
+        {
+          "Name": "j-1794498441-543599-sf9fw",
+          "ReplicaIndex": "0",
+          "Phase": "Succeeded",
+          "NodeName": "lg-cmc-cpu-0222.host.lg.shzhisuan.com",
+          "EndTime": "2026-11-12T15:52:56Z"
+        }
+      ]
+    },
+    "gpu": {
+      "job_id": "j-1794498613-805839",
+      "parent_phase": "Stopped",
+      "replicas": [
+        {
+          "Name": "j-1794498613-805839-cfcd2",
+          "ReplicaIndex": "0",
+          "Phase": "Stopped",
+          "NodeName": "lg-cmc-gpu-0104.host.lg.shzhisuan.com",
+          "EndTime": null
+        }
+      ]
+    }
+  },
+  "active_replicas": 0,
+  "observer_created": false,
+  "replacement_gpu_submitted": false,
+  "cpu_preflight_passed": true,
+  "preflight_inputs": {
+    "count": 12,
+    "input_lengths": [
+      65535,
+      65536,
+      65537
+    ],
+    "encoder": "sglang.encode_simple_chat:dsv41",
+    "prompts_sha256": "07b95f6cf6600c6ebb4f919f141ba4999dabcf16cffaa397e63b39eb59f3d92f",
+    "samples": [
+      {
+        "id": "near-code-copy-65535",
+        "suite": "near-code-copy",
+        "thinking_mode": "chat",
+        "source_placement": "after-padding",
+        "input_tokens": 65535
+      },
+      {
+        "id": "far-code-copy-65535",
+        "suite": "far-code-copy",
+        "thinking_mode": "chat",
+        "source_placement": "before-padding",
+        "input_tokens": 65535
+      },
+      {
+        "id": "repeated-pattern-65535",
+        "suite": "repeated-pattern",
+        "thinking_mode": "chat",
+        "source_placement": "after-padding",
+        "input_tokens": 65535
+      },
+      {
+        "id": "reasoning-no-match-65535",
+        "suite": "reasoning-no-match",
+        "thinking_mode": "thinking",
+        "source_placement": "after-padding",
+        "input_tokens": 65535
+      },
+      {
+        "id": "near-code-copy-65536",
+        "suite": "near-code-copy",
+        "thinking_mode": "chat",
+        "source_placement": "after-padding",
+        "input_tokens": 65536
+      },
+      {
+        "id": "far-code-copy-65536",
+        "suite": "far-code-copy",
+        "thinking_mode": "chat",
+        "source_placement": "before-padding",
+        "input_tokens": 65536
+      },
+      {
+        "id": "repeated-pattern-65536",
+        "suite": "repeated-pattern",
+        "thinking_mode": "chat",
+        "source_placement": "after-padding",
+        "input_tokens": 65536
+      },
+      {
+        "id": "reasoning-no-match-65536",
+        "suite": "reasoning-no-match",
+        "thinking_mode": "thinking",
+        "source_placement": "after-padding",
+        "input_tokens": 65536
+      },
+      {
+        "id": "near-code-copy-65537",
+        "suite": "near-code-copy",
+        "thinking_mode": "chat",
+        "source_placement": "after-padding",
+        "input_tokens": 65537
+      },
+      {
+        "id": "far-code-copy-65537",
+        "suite": "far-code-copy",
+        "thinking_mode": "chat",
+        "source_placement": "before-padding",
+        "input_tokens": 65537
+      },
+      {
+        "id": "repeated-pattern-65537",
+        "suite": "repeated-pattern",
+        "thinking_mode": "chat",
+        "source_placement": "after-padding",
+        "input_tokens": 65537
+      },
+      {
+        "id": "reasoning-no-match-65537",
+        "suite": "reasoning-no-match",
+        "thinking_mode": "thinking",
+        "source_placement": "after-padding",
+        "input_tokens": 65537
+      }
+    ],
+    "scope": "synthetic 64K engineering suite; repeated reference filler; not a representative workload benchmark"
+  },
+  "gpu_inventory_produced": false,
+  "nsp_runs": [],
+  "receipt_transfer": {
+    "files": 31,
+    "bytes": 4763748,
+    "archive_bytes": 24661,
+    "sha256": "bf275ee0f6c8f2c5607fda06f4aea5a8115490a2ed3878bdc7894acbd5adb693"
+  },
+  "source_receipts": {
+    "ctx64k-r1-artifacts/run/run.json": "e288181746a3b509049ba0c459b8cb03316b1a8b0cc73ef41e5770579aa1b539",
+    "ctx64k-r1-gpu-final-GetJob.json": "8f88cba74c2c635453c4371634407f475798f393b83da2e884eec090009eb375",
+    "ctx64k-r1-gpu-final-ListJobReplicas.json": "a76955008eb8035295c29f900c5ebf72bd75551751fdca2928f8c27a06ae43b2",
+    "ctx64k-r1-control-final-GetJob.json": "318dbcc3cadde7310058b75017f56f4b1037021dc508d90a5793a5b31d876508",
+    "ctx64k-r1-control-final-ListJobReplicas.json": "342decc20794065c78630e472a831933739108952a907ee46c423ac344c4d7cd"
+  },
+  "claim_limit": "Stopped before any full-model result was recorded. CPU exact-length tokenizer preflight does not establish GPU memory fit, model correctness, or performance."
+}

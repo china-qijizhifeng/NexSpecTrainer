@@ -1,8 +1,8 @@
 """Measure native V4.1 target/DSPARK/Hybrid at the 64K context boundary.
 
-All three servers run sequentially in one allocation. Each measured request has
-65535, 65536 or 65537 officially encoded input tokens. The existing small-suite
-calibrator is explicitly reused, not represented as a fit on long-context data.
+All three servers run sequentially in one allocation. Inputs are the synthetic
+boundary suite or frozen DeNovoSWE validation prefixes. The small-suite
+calibrator is reused explicitly, without a long-context calibration claim.
 """
 
 import argparse
@@ -29,6 +29,47 @@ TOTAL_TOKENS = 98304
 PREFILL_CHUNK = 4096
 MAX_NEW_TOKENS = 512
 CALIBRATOR_SHA256 = "0f481ca190c4312613fc191ffc94af292407b2f6c3e69f0a4a09bc8b2b8a7d09"
+
+
+def load_frozen_prompts(model, prompts_path, manifest_path, output):
+    from array import array
+    import hashlib
+
+    manifest = json.loads(manifest_path.read_text())
+    if sha(prompts_path) != manifest["prompts_sha256"]:
+        raise ValueError("frozen DeNovoSWE prompt file changed")
+    pins = manifest["official_encoding"]
+    for name, digest in pins["files"].items():
+        if sha(model / name) != digest:
+            raise ValueError(f"DeNovoSWE and target official encoding differ: {name}")
+    rows = list(map(json.loads, prompts_path.read_text().splitlines()))
+    if len(rows) != manifest["count"] or len({row["id"] for row in rows}) != len(rows):
+        raise ValueError("frozen DeNovoSWE sample count or identity differs")
+    expected = {row["id"]: row for row in manifest["samples"]}
+    instances = set()
+    for row in rows:
+        ids, provenance = row["input_ids"], row["provenance"]
+        packed = array("q", ids)
+        if sys.byteorder != "little":
+            packed.byteswap()
+        digest = hashlib.sha256(packed.tobytes()).hexdigest()
+        if (not ids or any(type(token) is not int or token < 0 for token in ids)
+                or len(ids) + MAX_NEW_TOKENS > CONTEXT_LENGTH
+                or not 63488 <= len(ids) <= 67584
+                or provenance != expected[row["id"]]["provenance"]
+                or provenance["prefix_end"] != len(ids)
+                or provenance["source_token_offset"] != 0
+                or provenance["split"] != "validation"
+                or provenance["source_role"] != "assistant"
+                or provenance["previous_and_next_tokens_supervised"] is not True
+                or digest != provenance["prefix_token_sha256"]):
+            raise ValueError("invalid frozen DeNovoSWE prefix provenance")
+        instances.add(provenance["instance_id"])
+    if len(instances) != len(rows) or len(instances) != manifest["instances"]:
+        raise ValueError("DeNovoSWE instances are not disjoint")
+    shutil.copy2(prompts_path, output / "measured-prompts.jsonl")
+    write(output / "inputs.json", manifest)
+    return rows
 
 
 def prepare_prompts(model, output, *, encode=None):
@@ -180,8 +221,10 @@ def evaluate(base, model, variant, folder, inputs, port):
 
 def summarize_cycles(observed, prompts):
     suites = {row["id"]: row["suite"] for row in prompts}
+    lengths = {row["id"]: len(row["input_ids"]) for row in prompts}
     groups = {}
     continued = []
+    requests_summary = []
     for row in observed:
         entry = groups.setdefault(suites[row["sample_id"]], dict(requests=0, cycles=0, output_tokens=0,
             verify_committed_tokens=0, maximum_commit=0, ctx_min=None, ctx_max=None))
@@ -190,10 +233,12 @@ def summarize_cycles(observed, prompts):
         emitted = sum(c["committed_output_tokens"] for c in row["cycles"])
         entry["verify_committed_tokens"] += emitted
         entry["output_tokens"] += row["prefill_tokens"] + emitted
+        expected_ctx = lengths[row["sample_id"]] + row["prefill_tokens"]
         for index, cycle in enumerate(row["cycles"]):
             ctx = cycle["ctx_len"]
-            if ctx < min(INPUT_LENGTHS) + 1:
-                raise ValueError("64K observation unexpectedly has a short context")
+            if ctx != expected_ctx:
+                raise ValueError("64K observation has a noncontiguous context")
+            expected_ctx += cycle["committed_output_tokens"]
             entry["ctx_min"] = ctx if entry["ctx_min"] is None else min(entry["ctx_min"], ctx)
             entry["ctx_max"] = ctx if entry["ctx_max"] is None else max(entry["ctx_max"], ctx)
             entry["maximum_commit"] = max(entry["maximum_commit"], cycle["committed_output_tokens"])
@@ -203,10 +248,17 @@ def summarize_cycles(observed, prompts):
                     raise ValueError("64K long commit did not advance the next context correctly")
                 if next_cycle["committed_output_tokens"] > 0:
                     continued.append(dict(sample_id=row["sample_id"], commit=cycle, next_cycle=next_cycle))
+        count = len(row["cycles"])
+        requests_summary.append(dict(sample_id=row["sample_id"], input_tokens=lengths[row["sample_id"]],
+            output_tokens=row["prefill_tokens"] + emitted, verify_cycles=count,
+            al=(row["prefill_tokens"] + emitted) / count if count else None,
+            mean_verify_commit=emitted / count if count else None,
+            maximum_commit=max((cycle["committed_output_tokens"] for cycle in row["cycles"]), default=0)))
     for entry in groups.values():
         entry["al"] = entry["output_tokens"] / entry["cycles"] if entry["cycles"] else None
         entry["mean_verify_commit"] = entry["verify_committed_tokens"] / entry["cycles"] if entry["cycles"] else None
     return dict(suites=groups, total_cycles=sum(x["cycles"] for x in groups.values()),
+        requests=requests_summary,
         long_commits_followed_by_decode=continued,
         scope="actual context per verify cycle; AL includes initial prefill token, mean_verify_commit excludes it")
 
@@ -220,20 +272,27 @@ def main():
     parser.add_argument("--port", type=int, default=30000)
     parser.add_argument("--launch-timeout-seconds", type=int, default=5400)
     parser.add_argument("--preflight-only", action="store_true")
+    parser.add_argument("--prompts", type=Path)
+    parser.add_argument("--dataset-manifest", type=Path)
     args = parser.parse_args()
     if max(INPUT_LENGTHS) + MAX_NEW_TOKENS > CONTEXT_LENGTH or TOTAL_TOKENS < CONTEXT_LENGTH:
         raise ValueError("64K profile cannot fit the declared prompt/output bounds")
     if args.launch_timeout_seconds <= 0:
         parser.error("launch timeout must be positive")
+    if bool(args.prompts) != bool(args.dataset_manifest):
+        parser.error("--prompts and --dataset-manifest must be supplied together")
     folder = args.output_dir.resolve()
     folder.mkdir(parents=True, exist_ok=False)
-    prompts = prepare_prompts(args.model, folder)
+    prompts = (load_frozen_prompts(args.model, args.prompts, args.dataset_manifest, folder)
+               if args.prompts else prepare_prompts(args.model, folder))
+    scope = json.loads((folder / "inputs.json").read_text())["scope"]
     calibrator = freeze_calibrator(args.model, args.calibrator, folder)
     identity = serving_checkpoint_identity(args.model)
     write(folder / "checkpoint-identity.json", identity)
     write(folder / "profile.json", dict(context_length=CONTEXT_LENGTH, max_total_tokens=TOTAL_TOKENS,
         chunked_prefill_size=PREFILL_CHUNK, max_prefill_tokens=PREFILL_CHUNK, concurrency=1,
-        max_new_tokens=MAX_NEW_TOKENS, input_lengths=list(INPUT_LENGTHS), variants=["target", "dspark", "hybrid"],
+        max_new_tokens=MAX_NEW_TOKENS, input_lengths=sorted({len(row["input_ids"]) for row in prompts}),
+        input_scope=scope, variants=["target", "dspark", "hybrid"],
         manifest_sha256=sha(args.runtime_bundle / "manifest.json"), calibrator_sha256=sha(calibrator),
         commands={v: server_command(args.model, v, args.port) for v in ("target", "dspark", "hybrid")}))
     if args.preflight_only:
@@ -272,7 +331,7 @@ def main():
             finally:
                 stop(process, log)
         comparisons["dspark-vs-hybrid"] = compare_outputs(outputs["dspark"], outputs["hybrid"], folder / "dspark-vs-hybrid.json")
-        if not cycles["hybrid"]["long_commits_followed_by_decode"]:
+        if not args.prompts and not cycles["hybrid"]["long_commits_followed_by_decode"]:
             raise RuntimeError("64K Hybrid has no long commit followed by continued decoding")
         if not all(comparisons.values()):
             raise RuntimeError("64K strict T=0 output equality failed; original receipts retained")
@@ -283,7 +342,7 @@ def main():
     finally:
         write(folder / "summary.json", dict(passed=passed, error=error, results=results, comparisons=comparisons,
             cycles=cycles, all_variants_same_allocation=True, temperature=0,
-            claim_limit="12 synthetic 64K prompts; unchanged short-suite calibrator; no representative workload or production claim"))
+            claim_limit=scope + "; unchanged short-suite calibrator; no production claim"))
     print(json.dumps(dict(passed=passed, output_dir=str(folder))))
 
 

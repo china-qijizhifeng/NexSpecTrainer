@@ -1,7 +1,8 @@
 """Exercise the 64K harness through real detached nsp Runs and local HTTP.
 
-This is a transport fixture. Token encoding and model output are synthetic;
-official tokenizer/model acceptance is performed separately on YiCloud.
+This is a transport fixture with synthetic model outputs. Inputs are either
+synthetic or frozen, officially encoded DeNovoSWE prefixes. Real model
+acceptance is performed separately on YiCloud.
 """
 
 import argparse
@@ -17,7 +18,13 @@ import long_context_acceptance as acceptance
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-dir", required=True, type=Path)
+    parser.add_argument("--prompts", type=Path)
+    parser.add_argument("--dataset-manifest", type=Path)
+    parser.add_argument("--encoding-snapshot", type=Path)
     args = parser.parse_args()
+    if any((args.prompts, args.dataset_manifest, args.encoding_snapshot)) and not all((
+            args.prompts, args.dataset_manifest, args.encoding_snapshot)):
+        parser.error("frozen input validation requires prompts, dataset-manifest and encoding-snapshot")
     folder = args.output_dir.resolve()
     folder.mkdir(parents=True, exist_ok=False)
     model = folder / "fixture-checkpoint"
@@ -25,9 +32,13 @@ def main():
     (model / "config.json").write_text("{}")
     def fake_encode(content, thinking):
         return [11] * (content.count(" reference") + len(content.replace(" reference", "").split()) + 9)
-    prompts = acceptance.prepare_prompts(model, folder, encode=fake_encode)
-    assert len(prompts) == 12
-    assert sorted({len(row["input_ids"]) for row in prompts}) == [65535, 65536, 65537]
+    prompts = (acceptance.load_frozen_prompts(args.encoding_snapshot, args.prompts,
+        args.dataset_manifest, folder) if args.prompts
+        else acceptance.prepare_prompts(model, folder, encode=fake_encode))
+    lengths = sorted({len(row["input_ids"]) for row in prompts})
+    count = len(prompts)
+    if not args.prompts:
+        assert count == 12 and lengths == [65535, 65536, 65537]
     seen = []
     current = {}
 
@@ -50,7 +61,7 @@ def main():
         def do_POST(self):
             assert self.path == "/generate"
             body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
-            assert len(body["input_ids"]) in acceptance.INPUT_LENGTHS
+            assert len(body["input_ids"]) in lengths
             assert body["sampling_params"]["max_new_tokens"] == acceptance.MAX_NEW_TOKENS
             assert body["sampling_params"]["temperature"] == 0
             assert "sampling_seed" in body["sampling_params"] and "seed" not in body["sampling_params"]
@@ -76,17 +87,18 @@ def main():
             status, result, attempt = acceptance.evaluate(base, model, variant, destination,
                 folder / "measured-prompts.jsonl", server.server_port)
             rows = list(map(json.loads, (attempt / "requests.jsonl").read_text().splitlines()))
-            assert len(rows) == result["stages"]["serving"]["request_count"] == 12
+            assert len(rows) == result["stages"]["serving"]["request_count"] == count
             assert {row["sample_id"]: row["input_ids"] for row in rows} == {row["id"]: row["input_ids"] for row in prompts}
             run_receipts[variant] = dict(id=status["id"], state=status["state"], measured_requests=len(rows))
     finally:
         server.shutdown()
         server.server_close()
         thread.join()
-    assert len(seen) == 39  # 12 measured + one separate warmup per variant.
+    assert len(seen) == 3 * (count + 1)
+    first_ctx = len(prompts[0]["input_ids"]) + 1
     observed = [dict(sample_id=prompts[0]["id"], prefill_tokens=1, cycles=[
-        dict(cycle_id=0, ctx_len=65536, committed_output_tokens=16),
-        dict(cycle_id=1, ctx_len=65552, committed_output_tokens=4)])]
+        dict(cycle_id=0, ctx_len=first_ctx, committed_output_tokens=16),
+        dict(cycle_id=1, ctx_len=first_ctx + 16, committed_output_tokens=4)])]
     summary = acceptance.summarize_cycles(observed, prompts)
     assert len(summary["long_commits_followed_by_decode"]) == 1
     observed[0]["cycles"][1]["ctx_len"] -= 1
@@ -97,8 +109,10 @@ def main():
     else:
         raise AssertionError("corrupted 64K context advancement was accepted")
     receipt = dict(passed=True, scope=__doc__, nsp_runs=run_receipts, total_http_requests=len(seen),
-        measured_per_variant=12, warmup_per_variant=1, input_lengths=list(acceptance.INPUT_LENGTHS),
-        max_input_output_tokens=max(acceptance.INPUT_LENGTHS) + acceptance.MAX_NEW_TOKENS,
+        measured_per_variant=count, warmup_per_variant=1, input_lengths=lengths,
+        prompts_sha256=acceptance.sha(folder / "measured-prompts.jsonl"),
+        input_source="frozen DeNovoSWE validation" if args.prompts else "synthetic encoding fixture",
+        max_input_output_tokens=max(lengths) + acceptance.MAX_NEW_TOKENS,
         server_context_length=acceptance.CONTEXT_LENGTH, corrupt_context_rejected=rejected)
     acceptance.write(folder / "summary.json", receipt)
     print(json.dumps(receipt))

@@ -118,6 +118,34 @@ long-commit path on the tested engineering prompts. Cross-allocation throughput
 comparison is disabled, and the small copy-heavy suite does not establish a
 representative workload speedup.
 
+The 64K acceptance entrypoint is `long_context_acceptance.py` in the same
+acceptance directory. It uses 65535/65536/65537 input tokens, a 69632-token
+server context, 98304 total token capacity, 4096-token chunked prefill, one
+concurrent request and up to 512 output tokens. Each input length covers a
+nearby source copy, a source copy before the long reference context, repetition,
+and a thinking request. All three modes run in the same allocation with the
+same frozen prompts. The existing short-suite calibrator is reused explicitly;
+these inputs do not establish long-context calibration quality.
+
+For real DeNovoSWE data, supply `--prompts` and `--dataset-manifest` together.
+`prepare_denovo_prompts.py` selects 16 distinct validation instances from the
+frozen dataset revision `a9c33019adbcd00c93e4fdd47c9dc3e4b851d35f`, using a
+fixed hash order before any model or n-gram measurement. It re-encodes the
+complete trajectories with the official V4.1 renderer/tokenizer and checks
+their full token and supervision-mask hashes against the historical manifest.
+Each input is the original prefix `[0, cut)`, ending at the nearest supervised
+assistant continuation to 65536 within 2048 tokens. There is no filler or
+replacement chat template. These are partial assistant continuations, including
+possible reasoning or tool-call content, rather than new chat turns.
+
+The frozen pilot has 14 inputs of 65536 tokens and one each of 65494 and 65522.
+All variants use the same inputs and allocation, with the serving profile above.
+Long commits are counted without requiring that real data contain a match;
+strict three-way greedy output equality remains a separate gate. This serving
+pilot measures acceptance and end-to-end request performance, not SWE task
+success. Its short-suite calibrator is unchanged. The earlier synthetic 64K
+allocation was cancelled before model evaluation.
+
 Serving-only evals freeze prompts and record an external checkpoint metadata
 identity (config/index content hashes and weight-file size/mtime inventory).
 They do not copy the server's large model directory. This inventory is not a
