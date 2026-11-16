@@ -61,6 +61,8 @@ def _request(spec, prompt, index, headers, phase):
     request_id = "nsp-" + uuid.uuid4().hex
     sampling = {"temperature": serving.temperature, "top_p": serving.top_p,
                 "max_new_tokens": serving.max_new_tokens, "seed": spec.seed + index}
+    if serving.ignore_eos:
+        sampling["ignore_eos"] = True
     if serving.protocol == "native":
         ids = prompt.get("input_ids")
         if not isinstance(ids, list) or not ids or any(type(v) is not int or v < 0 for v in ids):
@@ -108,6 +110,7 @@ def _request(spec, prompt, index, headers, phase):
     return {"request_id": request_id, "sample_id": prompt.get("id", index), "phase": phase,
             "sampling": sampling,
             "input_ids": prompt.get("input_ids"), "output_ids": output,
+            "source_id": prompt.get("source_id"), "provenance": prompt.get("provenance", {}),
             "completion_tokens": tokens, "duration_seconds": duration, "verify_rows": rows,
             "meta_info": meta, "response": payload}
 
@@ -192,6 +195,8 @@ def run_serving(spec, attempt):
                               "max_new_tokens": serving.max_new_tokens, "seed": spec.seed,
                               "concurrency": serving.concurrency, "protocol": serving.protocol,
                               "warmup_requests": serving.warmup_requests}
+        if serving.ignore_eos:
+            result["sampling"]["ignore_eos"] = True
         if wall is not None:
             latencies = sorted(row["duration_seconds"] for row in receipts)
             output_tokens = sum(row["completion_tokens"] for row in receipts)

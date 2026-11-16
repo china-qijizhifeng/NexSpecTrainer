@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "base_revision": "38d9e4a3fe4a493b0ae468477a274e83defda81a",
-  "patch_sha256": "6f4c7df732300ab1d0a3875d32fa28118ae322f980c6500959c41473fcc0037f",
+  "patch_sha256": "3f339e0c5a11ab1ff39b478a8b5c4af991f1d355fb234d86c0a59838f15974f8",
   "files": {
     "python/sglang/kernels/ops/speculative/dspark/dspark_schedule.py": {
       "before_sha256": "420478eac029ecff9a8914b7df4d7db2fea4f61be9dbafa1cf34b1b890292c06",
@@ -9,11 +9,11 @@
     },
     "python/sglang/srt/arg_groups/speculative_hook.py": {
       "before_sha256": "f46b14ac20117afd455171f2de357c1ec77cc230110cd4f2a00ed3ee0c425b4e",
-      "after_sha256": "98c41359667e0972c6ef693b7d8a0926fa3b090ae9d6d8e80b6dd86b2fca2aa9"
+      "after_sha256": "755d7f1742f025137ab6120c157645dc8ed2a02bbbb5fdb8171d4951813c4ae8"
     },
     "python/sglang/srt/layers/attention/deepseek_v4_backend.py": {
       "before_sha256": "edb6d691ad8d4adb0c32884145e765500f3097f4bca1adc7361dfca57627ed1d",
-      "after_sha256": "637570302ec9a54e368dc545b91a26c44d1dab5d552bde4911417ee61868d59e"
+      "after_sha256": "6245599cd51688e6c441b2d9a88690c94c192e4fc5d52f1d88a844b21523168e"
     },
     "python/sglang/srt/mem_cache/deepseek_v4_memory_pool.py": {
       "before_sha256": "00f7685a1eb53a6a003be1f59c47dd81d488684928cc1ea44709cbc76dfdd1b0",
@@ -29,19 +29,55 @@
     },
     "python/sglang/srt/speculative/dspark_components/dspark_observability.py": {
       "before_sha256": "12ee96f25b27c310c064c9af04e78e447deb1771e6ae1e695f82b7d12c6971f9",
-      "after_sha256": "2b798b5e2953fa2ffb8b983dbf6508569ef9abc7f306f8833a7cb73186bfd0f6"
+      "after_sha256": "b8d05aa8d711c6c68a138945b1e9de8e6ca42df5b4622e821d19f51c9f2af1d6"
     },
     "python/sglang/srt/speculative/dspark_components/dspark_planner.py": {
       "before_sha256": "c9f980e249a8f9a2c76b4ab6cccca670bb54ff6230b8125bfe5f6eb54b1f02a1",
-      "after_sha256": "4069494c5c5143a7c05f091f0c2410fcb8c20b16dd152965d41091dd90b95b51"
+      "after_sha256": "2694c83b4a976446574e5830e10b2b0f944070d77fe45056c852e690e3196181"
     },
     "python/sglang/srt/speculative/dspark_components/dspark_worker_v2.py": {
       "before_sha256": "28e086c086f2262921fe9f5af870e050073ff3b8054537f3b5a9d77f1142f3a5",
-      "after_sha256": "4bd7794e2285522bd4f8a23b1e8c30846fcf809ac7f00bca22d8b5205c4e1036"
+      "after_sha256": "f285e55172b2c7ef5a2561ec9e46543aeca010148f80ff45fa5754dab8d38bd5"
     },
     "python/sglang/srt/models/deepseek_v4_dspark.py": {
       "before_sha256": "55edc39a44f4e8af5621893a632988947378a80e841771a3c3b21cd49df26b75",
       "after_sha256": "10586ccf1f393233a8a3ffe4e3d59614ceb7a58f872afe47c91af82f9165809f"
+    },
+    "python/sglang/srt/speculative/dspark_components/dspark_verify.py": {
+      "before_sha256": "74ee4a9648599145f237b65ec21a9de20d7f55257e81b46fe99ad57e567bae64",
+      "after_sha256": "ac0438d4e30172d23fde4fa4f5596f5730ee0788e36053b080b52c04d449a93b"
+    },
+    "python/sglang/srt/model_executor/runner/decode_cuda_graph_runner.py": {
+      "before_sha256": "13d68c62f65d1fe6ec5498d45d7abb0073f4b7f9b863db95a7136fd0d6d6ed15",
+      "after_sha256": "76ebe01b57da6b080f0431d46b2217ba6adf235ebb5dcda6eed6a214612680ae"
+    },
+    "python/sglang/kernels/ops/embeddings/engram_hash.py": {
+      "before_sha256": "a2d0f254aedd540b3be32bb9347c02dd61e6c08f3e3695e69637b83b2276c7b0",
+      "after_sha256": "74e277b533ebe990b5f76bfcfa247a4d5d1c8a0dd4fcc379285b9ca83ea35efc"
+    },
+    "python/sglang/srt/layers/engram.py": {
+      "before_sha256": "6a851f0bd24d491f4fd9a98a695a6ca1354f04ed18338f933bfd8b2c9edb7171",
+      "after_sha256": "18f74611e6563338637132b6ea8ed9bdbcf151a4ca85661fbe52013cf946d183"
+    },
+    "python/sglang/srt/speculative/ragged_verify.py": {
+      "before_sha256": "618139c94a14c61e313aff2e92c4cf8caf0692e12aad7e637299cc6e827c2f34",
+      "after_sha256": "5f105288ec3a22c4acf52b24f92783826324af6f967f44913ac2d2befdbf85ac"
+    },
+    "python/sglang/srt/layers/attention/dsv4/dsv41_sparse.py": {
+      "before_sha256": "829c867262dfeaf1284f3fd47ff9268f4e3bc01ffce62255e92d9293d27f4197",
+      "after_sha256": "bb11c26c1ba4f902799b3296f570b1c111963aa9090a76efa26fe8d624ad743c"
+    },
+    "python/sglang/srt/managers/scheduler.py": {
+      "before_sha256": "0ee6f062c64ed0db2c25504af46fbcf01998b9bbd04f1a4a8eaf4d5dd283b00e",
+      "after_sha256": "644f2a50a20f349dc70f01fdd97b6e6dc078c641f1f380a4938ea1466444272d"
+    },
+    "python/sglang/srt/managers/scheduler_components/request_receiver.py": {
+      "before_sha256": "c827467f232519b42816fb60aa25fa039b01356bbdfe66ec0176914e0843a0d5",
+      "after_sha256": "69ca2dac66faaeeff5d47f371599d98ee8501308b765b5d39c1709d55e63f538"
+    },
+    "python/sglang/srt/managers/scheduler_components/shm_tag_exchange.py": {
+      "before_sha256": "f8f9c46319ee20205a8926cb16fca76d189ceb7edfa8f79a6e35d81e31c27b05",
+      "after_sha256": "d7f4cf2205ca8f2b647410034ef7104a4e12fe71126801bdebf7574758f2d4d3"
     }
   }
 }

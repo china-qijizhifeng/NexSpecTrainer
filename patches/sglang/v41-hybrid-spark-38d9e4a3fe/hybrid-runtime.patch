@@ -1,8 +1,6 @@
-diff --git a/python/sglang/kernels/ops/speculative/dspark/dspark_schedule.py b/python/sglang/kernels/ops/speculative/dspark/dspark_schedule.py
-index 52093ff..8e74146 100644
 --- a/python/sglang/kernels/ops/speculative/dspark/dspark_schedule.py
 +++ b/python/sglang/kernels/ops/speculative/dspark/dspark_schedule.py
-@@ -30,7 +30,10 @@ class ScheduleVerifyLensTopk:
+@@ -30,7 +30,10 @@
          confidence: torch.Tensor,
          budget: int,
          cfg: DSparkScheduleConfig,
@@ -13,7 +11,7 @@ index 52093ff..8e74146 100644
          return schedule_verify_lens_topk(confidence=confidence, budget=budget, cfg=cfg)
  
      @classmethod
-@@ -40,7 +43,14 @@ class ScheduleVerifyLensTopk:
+@@ -40,7 +43,14 @@
          confidence: torch.Tensor,
          budget: int,
          cfg: DSparkScheduleConfig,
@@ -28,11 +26,9 @@ index 52093ff..8e74146 100644
          return schedule_verify_lens_topk_triton(
              confidence=confidence, budget=budget, cfg=cfg
          )
-diff --git a/python/sglang/srt/arg_groups/speculative_hook.py b/python/sglang/srt/arg_groups/speculative_hook.py
-index f71619a..9739a9c 100644
 --- a/python/sglang/srt/arg_groups/speculative_hook.py
 +++ b/python/sglang/srt/arg_groups/speculative_hook.py
-@@ -826,12 +826,23 @@ def _handle_dspark(server_args: ServerArgs) -> None:
+@@ -826,12 +826,25 @@
  
      if gamma is not None:
          verify_window = int(gamma) + 1
@@ -44,6 +40,8 @@ index f71619a..9739a9c 100644
 +            from specforge.hybrid.config import load_config
 +
 +            hybrid = load_config()
++            if hybrid.compact_verify:
++                os.environ["SGLANG_RAGGED_VERIFY_MODE"] = "compact"
 +            if gamma != hybrid.model_horizon:
 +                raise ValueError("native Hybrid Spark requires the original five-token MTP")
 +            verify_window = hybrid.verify_width
@@ -57,11 +55,9 @@ index f71619a..9739a9c 100644
                  f"(= {verify_window} for gamma={gamma}), but got "
                  f"speculative_num_draft_tokens={cfg.speculative_num_draft_tokens}."
              )
-diff --git a/python/sglang/srt/layers/attention/deepseek_v4_backend.py b/python/sglang/srt/layers/attention/deepseek_v4_backend.py
-index 7a9601a..a04710f 100644
 --- a/python/sglang/srt/layers/attention/deepseek_v4_backend.py
 +++ b/python/sglang/srt/layers/attention/deepseek_v4_backend.py
-@@ -1366,6 +1366,18 @@ class DeepseekV4AttnBackend(
+@@ -1366,6 +1366,18 @@
          )
  
          self.is_dspark_draft = model_runner.is_draft_worker and spec_alg.is_dspark()
@@ -80,7 +76,24 @@ index 7a9601a..a04710f 100644
          self.is_draft_runner = model_runner.is_draft_worker
          self._verify_mask = None
          self.cuda_graph_swa_out_cache_loc: Optional[torch.Tensor] = None
-@@ -4785,7 +4797,7 @@ class DeepseekV4AttnBackend(
+@@ -2341,6 +2353,16 @@
+             ),
+             c4_compress_metadata=create(compress_ratio=4) if self.has_c4 else None,
+             c128_compress_metadata=c128_compress_metadata,
++            # Hoist the packed mapping once per forward, as in the static path.
++            # Per-layer repeat_interleave assumes equal-width verify blocks.
++            low_ratio_req_indices=(
++                torch.where(out_cache_loc != 0, req_pool_indices_repeated, 0).to(torch.int64)
++                if is_ragged and low else None
++            ),
++            low_ratio_pos_i64=(
++                core_attn_metadata.positions_casual.to(torch.int64)
++                if is_ragged and low else None
++            ),
+         )
+ 
+     def make_forward_metadata_from_raw_decode(
+@@ -4785,7 +4807,7 @@
              seq_lens_casual=seq_lens_casual,
              max_seq_len=max_seq_len,
              page_size=self.page_size,
@@ -89,7 +102,7 @@ index 7a9601a..a04710f 100644
          )
          seq_lens_casual = prep.seq_lens_casual
  
-@@ -4857,7 +4869,7 @@ class DeepseekV4AttnBackend(
+@@ -4857,7 +4879,7 @@
                  full_to_swa_mapping=self.token_to_kv_pool.full_to_swa_index_mapping,
                  req_pool_indices_repeated=req_pool_indices_repeated,
                  seq_lens_casual=seq_lens_casual,
@@ -98,7 +111,7 @@ index 7a9601a..a04710f 100644
                  page_index_aligned_size=PAGE_INDEX_ALIGNED_SIZE,
                  swa_replay_start=swa_replay_start,
              )
-@@ -4926,14 +4938,14 @@ class DeepseekV4AttnBackend(
+@@ -4926,14 +4948,14 @@
                  valid_from=pool.swa_valid_from,
                  ring_size=pool.swa_req_ring_size,
                  block_size=block_size,
@@ -115,7 +128,7 @@ index 7a9601a..a04710f 100644
              valid_from=pool.swa_valid_from,
          )
  
-@@ -4946,7 +4958,7 @@ class DeepseekV4AttnBackend(
+@@ -4946,7 +4968,7 @@
              out_loc=out_loc[: gather.num_q],
              context_lens=gather.context_lens,
              block_size=block_size,
@@ -124,11 +137,9 @@ index 7a9601a..a04710f 100644
              page_index_aligned_size=PAGE_INDEX_ALIGNED_SIZE,
          )
          return swa_page_indices, swa_topk_lengths
-diff --git a/python/sglang/srt/mem_cache/deepseek_v4_memory_pool.py b/python/sglang/srt/mem_cache/deepseek_v4_memory_pool.py
-index f75b57b..1991834 100644
 --- a/python/sglang/srt/mem_cache/deepseek_v4_memory_pool.py
 +++ b/python/sglang/srt/mem_cache/deepseek_v4_memory_pool.py
-@@ -1250,7 +1250,9 @@ class DeepSeekV4TokenToKVPool(BaseSWAKVPool):
+@@ -1250,7 +1250,9 @@
                      (self.num_req_slots + 1) * (1 + (online_mtp_max_draft_tokens or 0)),
                  ),
              )
@@ -139,11 +150,9 @@ index f75b57b..1991834 100644
              # The DSpark draft writes SWA rows only from target hidden states, never
              # while attending, so it addresses its ring directly with no workspace.
              self.unified_kv_pool = None
-diff --git a/python/sglang/srt/model_executor/model_runner.py b/python/sglang/srt/model_executor/model_runner.py
-index d985094..ffea878 100644
 --- a/python/sglang/srt/model_executor/model_runner.py
 +++ b/python/sglang/srt/model_executor/model_runner.py
-@@ -922,6 +922,13 @@ class ModelRunner:
+@@ -922,6 +922,13 @@
          """Logits rows per decode batch slot."""
          if self.spec_algorithm.is_speculative():
              if self.spec_algorithm.is_dspark() and self.is_draft_worker:
@@ -157,11 +166,9 @@ index d985094..ffea878 100644
                  from sglang.srt.speculative.dspark_components.dspark_config import (
                      get_dspark_sample_from_anchor,
                  )
-diff --git a/python/sglang/srt/speculative/dspark_components/dspark_config.py b/python/sglang/srt/speculative/dspark_components/dspark_config.py
-index 7b57ff0..af7450d 100644
 --- a/python/sglang/srt/speculative/dspark_components/dspark_config.py
 +++ b/python/sglang/srt/speculative/dspark_components/dspark_config.py
-@@ -2,6 +2,7 @@ from __future__ import annotations
+@@ -2,6 +2,7 @@
  
  import json
  import logging
@@ -169,7 +176,7 @@ index 7b57ff0..af7450d 100644
  from typing import TYPE_CHECKING, Any, List, Optional
  
  import msgspec
-@@ -98,7 +99,18 @@ def resolve_runtime_config(
+@@ -98,7 +99,18 @@
              f"markov_rank={draft_config.markov_rank}."
          )
  
@@ -189,7 +196,7 @@ index 7b57ff0..af7450d 100644
          gamma = int(draft_config.resolve_gamma(default=None) or 0)
          if gamma < 1:
              raise ValueError(
-@@ -130,7 +142,7 @@ def resolve_runtime_config(
+@@ -130,7 +142,7 @@
  
      return DSparkRuntimeConfig(
          gamma=gamma,
@@ -198,11 +205,80 @@ index 7b57ff0..af7450d 100644
          mask_token_id=mask_token_id,
      )
  
-diff --git a/python/sglang/srt/speculative/dspark_components/dspark_observability.py b/python/sglang/srt/speculative/dspark_components/dspark_observability.py
-index 9a663d4..16740a5 100644
 --- a/python/sglang/srt/speculative/dspark_components/dspark_observability.py
 +++ b/python/sglang/srt/speculative/dspark_components/dspark_observability.py
-@@ -449,7 +449,10 @@ class DsparkInfoDumper:
+@@ -91,6 +91,8 @@
+     rid: Optional[str] = None
+     confidence: Optional[list[float]] = None
+     survival: Optional[list[float]] = None
++    candidate_source: Optional[str] = None
++    candidate_length: Optional[int] = None
+ 
+ 
+ class DecodeStepRecord(msgspec.Struct, omit_defaults=True):
+@@ -111,6 +113,8 @@
+     draft_gpu_ms: Optional[float] = None
+     target_verify_gpu_ms: Optional[float] = None
+     reqs: Optional[list[ReqDetail]] = None
++    hybrid_fallback_reason: Optional[str] = None
++    hybrid_lookahead_status: Optional[str] = None
+ 
+ 
+ class DecodeStepObservation(msgspec.Struct):
+@@ -135,6 +139,10 @@
+     cap_trim_lens: torch.Tensor
+     commit_lens: torch.Tensor
+     rids: Optional[list[str]]
++    candidate_source: Optional[torch.Tensor] = None
++    candidate_lengths: Optional[torch.Tensor] = None
++    hybrid_fallback_reason: Optional[str] = None
++    hybrid_lookahead_status: Optional[str] = None
+ 
+ 
+ class _PendingStep(msgspec.Struct):
+@@ -153,6 +161,8 @@
+     rids: Optional[list[str]]
+     future: Optional[FutureTensors]
+     segment_events: dict[InfoSegment, tuple[torch.cuda.Event, torch.cuda.Event]]
++    hybrid_fallback_reason: Optional[str] = None
++    hybrid_lookahead_status: Optional[str] = None
+ 
+ 
+ class DsparkInfoDumper:
+@@ -258,6 +268,8 @@
+             rids=obs.rids,
+             future=future,
+             segment_events=self._current_segments,
++            hybrid_fallback_reason=obs.hybrid_fallback_reason,
++            hybrid_lookahead_status=obs.hybrid_lookahead_status,
+         )
+         self._current_segments = {}
+         self._prev_stamp = now
+@@ -332,6 +344,9 @@
+             tensors["verify_lens"] = obs.verify_lens
+         if obs.confidence is not None:
+             tensors["confidence"] = obs.confidence
++        if obs.candidate_source is not None:
++            tensors["candidate_source"] = obs.candidate_source
++            tensors["candidate_lengths"] = obs.candidate_lengths
+         return FutureTensors.device_to_host(tensors, d2h_stream=self._d2h_stream)
+ 
+     def _drain_pending(self) -> None:
+@@ -341,6 +356,8 @@
+             return
+ 
+         record = DecodeStepRecord(forward_ct=pending.forward_ct)
++        record.hybrid_fallback_reason = pending.hybrid_fallback_reason
++        record.hybrid_lookahead_status = pending.hybrid_lookahead_status
+         if InfoComponent.CORE in self._components:
+             record.bs = pending.bs
+             record.mode = pending.mode
+@@ -446,10 +463,15 @@
+         cap_trim = host["cap_trim_lens"].tolist()
+         commit = host["commit_lens"].tolist()
+         verify_lens = host["verify_lens"].tolist() if "verify_lens" in host else None
++        sources = host["candidate_source"].tolist() if "candidate_source" in host else None
++        candidate_lengths = host["candidate_lengths"].tolist() if "candidate_lengths" in host else None
          if "confidence" in host:
              conf_host = host["confidence"].float()
              conf_rows = conf_host.tolist()
@@ -214,8 +290,36 @@ index 9a663d4..16740a5 100644
          else:
              conf_rows = None
              survival_rows = None
-diff --git a/python/sglang/srt/speculative/dspark_components/dspark_planner.py b/python/sglang/srt/speculative/dspark_components/dspark_planner.py
-index 3a89d93..ac06b71 100644
+@@ -472,6 +494,8 @@
+                     cap_trim=int(cap_trim[row]),
+                     bonus_token=int(bonus[row]),
+                     draft_tokens=[int(t) for t in draft_rows[row]],
++                    candidate_source=None if sources is None else ("mtp", "ngram", "extension")[sources[row]],
++                    candidate_length=None if candidate_lengths is None else int(candidate_lengths[row]),
+                     confidence=(
+                         None
+                         if conf_rows is None
+@@ -840,6 +864,9 @@
+         req_pool_indices: torch.Tensor,
+         verify_tier_num_tokens: int,
+         dp_tier_num_tokens: Optional[int],
++        hybrid_selection=None,
++        hybrid_fallback_reason: Optional[str] = None,
++        hybrid_lookahead_status: Optional[str] = None,
+     ) -> None:
+         planner = self._planner
+         self._maybe_record_sts_collect(
+@@ -932,6 +959,10 @@
+                     cap_trim_lens=cap_trim_lens,
+                     commit_lens=commit_lens,
+                     rids=[req.rid for req in reqs],
++                    candidate_source=None if hybrid_selection is None else hybrid_selection.source,
++                    candidate_lengths=None if hybrid_selection is None else hybrid_selection.lengths,
++                    hybrid_fallback_reason=hybrid_fallback_reason,
++                    hybrid_lookahead_status=hybrid_lookahead_status,
+                 )
+             )
+ 
 --- a/python/sglang/srt/speculative/dspark_components/dspark_planner.py
 +++ b/python/sglang/srt/speculative/dspark_components/dspark_planner.py
 @@ -1,6 +1,7 @@
@@ -226,15 +330,24 @@ index 3a89d93..ac06b71 100644
  from typing import Optional, Union
  
  import msgspec
-@@ -92,6 +93,7 @@ class DSparkVerifyPlanner:
+@@ -86,13 +87,16 @@
+         tp_rank: int,
+         verify_num_draft_tokens: int,
+         tp_sync: SpecTpSync,
++        confidence_resolver=None,
+     ) -> None:
+         self.draft_model = draft_model
+         self.gamma = gamma
          self.model_runner = model_runner
          self.device = device
          self.verify_num_draft_tokens = verify_num_draft_tokens
 +        self._confidence_is_survival = bool(os.environ.get("SGLANG_DSPARK_HYBRID_CONFIG"))
          self._tp_sync = tp_sync
++        self._confidence_resolver = confidence_resolver
          self._align_verify_tokens_to_graph_tier = (
              get_spec().speculative_dspark_align_verify_tokens_to_graph_tier
-@@ -138,7 +140,7 @@ class DSparkVerifyPlanner:
+         )
+@@ -138,7 +142,7 @@
                  )
  
          self._ragged_verify_mode = read_ragged_verify_mode()
@@ -243,7 +356,7 @@ index 3a89d93..ac06b71 100644
          self._budget_planner: Optional[HostConfidenceBudgetPlanner] = None
          self._dynamic_graph_tier = False
          self._dp_tier_gather_enabled = False
-@@ -172,6 +174,7 @@ class DSparkVerifyPlanner:
+@@ -172,6 +176,7 @@
                  cfg=self._schedule_cfg,
                  model_runner=self.model_runner,
                  relay_lag_steps=relay_lag_steps,
@@ -251,7 +364,7 @@ index 3a89d93..ac06b71 100644
              )
              self._dynamic_graph_tier = not is_dp_attention_enabled()
              self._dp_tier_gather_enabled = (
-@@ -244,6 +247,11 @@ class DSparkVerifyPlanner:
+@@ -244,6 +249,11 @@
              return None
          return self._budget_planner.take_last_decision()
  
@@ -263,7 +376,18 @@ index 3a89d93..ac06b71 100644
      def should_run_compact(self, *, layout: Optional[RaggedVerifyLayout]) -> bool:
          return (
              self._ragged_verify_mode is RaggedVerifyMode.COMPACT and layout is not None
-@@ -562,6 +570,7 @@ class DSparkVerifyPlanner:
+@@ -265,7 +275,9 @@
+             self._budget_planner.note_non_decode_step()
+             self._maybe_gather_dp_verify_tier(batch=batch, local_tier_num_tokens=0)
+             return
+-        resolved = future_map.resolve_confidence_cpu(batch)
++        resolved = (future_map.resolve_confidence_cpu(batch)
++                    if self._confidence_resolver is None
++                    else self._confidence_resolver(batch, future_map))
+         draft_input.verify_token_budget = self._budget_from_resolved(
+             resolved=resolved, req_pool_indices_cpu=batch.req_pool_indices_cpu
+         )
+@@ -562,6 +574,7 @@
              confidence=confidence,
              budget=budget,
              cfg=self._schedule_cfg,
@@ -271,7 +395,7 @@ index 3a89d93..ac06b71 100644
          ).to(device=device, dtype=torch.int32)
          self._tp_sync.sync(SpecTpSyncSite.DSPARK_PLAN, verify_lens)
  
-@@ -886,6 +895,7 @@ class VerifyBudgetDecision(msgspec.Struct):
+@@ -886,6 +899,7 @@
      budget: int
      predicted_step_seconds: Optional[float] = None
      predicted_theta: Optional[float] = None
@@ -279,7 +403,7 @@ index 3a89d93..ac06b71 100644
  
  
  def compute_verify_token_budget(
-@@ -914,6 +924,9 @@ def compute_verify_token_budget(
+@@ -914,6 +928,9 @@
          theta = tau_star / step_time
          idx = int(torch.argmax(theta))
          predicted_step_seconds = float(step_time[idx])
@@ -289,7 +413,7 @@ index 3a89d93..ac06b71 100644
      else:
          batch_tokens = num_requests + torch.arange(tau_star.numel(), dtype=torch.int64)
          sps = _lookup_sps_tensor(sps_table=sps_table, batch_tokens=batch_tokens)
-@@ -921,10 +934,15 @@ def compute_verify_token_budget(
+@@ -921,10 +938,15 @@
          idx = int(torch.argmax(theta))
          sps_at_idx = float(sps[idx])
          predicted_step_seconds = 1.0 / sps_at_idx if sps_at_idx > 0 else None
@@ -305,7 +429,7 @@ index 3a89d93..ac06b71 100644
      )
  
  
-@@ -965,13 +983,16 @@ class HostConfidenceBudgetPlanner:
+@@ -965,13 +987,16 @@
          cfg: DSparkScheduleConfig,
          model_runner,
          relay_lag_steps: int = 1,
@@ -322,7 +446,7 @@ index 3a89d93..ac06b71 100644
          self.lag_steps = max(
              int(envs.SGLANG_DSPARK_CONFIDENCE_RELAY_LAG_STEPS.get()), 1
          )
-@@ -1010,6 +1031,7 @@ class HostConfidenceBudgetPlanner:
+@@ -1010,6 +1035,7 @@
              cfg=self.cfg,
          )
          self.last_decision = decision
@@ -330,7 +454,7 @@ index 3a89d93..ac06b71 100644
          return decision.budget
  
      def take_last_decision(self) -> Optional[VerifyBudgetDecision]:
-@@ -1046,7 +1068,9 @@ class HostConfidenceBudgetPlanner:
+@@ -1046,7 +1072,9 @@
          lagged_generation: torch.Tensor,
          current_generation: torch.Tensor,
      ) -> torch.Tensor:
@@ -341,8 +465,6 @@ index 3a89d93..ac06b71 100644
          current_gen = current_generation.to(torch.int64)
          fresh = (
              (current_gen >= 1) & (lagged_generation.to(torch.int64) == current_gen)
-diff --git a/python/sglang/srt/speculative/dspark_components/dspark_worker_v2.py b/python/sglang/srt/speculative/dspark_components/dspark_worker_v2.py
-index d688bfc..4d0eff3 100644
 --- a/python/sglang/srt/speculative/dspark_components/dspark_worker_v2.py
 +++ b/python/sglang/srt/speculative/dspark_components/dspark_worker_v2.py
 @@ -1,4 +1,5 @@
@@ -351,7 +473,7 @@ index d688bfc..4d0eff3 100644
  from typing import TYPE_CHECKING, Callable, Optional, Protocol, runtime_checkable
  
  import torch
-@@ -25,6 +26,7 @@ from sglang.srt.runtime_context import (
+@@ -25,6 +26,7 @@
      get_disagg,
      get_exec,
      get_memory,
@@ -359,7 +481,15 @@ index d688bfc..4d0eff3 100644
      get_parallel,
      get_schedule,
      get_spec,
-@@ -269,6 +271,20 @@ class DSparkWorkerV2(BaseSpecWorker):
+@@ -82,6 +84,7 @@
+     CommitInjectCtx,
+     DsparkVerifyEpilogue,
+     TargetVerifyExecutor,
++    candidate_request_length_bound,
+     target_model_type,
+     target_uses_fused_argmax,
+     verify_logits_adjustments_are_noop,
+@@ -269,6 +272,20 @@
          self.query_token_num = self.gamma if self.sample_from_anchor else self.gamma + 1
          self.speculative_num_draft_tokens = self.verify_num_draft_tokens
          self._mask_token_id = runtime_config.mask_token_id
@@ -380,7 +510,16 @@ index d688bfc..4d0eff3 100644
  
          parallel = get_parallel()
          self._tp_sync = SpecTpSync(get_dp_tp_group())
-@@ -366,6 +382,8 @@ class DSparkWorkerV2(BaseSpecWorker):
+@@ -332,6 +349,8 @@
+             tp_rank=get_parallel().tp_rank,
+             verify_num_draft_tokens=self.verify_num_draft_tokens,
+             tp_sync=self._tp_sync,
++            confidence_resolver=(self._hybrid.resolve_confidence
++                if self._hybrid is not None and self._hybrid.config.lookahead_verify else None),
+         )
+         if (
+             get_parallel().attn_dp_enabled
+@@ -366,6 +385,8 @@
          self._sim_draw_ahead = sim_draw_ahead_enabled(self._simulated_correct_len)
          self.num_sim_draws_ahead = 0
          self._greedy_draft = envs.SGLANG_DSPARK_USE_GREEDY_DRAFT.get()
@@ -389,26 +528,42 @@ index d688bfc..4d0eff3 100644
          markov_head = self.draft_model.markov_head
          self._sharded_accept = (
              envs.SGLANG_DSPARK_SHARDED_ACCEPT.get()
-@@ -417,7 +435,8 @@ class DSparkWorkerV2(BaseSpecWorker):
+@@ -417,11 +438,13 @@
          # ROCm (V4.1 target only): inside a HIP graph the accept-site TP broadcasts
          # need the group's pynccl communicator
          if (
 -            (self._verify_planner.is_compact_mode or static_epilogue_supported)
-+            self._hybrid is None
++            (self._hybrid is None or self._hybrid.config.fused_verify)
 +            and (self._verify_planner.is_compact_mode or static_epilogue_supported)
              and self._decode_graph_allowed
              and (is_cuda() or (is_cuda_alike() and target_is_dsv41))
          ):
-@@ -499,7 +518,7 @@ class DSparkWorkerV2(BaseSpecWorker):
+             self._verify_epilogue = DsparkVerifyEpilogue(
++                hybrid_runtime=self._hybrid,
+                 max_bs=max(get_exec().graph.cuda_graph_config.decode.bs),
+                 verify_num_draft_tokens=self.verify_num_draft_tokens,
+                 device=self.device,
+@@ -458,6 +481,8 @@
+                     ),
+                 ),
+             )
++            if self._hybrid is not None:
++                self._hybrid.epilogue = self._verify_epilogue
+             self.model_runner.capture_tail_hooks.append(
+                 self._verify_epilogue.capture_hook
+             )
+@@ -498,8 +523,9 @@
+             )
  
          self._verify_executor = TargetVerifyExecutor(
++            verify_io=self._hybrid.verify_io if self._hybrid is not None else None,
              target_worker=self.target_worker,
 -            gamma=self.gamma,
 +            gamma=self.verify_num_draft_tokens - 1,
              verify_num_draft_tokens=self.verify_num_draft_tokens,
              model_runner=self.model_runner,
              kv_injector=self._kv_injector,
-@@ -516,7 +535,7 @@ class DSparkWorkerV2(BaseSpecWorker):
+@@ -516,7 +542,7 @@
  
          self._observers = DsparkStepObservers(
              planner=self._verify_planner,
@@ -417,17 +572,25 @@ index d688bfc..4d0eff3 100644
              verify_num_draft_tokens=self.verify_num_draft_tokens,
              tp_rank=get_parallel().tp_rank,
              device=self.device,
-@@ -565,6 +584,8 @@ class DSparkWorkerV2(BaseSpecWorker):
+@@ -565,6 +591,8 @@
              req_to_token_pool=req_to_token_pool,
              token_to_kv_pool_allocator=token_to_kv_pool_allocator,
          )
 +        if self._hybrid is not None:
 +            self._hybrid.alloc_memory_pool(req_to_token_pool)
--
-+
+ 
      def init_attention_backends(self):
          if not self._hosts_draft:
-@@ -834,6 +855,8 @@ class DSparkWorkerV2(BaseSpecWorker):
+@@ -716,7 +744,7 @@
+             sharded_accept=self._sharded_accept,
+             out=(
+                 self._verify_epilogue.draft_tokens_buf
+-                if self._verify_epilogue is not None
++                if self._verify_epilogue is not None and self._hybrid is None
+                 else None
+             ),
+         )
+@@ -834,6 +862,8 @@
          # Placing the draft KV reads scheduler-shared tables, which prefill
          # read-done releases once the target forward's own reads end.
          placement = self._kv_injector.place_prefill(batch)
@@ -436,44 +599,96 @@ index d688bfc..4d0eff3 100644
          batch_output = self.target_worker.forward_batch_generation(
              batch,
              pp_proxy_tensors=pp_proxy_tensors,
-@@ -1091,6 +1114,9 @@ class DSparkWorkerV2(BaseSpecWorker):
+@@ -1091,6 +1121,11 @@
                  verify_window=verify_window,
                  seq_lens_cpu=window_seq_lens_cpu,
              )
 +        if self._hybrid is not None:
 +            proposal = self._hybrid.propose(batch, prefix_lens, draft_input.bonus_tokens, proposal,
-+                                            slot_price=self._verify_planner.hybrid_slot_price())
++                slot_price=self._verify_planner.hybrid_slot_price(),
++                planned_budget=draft_input.verify_token_budget,
++                max_visible_len=candidate_request_length_bound(batch.reqs, self.verify_num_draft_tokens))
          draft_block_ids = proposal.draft_block_ids
          draft_block = proposal.draft_block
          draft_tokens = draft_block.draft_tokens
-@@ -1105,6 +1131,8 @@ class DSparkWorkerV2(BaseSpecWorker):
-             prefix_lens=prefix_lens,
-             req_pool_indices=batch.req_pool_indices,
-         )
-+        if self._hybrid is not None:
-+            verify_token_budget = self._hybrid.config.extra_budget(bs, verify_token_budget)
+@@ -1099,22 +1134,27 @@
  
-         layout = self._verify_planner.schedule_layout(
-             req_pool_indices=batch.req_pool_indices,
-@@ -1115,6 +1143,8 @@ class DSparkWorkerV2(BaseSpecWorker):
-             global_num_reqs=global_num_reqs,
-             dp_tier_num_tokens=self._dp_verify_tier_num_tokens(batch),
-         )
+         confidence = proposal.confidence
+ 
+-        verify_token_budget = self._verify_planner.resolve_verify_token_budget(
+-            draft_input=draft_input,
+-            confidence=confidence,
+-            prefix_lens=prefix_lens,
+-            req_pool_indices=batch.req_pool_indices,
+-        )
+-
+-        layout = self._verify_planner.schedule_layout(
+-            req_pool_indices=batch.req_pool_indices,
+-            prefix_lens=prefix_lens,
+-            device=device,
+-            confidence=confidence,
+-            budget=verify_token_budget,
+-            global_num_reqs=global_num_reqs,
+-            dp_tier_num_tokens=self._dp_verify_tier_num_tokens(batch),
+-        )
++        if self._hybrid is not None and self._hybrid.config.extra_budget_per_request is not None:
++            verify_token_budget = self._hybrid.config.extra_budget(bs)
++            layout = None
++        else:
++            verify_token_budget = self._verify_planner.resolve_verify_token_budget(
++                draft_input=draft_input,
++                confidence=confidence,
++                prefix_lens=prefix_lens,
++                req_pool_indices=batch.req_pool_indices,
++            )
++            layout = self._verify_planner.schedule_layout(
++                req_pool_indices=batch.req_pool_indices,
++                prefix_lens=prefix_lens,
++                device=device,
++                confidence=confidence,
++                budget=verify_token_budget,
++                global_num_reqs=global_num_reqs,
++                dp_tier_num_tokens=self._dp_verify_tier_num_tokens(batch),
++            )
 +        if self._hybrid is not None:
 +            layout = self._hybrid.cap_layout(layout, budget=verify_token_budget)
          run_compact = self._verify_planner.should_run_compact(layout=layout)
  
          verify_ids_2d = proposal.verify_ids
-@@ -1256,6 +1286,8 @@ class DSparkWorkerV2(BaseSpecWorker):
+@@ -1180,7 +1220,10 @@
+                     self._verify_epilogue is not None
+                     and self._verify_planner.mode_value == "static"
+                 ):
+-                    self._verify_epilogue.begin_static_step(bs, fold_eligible)
++                    self._verify_epilogue.begin_static_step(
++                        bs, fold_eligible,
++                        verify_lens=layout.verify_lens if self._hybrid is not None else None,
++                    )
+                 target_verify = self._verify_executor.run_non_compact(
+                     batch=batch,
+                     draft_input=draft_input,
+@@ -1256,6 +1299,11 @@
                  draft_tokens=draft_tokens,
                  simulate_bonus_sampling_info=simulate_bonus_sampling_info,
              )
-+        if self._hybrid is not None:
++        if self._hybrid is not None and not graph_accept:
 +            self._hybrid.commit(batch, prefix_lens, verify_ids_2d, accept.commit_lens)
++        if self._hybrid is not None:
++            self._hybrid.publish_lookahead(batch, enabled=graph_accept,
++                max_visible_len=candidate_request_length_bound(batch.reqs, self.verify_num_draft_tokens))
          if watermark_rows is not None:
              self.target_worker.model_runner.watermark_state.commit_speculative_chain(
                  req_pool_indices=batch.req_pool_indices,
-diff --git a/python/sglang/srt/models/deepseek_v4_dspark.py b/python/sglang/srt/models/deepseek_v4_dspark.py
+@@ -1354,6 +1402,9 @@
+             req_pool_indices=batch.req_pool_indices,
+             verify_tier_num_tokens=int(batch.spec_verify_tier_num_tokens),
+             dp_tier_num_tokens=self._dp_verify_tier_num_tokens(batch),
++            hybrid_selection=self._hybrid.last_selection if self._hybrid is not None else None,
++            hybrid_fallback_reason=self._hybrid.fallback_reason if self._hybrid is not None else None,
++            hybrid_lookahead_status=self._hybrid.lookahead_status if self._hybrid is not None else None,
+         )
+ 
+         next_draft_input = make_next_draft_input(
 --- a/python/sglang/srt/models/deepseek_v4_dspark.py
 +++ b/python/sglang/srt/models/deepseek_v4_dspark.py
 @@ -541,7 +541,11 @@
@@ -489,3 +704,500 @@ diff --git a/python/sglang/srt/models/deepseek_v4_dspark.py b/python/sglang/srt/
          return None
      if not hasattr(config, "enable_confidence_head"):
          logger.warning(
+--- a/python/sglang/srt/speculative/dspark_components/dspark_verify.py
++++ b/python/sglang/srt/speculative/dspark_components/dspark_verify.py
+@@ -158,6 +158,7 @@
+         simulated_correct_len: Optional[torch.Tensor] = None,
+         block_verification: bool = False,
+         rejection_noise: Optional[RejectionNoise] = None,
++        verify_io=None,
+     ) -> None:
+         self.target_worker = target_worker
+         # candidate_max_seq_len_upper_bound only feeds the V4.1 candidate graphs.
+@@ -175,6 +176,7 @@
+         # Block-wise rejection draws (blockwise_rejection.py); None keeps the classic kernel.
+         self._rejection_noise = rejection_noise
+         self._simulated_correct_len = simulated_correct_len
++        self._verify_io = verify_io
+ 
+     def accept_and_finalize(
+         self,
+@@ -356,7 +358,7 @@
+         seq_lens_cpu_backup,
+         seq_lens_sum_backup,
+     ) -> TargetVerifyResult:
+-        if verify_input.live_seq_lens_cpu is None and self._target_is_dsv41:
++        if batch.seq_lens_cpu is None and self._target_is_dsv41:
+             verify_input.candidate_max_seq_len_upper_bound = (
+                 candidate_request_length_bound(batch.reqs, self.verify_num_draft_tokens)
+             )
+@@ -447,7 +449,12 @@
+         batch.out_cache_loc = ragged_window.verify_cache_loc
+         seq_lens_cpu_backup = batch.seq_lens_cpu
+         seq_lens_sum_backup = batch.seq_lens_sum
+-        if seq_lens_cpu_backup is not None:
++        if self._target_is_dsv41 and layout.verify_lens_cpu is None:
++            # Device-planned AV layouts carry exact lengths in their CSR. The
++            # V4.1 backend supports absent CPU lengths and a conservative graph
++            # dispatch bound, so avoid a second D2H after the relay chose a tier.
++            batch.seq_lens_cpu = None
++        elif seq_lens_cpu_backup is not None:
+             verify_lens_cpu = (
+                 layout.verify_lens_cpu
+                 if layout.verify_lens_cpu is not None
+@@ -478,7 +485,12 @@
+         verify_window: VerifyWindow,
+         inject_gate: bool = False,
+     ) -> tuple[TargetVerifyResult, torch.Tensor]:
+-        ragged_window = BuildRaggedVerifyWindow.execute(
++        prepare_window = (
++            self._verify_io.prepare
++            if self._verify_io is not None
++            else BuildRaggedVerifyWindow.execute
++        )
++        ragged_window = prepare_window(
+             batch=batch,
+             layout=layout,
+             draft_block_ids=draft_block_ids,
+@@ -509,6 +521,17 @@
+             )
+             strided_logits = strided_logits[: bs * stride]
+             hidden_strided = hidden_strided[: bs * stride]
++        elif self._verify_io is not None:
++            compact_hidden = logits_output.hidden_states
++            if compact_hidden is None:
++                raise RuntimeError(
++                    "DSpark verify requires target hidden states, got None."
++                )
++            strided_logits, hidden_strided = self._verify_io.scatter(
++                compact_logits=logits_output.next_token_logits,
++                compact_hidden=compact_hidden,
++                layout=layout,
++            )
+         else:
+             compact_logits = logits_output.next_token_logits
+             strided_logits = ScatterCompactToStrided.execute(
+@@ -595,8 +618,10 @@
+         accept_tail_max_bs: int = 0,
+         deferred_commit: Optional[DeferredContextCommit] = None,
+         post_fold: bool = False,
++        hybrid_runtime=None,
+     ) -> None:
+         self.max_bs = int(max_bs)
++        self.hybrid_runtime = hybrid_runtime
+         # SGLANG_OPT_DSV41_DSPARK_POST_FOLD: static graphs also scatter new seq lens
+         # and the bonus into the FutureMap's slots; built at the first warmup.
+         self._post_fold = bool(post_fold)
+@@ -691,6 +716,7 @@
+             seq_lens=forward_batch.seq_lens,
+             req_pool_indices=forward_batch.req_pool_indices,
+             bs=forward_batch.batch_size,
++            layout=forward_batch.ragged_verify_layout,
+         )
+ 
+     def begin_step(self, verify_lens, armed: bool) -> None:
+@@ -704,7 +730,10 @@
+                 self.verify_lens_buf[bs:].zero_()
+         self.inject_gate_buf.fill_(1 if armed else 0)
+ 
+-    def begin_static_step(self, bs: int, armed: bool) -> None:
++    def begin_static_step(self, bs: int, armed: bool, verify_lens=None) -> None:
++        if verify_lens is not None:
++            self.begin_step(verify_lens, armed=armed)
++            return
+         state = (bs, armed)
+         if self._static_step_state == state:
+             return
+@@ -763,6 +792,11 @@
+             verify_lens,
+             gate,
+         )
++        if self.hybrid_runtime is not None:
++            self.hybrid_runtime.commit_captured(
++                io.req_pool_indices, io.seq_lens, io.candidates,
++                self.commit_lens_buf[:bs], verify_lens, gate, self.bonus_buf[:bs],
++            )
+         if self._post_fold:
+             self._scatter_future_relay(io.req_pool_indices, bs)
+         if not folds:
+@@ -796,7 +830,7 @@
+         self, io: StaticVerifyIO, *, verify_lens, gate, gated: bool
+     ) -> Optional[torch.Tensor]:
+         bs = io.candidates.shape[0]
+-        if self._serves_accept_tail(bs):
++        if self.hybrid_runtime is None and self._serves_accept_tail(bs):
+             gated_commit_lens = self._static_accept_tail(
+                 candidates=io.candidates,
+                 logits=io.logits,
+@@ -814,6 +848,7 @@
+             logits=io.logits,
+             draft_tokens=io.candidates[:, 1:].contiguous(),
+             seq_lens=io.seq_lens,
++            cutoff_verify_lens=verify_lens if self.hybrid_runtime is not None else None,
+         )
+         # Same staged locations as target verify; padded and fallback rows skip KV.
+         return (
+@@ -989,11 +1024,12 @@
+         seq_lens: torch.Tensor,
+         req_pool_indices: torch.Tensor,
+         bs: int,
++        layout=None,
+     ) -> None:
+         self.strided_logits = self._ensure_out(self.strided_logits, compact_logits)
+         self.strided_hidden = self._ensure_out(self.strided_hidden, compact_hidden)
+         verify_lens = self.verify_lens_buf[:bs]
+-        self._scatter(compact_logits, compact_hidden, verify_lens, bs)
++        self._scatter(compact_logits, compact_hidden, verify_lens, bs, layout=layout)
+         candidates = torch.zeros(
+             (bs * self.stride, 1), dtype=input_ids.dtype, device=input_ids.device
+         )
+@@ -1011,12 +1047,23 @@
+             seq_lens=seq_lens,
+             cutoff_verify_lens=verify_lens,
+         )
++        if self.hybrid_runtime is not None:
++            self.hybrid_runtime.commit_captured(
++                req_pool_indices, seq_lens, candidates.view(bs, self.stride),
++                commit_lens, verify_lens, self.inject_gate_buf, self.bonus_buf[:bs],
++            )
+         if self.folds_commit:
+             self._commit_inject(
+                 commit_lens, verify_lens, seq_lens, req_pool_indices, bs
+             )
+ 
+-    def _scatter(self, compact_logits, compact_hidden, verify_lens, bs: int) -> None:
++    def _scatter(self, compact_logits, compact_hidden, verify_lens, bs: int, layout=None) -> None:
++        if self.hybrid_runtime is not None and self.hybrid_runtime.verify_io is not None and layout is not None:
++            from specforge.hybrid.verify_io_kernels import scatter_verify
++
++            scatter_verify(compact_logits, compact_hidden, layout,
++                self.strided_logits[:bs * self.stride], self.strided_hidden[:bs * self.stride], self.stride)
++            return
+         scatter_compact_to_strided_into(
+             compact=compact_logits,
+             verify_lens=verify_lens,
+--- a/python/sglang/srt/model_executor/runner/decode_cuda_graph_runner.py
++++ b/python/sglang/srt/model_executor/runner/decode_cuda_graph_runner.py
+@@ -723,6 +723,16 @@
+ 
+     def _build_ragged_verify_token_buckets(self) -> list[int]:
+         buckets = sorted({bs * self.captured_req_width for bs in self.capture_bs})
++        import os
++
++        if os.environ.get("SGLANG_DSPARK_HYBRID_CONFIG"):
++            from specforge.hybrid.config import load_config
++
++            hybrid = load_config()
++            if hybrid.compact_verify:
++                buckets = sorted(set(buckets) | {
++                    bs * (hybrid.model_horizon + 1) for bs in self.capture_bs
++                })
+         assert buckets and buckets[0] > 0, f"{buckets=}"
+         return buckets
+ 
+@@ -853,6 +863,7 @@
+             )
+         cap_layout.verify_lens.copy_(live.verify_lens)
+         cap_layout.qo_indptr_device.copy_(live.qo_indptr_device)
++        cap_layout.extend_start_loc.copy_(live.extend_start_loc)
+ 
+     @staticmethod
+     def _max_dp_batch_size(forward_batch: ForwardBatch) -> int:
+@@ -1343,13 +1354,16 @@
+             empty_cache=False,
+         )
+         # Reverse so cuda graphs share memory better.
++        capture_sizes = self.capture_num_tokens if self.ragged_verify_mode else self.capture_bs
+         capture_range = (
+-            tqdm.tqdm(list(reversed(self.capture_bs)))
++            tqdm.tqdm(list(reversed(capture_sizes)))
+             if get_parallel().tp_rank == 0
+-            else reversed(self.capture_bs)
++            else reversed(capture_sizes)
+         )
+         lora_variants = ("lora", "nolora") if self.record_nolora_graph else (None,)
+-        for bs in capture_range:
++        for size in capture_range:
++            num_tokens = size if self.ragged_verify_mode else size * self.captured_req_width
++            bs = self._ragged_capture_slots(num_tokens) if self.ragged_verify_mode else size
+             attention_variants = (
+                 self.attention_graph_variants.capture_labels
+                 if self._attention_varies_at(bs)
+@@ -1375,11 +1389,11 @@
+                         with torch_compile_decoration.patch_model(
+                             self.model_runner.model,
+                             bs in self.compile_bs,
+-                            num_tokens=bs * self.captured_req_width,
++                            num_tokens=num_tokens,
+                             tp_group=get_parallel().tp_group,
+                         ) as forward:
+                             self.capture_one_shape(
+-                                bs,
++                                size,
+                                 forward,
+                                 variant_label,
+                                 attention_variant,
+@@ -1393,7 +1407,7 @@
+         variant_label: Optional[str] = None,
+         attention_variant: Optional[str] = None,
+     ):
+-        num_tokens = size * self.captured_req_width
++        num_tokens = size if self.ragged_verify_mode else size * self.captured_req_width
+         bs = self._ragged_capture_slots(num_tokens) if self.ragged_verify_mode else size
+ 
+         # Sanity-check: --debug-cuda-graph requires breakable backend.
+--- a/python/sglang/kernels/ops/embeddings/engram_hash.py
++++ b/python/sglang/kernels/ops/embeddings/engram_hash.py
+@@ -111,6 +111,7 @@
+     out_ptr,
+     num_tokens,
+     num_real,
++    num_real_ptr,
+     extend_bs,
+     search_steps,
+     pad_id,
+@@ -127,10 +128,13 @@
+     H: tl.constexpr,
+     BLOCK_T: tl.constexpr,
+     ROWS_FROM_STARTS: tl.constexpr = False,
++    DEVICE_NUM_REAL: tl.constexpr = False,
+ ):
+     COLS: tl.constexpr = (N - 1) * H
+     t = tl.program_id(0) * BLOCK_T + tl.arange(0, BLOCK_T)
+     tmask = t < num_tokens
++    if DEVICE_NUM_REAL:
++        num_real = tl.load(num_real_ptr)
+     real = t < num_real
+     # Request row r and the token's offset inside its run for this forward.
+     if MODE == 0:
+@@ -231,7 +235,7 @@
+     primes: torch.Tensor,
+     offsets: torch.Tensor,
+     pad_id: int,
+-    num_real: Optional[int],
++    num_real: Optional[int | torch.Tensor],
+     req_slots: Optional[torch.Tensor],
+     block: int,
+     row: Optional[torch.Tensor],
+@@ -281,7 +285,8 @@
+         tokens if tokens is not None else dummy,
+         out,
+         num_tokens,
+-        num_real,
++        num_tokens if isinstance(num_real, torch.Tensor) else num_real,
++        num_real if isinstance(num_real, torch.Tensor) else dummy,
+         extend_bs,
+         extend_bs.bit_length(),
+         pad_id,
+@@ -298,6 +303,7 @@
+         H=H,
+         BLOCK_T=block_t,
+         ROWS_FROM_STARTS=extend_bs > 0,
++        DEVICE_NUM_REAL=isinstance(num_real, torch.Tensor),
+         num_warps=4,
+     )
+     return out, tokens
+@@ -413,11 +419,12 @@
+     primes: torch.Tensor,
+     offsets: torch.Tensor,
+     pad_id: int,
+-    num_real: Optional[int] = None,
++    num_real: Optional[int | torch.Tensor] = None,
+     req_slots: Optional[torch.Tensor] = None,
+     block: int = 1,
+     row: Optional[torch.Tensor] = None,
+     starts: Optional[torch.Tensor] = None,
++    extend_bs: int = 0,
+     image_token_id: Optional[int] = None,
+     mm_pad_shift: int = 0,
+     block_t: int = 32,
+@@ -427,7 +434,9 @@
+ 
+     ``mode``: MODE_DECODE (row = t, offset 0), MODE_VERIFY (row = t // block),
+     MODE_EXTEND (``row`` [num_real] and ``starts`` [bs] give each token's request and
+-    the run's first token). ``history`` is [rows, n - 1] oldest first; with
++    the run's first token), or ``extend_bs`` resolves rows from starts on device.
++    ``num_real`` may be a one-element device tensor for replay-varying padding.
++    ``history`` is [rows, n - 1] oldest first; with
+     ``req_slots`` given it is indexed by ``req_slots[row]``, else by ``row``.
+     Tokens at or past ``num_real`` are padding: PAD ids, zero predecessors.
+     """
+@@ -451,6 +460,7 @@
+         out_cache_loc=None,
+         write_tokens=True,
+         block_t=block_t,
++        extend_bs=extend_bs,
+     )
+     return out, tokens
+ 
+--- a/python/sglang/srt/layers/engram.py
++++ b/python/sglang/srt/layers/engram.py
+@@ -384,17 +384,34 @@
+         # Tokens at or past num_real are graph padding. History comes from
+         # self.history via req_slots unless the scheduler supplied this extend's rows.
+         num_real, block, row, starts = num_tokens, 1, None, None
++        extend_bs = 0
+         history, hist_via_slots = self.history, True
+         if mode.is_decode():
+             kmode = MODE_DECODE
+             commit_rows, commit_last = req_slots, None
+         elif mode.is_target_verify():
+-            block = int(forward_batch.spec_info.draft_token_num)
+-            assert num_tokens == bs * block, (
+-                "engram target-verify expects one equal block per request, got "
+-                f"{num_tokens} tokens for {bs} requests of {block}"
+-            )
+-            kmode = MODE_VERIFY
++            layout = forward_batch.ragged_verify_layout
++            if layout is None:
++                block = int(forward_batch.spec_info.draft_token_num)
++                assert num_tokens == bs * block, (
++                    "engram target-verify expects one equal block per request, got "
++                    f"{num_tokens} tokens for {bs} requests of {block}"
++                )
++                kmode = MODE_VERIFY
++            else:
++                # Packed candidates use request boundaries, not draft stride.
++                # Read nnz on device: host capture totals are stale at replay.
++                starts = layout.qo_indptr_device[:-1]
++                if _cuda_kernels(input_ids):
++                    num_real = layout.qo_indptr_device[-1:]
++                    extend_bs = bs
++                else:
++                    num_real = int(layout.qo_indptr_device[-1])
++                    row = torch.searchsorted(
++                        starts, torch.arange(num_real, device=device), right=True
++                    ) - 1
++                kmode = MODE_EXTEND
++            # Candidates remain speculative; only commit_after_verify writes history.
+             commit_rows = commit_last = None
+         else:
+             assert mode.is_extend(), (
+@@ -449,6 +466,7 @@
+                 block=block,
+                 row=row,
+                 starts=starts,
++                extend_bs=extend_bs,
+                 image_token_id=self.image_token_id,
+                 mm_pad_shift=MM_PAD_SHIFT_VALUE,
+             )
+--- a/python/sglang/srt/speculative/ragged_verify.py
++++ b/python/sglang/srt/speculative/ragged_verify.py
+@@ -254,12 +254,14 @@
+     if ragged_layout is None:
+         return bs, num_tokens_full_block
+     graph_num_tokens = ragged_layout.graph_num_tokens
+-    assert graph_num_tokens <= num_tokens_full_block, (
+-        f"ragged verify graph_num_tokens={graph_num_tokens} exceeds full block "
+-        f"num_draft*bs={num_tokens_full_block}"
+-    )
+     total_verify_tokens = ragged_layout.total_verify_tokens
+     if total_verify_tokens is not None:
++        # A captured token tier can exceed the live batch's full stride after
++        # rounding. Only real candidate rows consume its speculative capacity.
++        assert total_verify_tokens <= num_tokens_full_block, (
++            f"ragged verify total_verify_tokens={total_verify_tokens} exceeds "
++            f"num_draft*bs={num_tokens_full_block}"
++        )
+         assert total_verify_tokens <= graph_num_tokens, (
+             f"ragged verify total_verify_tokens={total_verify_tokens} exceeds the "
+             f"round-up bucket graph_num_tokens={graph_num_tokens}"
+--- a/python/sglang/srt/layers/attention/dsv4/dsv41_sparse.py
++++ b/python/sglang/srt/layers/attention/dsv4/dsv41_sparse.py
+@@ -75,6 +75,17 @@
+     if forward_batch.forward_mode.is_decode():
+         return req
+     if forward_batch.forward_mode.is_target_verify():
++        layout = forward_batch.ragged_verify_layout
++        if layout is not None:
++            count = layout.graph_num_tokens if num_tokens is None else num_tokens
++            token = torch.arange(count, device=req.device)
++            row = torch.searchsorted(layout.qo_indptr_device[1:], token, right=True)
++            valid = row < req.numel()
++            # Full-coverage attention layouts can assign padding to a live row.
++            # Cache slot zero still marks those lanes as non-writing graph pads.
++            if forward_batch.out_cache_loc is not None:
++                valid &= forward_batch.out_cache_loc[:count] != 0
++            return torch.where(valid, req[row.clamp(max=req.numel() - 1)], 0)
+         return torch.repeat_interleave(
+             req, int(forward_batch.spec_info.draft_token_num), output_size=num_tokens
+         )
+--- a/python/sglang/srt/managers/scheduler.py
++++ b/python/sglang/srt/managers/scheduler.py
+@@ -2583,6 +2583,7 @@
+         )
+ 
+     def init_request_receiver(self) -> None:
++        hybrid = getattr(self.draft_worker, "_hybrid", None)
+         self.request_receiver = SchedulerRequestReceiver(
+             recv_from_tokenizer=self.recv_from_tokenizer,
+             recv_from_rpc=self.ipc_channels.recv_from_rpc,
+@@ -2603,6 +2604,8 @@
+             rust_server_mode=envs.SGLANG_RUST_SERVER.get(),
+             scripted_scheduler_hook=self.scripted_scheduler_hook,
+             scheduler_stage_metrics=self.scheduler_stage_metrics,
++            spec_control=(hybrid.broadcast_lookahead
++                          if hybrid is not None and hybrid.config.lookahead_verify else None),
+         )
+ 
+     def init_dp_attn_adapter(self) -> None:
+--- a/python/sglang/srt/managers/scheduler_components/request_receiver.py
++++ b/python/sglang/srt/managers/scheduler_components/request_receiver.py
+@@ -83,6 +83,7 @@
+     submit_crop_prefetch: Optional[Callable[[list], None]] = None
+     scripted_scheduler_hook: Optional[ScriptedSchedulerHook] = None
+     scheduler_stage_metrics: Optional[SchedulerStageMetricsRecorder] = None
++    spec_control: Optional[Callable[..., List]] = None
+ 
+     def recv_limit_reached(self, num_recv_reqs: int) -> bool:
+         # The async SHM materializer reserves queue room for one bounded poll.
+@@ -260,7 +261,11 @@
+         else:
+             if recv_reqs is not None:
+                 recv_reqs = [*recv_reqs, *local_reqs]
+-            if get_parallel().tp_size != 1:
++            if self.spec_control is not None:
++                tp_group = get_parallel().tp_group
++                exchange = get_shm_exchange(tp_group.cpu_group, "recv", width=32)
++                recv_reqs = self.spec_control(recv_reqs, group=tp_group, exchange=exchange)
++            elif get_parallel().tp_size != 1:
+                 tp_group = get_parallel().tp_group
+                 exchange = get_shm_exchange(tp_group.cpu_group, "recv")
+                 if exchange is not None:
+--- a/python/sglang/srt/managers/scheduler_components/shm_tag_exchange.py
++++ b/python/sglang/srt/managers/scheduler_components/shm_tag_exchange.py
+@@ -260,14 +260,14 @@
+ 
+ 
+ def get_shm_exchange(
+-    group: Optional[dist.ProcessGroup], kind: str, multihost: bool = False
++    group: Optional[dist.ProcessGroup], kind: str, multihost: bool = False, *, width: int = 8
+ ):
+     """Collective on first call per (group, kind): every rank of the group must call it
+     at the same point. Returns None (stock path) when disabled, under --sleep-on-idle,
+     or when the group spans hosts and the caller did not opt in with multihost=True."""
+     if group is None:
+         return None
+-    key = (id(group), kind)
++    key = (id(group), kind, width)
+     if key not in _EXCHANGES:
+         if (
+             not envs.SGLANG_Q35MF_EDGE_SHM_SYNC.get()
+@@ -281,7 +281,7 @@
+ 
+             same = in_the_same_node_as(group, source_rank=0)
+             if all(same):
+-                _EXCHANGES[key] = ShmTagExchange(group, kind)
++                _EXCHANGES[key] = ShmTagExchange(group, kind, width=width)
+                 logger.info(
+                     "EDGE shm exchange '%s' enabled for a %d-rank group",
+                     kind,
+@@ -294,7 +294,7 @@
+             ):
+                 # Only when this group is the whole default group, so the subgroup
+                 # creation inside is collective over exactly these ranks.
+-                _EXCHANGES[key] = HierTagExchange(group, kind)
++                _EXCHANGES[key] = HierTagExchange(group, kind, width=width)
+                 logger.info(
+                     "EDGE hierarchical exchange '%s' enabled for a %d-rank group on %d hosts",
+                     kind,

@@ -4,6 +4,7 @@ The fixture verifies the transport contract, not SGLang model quality or speed.
 """
 
 import json
+from pathlib import Path
 import subprocess
 import sys
 import threading
@@ -14,11 +15,13 @@ import yaml
 
 
 @pytest.mark.parametrize(
-    ("protocol", "grouped", "http_status"),
-    [("openai", False, 200), ("openai", True, 200),
-     ("native", False, 200), ("native", True, 200), ("native", False, 400)],
+    ("protocol", "grouped", "http_status", "ignore_eos"),
+    [("openai", False, 200, False), ("openai", True, 200, False),
+     ("native", False, 200, False), ("native", True, 200, False),
+     ("native", False, 400, False), ("native", False, 200, True),
+     ("openai", False, 200, True)],
 )
-def test_serving_run_persists_real_response_counts(tmp_path, protocol, grouped, http_status):
+def test_serving_run_persists_real_response_counts(tmp_path, protocol, grouped, http_status, ignore_eos):
     checkpoint = tmp_path / "draft"
     checkpoint.mkdir()
     (checkpoint / "config.json").write_text("{}")
@@ -46,10 +49,13 @@ def test_serving_run_persists_real_response_counts(tmp_path, protocol, grouped, 
             seen.append(body)
             if protocol == "native":
                 assert self.path == "/generate"
-                assert body["sampling_params"] == {
+                expected_sampling = {
                     "temperature": 0.0, "top_p": 1.0,
                     "max_new_tokens": 128, "sampling_seed": 42,
                 }
+                if ignore_eos:
+                    expected_sampling["ignore_eos"] = True
+                assert body["sampling_params"] == expected_sampling
             else:
                 assert self.path == "/v1/chat/completions"
                 assert body["seed"] == 42
@@ -79,10 +85,21 @@ def test_serving_run_persists_real_response_counts(tmp_path, protocol, grouped, 
     }
     if grouped:
         spec["group_by"] = "ctx-len"
+    if ignore_eos:
+        spec["serving"]["ignore_eos"] = True
     config = tmp_path / "eval.yaml"
     config.write_text(yaml.safe_dump(spec))
     base = [sys.executable, "-m", "specforge.nsp.cli", "--root", str(tmp_path / "runs")]
     try:
+        if ignore_eos and protocol == "openai":
+            plan = subprocess.run(
+                base + ["eval", str(checkpoint), "-c", str(config), "--plan"],
+                capture_output=True, text=True, timeout=30,
+            )
+            assert plan.returncode != 0
+            assert "ignore_eos=true requires protocol: native" in plan.stdout + plan.stderr
+            assert not seen
+            return
         submitted = subprocess.run(
             base + ["eval", str(checkpoint), "-c", str(config), "--json"],
             capture_output=True,
@@ -134,6 +151,11 @@ def test_serving_run_persists_real_response_counts(tmp_path, protocol, grouped, 
                 "numerator": 7.0,
                 "denominator": 2.0,
             }
+            sampling = payload["stages"]["serving"]["sampling"]
+            assert sampling.get("ignore_eos") is (True if ignore_eos else None)
+            run_path = Path(json.loads(submitted.stdout)["path"])
+            receipt = json.loads((run_path / "attempts/0001/requests.jsonl").read_text())
+            assert receipt["sampling"].get("ignore_eos") is (True if ignore_eos else None)
         assert len(seen) == 1
     finally:
         server.shutdown()

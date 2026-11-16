@@ -23,12 +23,19 @@ class ServingSpec(BaseModel):
     temperature: float = Field(default=0, ge=0)
     top_p: float = Field(default=1, gt=0, le=1)
     max_new_tokens: int = Field(default=128, gt=0)
+    ignore_eos: bool = False
     timeout: float = Field(default=300, gt=0)
     api_key_env: str | None = None
     protocol: Literal["openai", "native"] = "openai"
     concurrency: int = Field(default=1, ge=1, le=1024)
     warmup_requests: int = Field(default=0, ge=0)
     expected_server_args: dict = Field(default_factory=dict)
+
+    @model_validator(mode="after")
+    def validate_native_sampling(self):
+        if self.ignore_eos and self.protocol != "native":
+            raise ValueError("serving.ignore_eos=true requires protocol: native")
+        return self
 
 
 class EvalSpec(BaseModel):

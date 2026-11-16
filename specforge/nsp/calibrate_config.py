@@ -18,6 +18,7 @@ class CalibrateSpec(BaseModel):
     validation_fraction: float = Field(default=0.2, gt=0, lt=1)
     seed: int = 42
     max_iter: int = Field(default=100, gt=0)
+    group_field: str | None = None
 
     @model_validator(mode="after")
     def identities(self):

@@ -22,12 +22,28 @@ class HybridConfig:
     calibrator: str | None = None
     # An explicit smoke-test setting, never represented as fitted calibration.
     uncalibrated_acceptance: float | None = None
+    draft_graph: bool = True
+    fused_verify: bool = False
+    compact_verify: bool = False
+    fused_verify_io: bool = False
+    lookahead_verify: bool = False
+    rightsize_verify: bool = False
 
     def __post_init__(self):
         if (self.schema_version, self.model_horizon, self.min_match, self.max_match, self.max_draft) != (1, 5, 5, 15, 15):
             raise ValueError("native V4.1 Hybrid Spark v1 requires MTP=5, match=5..15, draft<=15")
-        if self.mode not in ("hybrid", "mtp", "ngram"):
+        if self.mode not in ("hybrid", "extension", "mtp", "ngram"):
             raise ValueError("invalid Hybrid Spark mode")
+        if any(type(value) is not bool for value in (self.draft_graph, self.fused_verify, self.compact_verify,
+                                                    self.fused_verify_io, self.lookahead_verify,
+                                                    self.rightsize_verify)):
+            raise ValueError("Hybrid graph/verify flags must be booleans")
+        if self.fused_verify_io and not self.compact_verify:
+            raise ValueError("fused_verify_io requires compact_verify=true")
+        if self.rightsize_verify and not self.compact_verify:
+            raise ValueError("rightsize_verify requires compact_verify=true")
+        if self.lookahead_verify and not (self.compact_verify and self.fused_verify):
+            raise ValueError("lookahead_verify requires compact_verify and fused_verify")
         if not math.isfinite(self.slot_price) or not 0 <= self.slot_price <= 1:
             raise ValueError("slot_price must be finite in [0,1]")
         if self.extra_budget_per_request is not None and (

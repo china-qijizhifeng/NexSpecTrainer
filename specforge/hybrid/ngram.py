@@ -14,7 +14,7 @@ class NgramResult:
     copy_len: torch.Tensor
 
 
-def scan(history, lengths, req_slots, *, min_match=5, max_match=15, max_draft=15):
+def scan(history, lengths, req_slots, *, min_match=5, max_match=15, max_draft=15, max_visible_len=None):
     """Find the longest, then most recent historical suffix match per request.
 
     ``lengths`` is indexed by pool slot; visible history includes the current
@@ -33,10 +33,12 @@ def scan(history, lengths, req_slots, *, min_match=5, max_match=15, max_draft=15
         raise ValueError("token IDs, lengths and slots must be integer tensors")
     if not all(t.is_contiguous() for t in (history, lengths, req_slots)):
         raise ValueError("n-gram inputs must be contiguous")
+    if max_visible_len is not None and (type(max_visible_len) is not int or max_visible_len < 1):
+        raise ValueError("max_visible_len must be a positive host upper bound")
     if history.is_cuda:
         from .kernels import scan_cuda
 
-        return scan_cuda(history, lengths, req_slots, min_match, max_match, max_draft)
+        return scan_cuda(history, lengths, req_slots, min_match, max_match, max_draft, max_visible_len)
     if history.device.type != "cpu":
         raise ValueError("Hybrid Spark supports CPU reference and CUDA")
     return scan_reference(history, lengths, req_slots, min_match, max_match, max_draft)

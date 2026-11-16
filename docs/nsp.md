@@ -181,6 +181,9 @@ Requests use fixed seed and sampling settings. `serving.concurrency` controls
 bounded concurrent requests (default 1), and `warmup_requests` are executed
 before the measurement window. `protocol: native` accepts frozen `input_ids`
 and retains exact `output_ids`; `protocol: openai` accepts `messages`.
+Native requests support `serving.ignore_eos: true` for fixed-length cost
+collection; the default is false, and OpenAI protocol rejects true at planning.
+The effective true setting is retained in request and result sampling receipts.
 
 Add `performance` to measure total output tokens / HTTP measurement wall time
 and nonstreaming request p50/p95 latency. This does not measure TTFT or TPOT.
@@ -228,8 +231,11 @@ and uses the same list/show/watch/logs/results/stop commands. It freezes the
 trajectory input, fits the request-local n-gram logistic estimator on CPU and
 publishes its coefficients, source identities and held-out fit metrics.
 Every trajectory must include observed greedy sampling receipts; warmup or
-nonzero-temperature traces are rejected. Splitting is by trace, and labels
-stop at the first candidate mismatch.
+nonzero-temperature traces are rejected. Splitting is by source group (instance,
+source or trajectory identity when available, otherwise sample/trace); an
+explicit `group_field` requires that field on every trace. Labels stop at the
+first candidate mismatch. The artifact includes reliability by match length
+and the audit of trajectory structures.
 
 The complete calibration and native V4.1 workflow is in
 [hybrid-spark.md](hybrid-spark.md). A protocol fixture establishes the Run and
