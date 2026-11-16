@@ -1,0 +1,58 @@
+{
+  "source_commit": "04f0e497d120fb677fbed2cea59eafe60d9030ac",
+  "runtime_and_patch_match": true,
+  "files": {
+    "specforge/hybrid/__init__.py": {
+      "sha256": "d68436894bca14eb97ba0d911bc3a023d6a52d7dde2585b20b228b9948ad14ab",
+      "matches_r2_snapshot": true
+    },
+    "specforge/hybrid/calibration.py": {
+      "sha256": "e0f50d560f6b25214c476bdf1f6db65ab472b77a0c159316f820db95203bb8ff",
+      "matches_r2_snapshot": true
+    },
+    "specforge/hybrid/config.py": {
+      "sha256": "d660dcfecd354f59a3f4a0e77e99983db484764ee5bef0c4fd12fc662aaee1e5",
+      "matches_r2_snapshot": true
+    },
+    "specforge/hybrid/kernels.py": {
+      "sha256": "4cfdb297104c2e6926d1b3812bd750d8ff7d8c7db103a3b835b5e9c37fb5c989",
+      "matches_r2_snapshot": true
+    },
+    "specforge/hybrid/ngram.py": {
+      "sha256": "ddbb8d6da75965c1a2c06af5421dbac26faafda50c2c895ae434d4edbccdd894",
+      "matches_r2_snapshot": true
+    },
+    "specforge/hybrid/replay.py": {
+      "sha256": "916a856c84369b85fb95dfb5de34f237f2f018ee3664eb321a67ead0b0ea7f95",
+      "matches_r2_snapshot": true
+    },
+    "specforge/hybrid/runtime_patch.py": {
+      "sha256": "cbd2cf1d95877ed6106edc0698ba55573031ae8f0eb72068c55c3f8c4fe1f975",
+      "matches_r2_snapshot": true
+    },
+    "specforge/hybrid/selection.py": {
+      "sha256": "a1014a6185a8b0a12f88372a332b804da4ed4328b16050ed972343379517c09b",
+      "matches_r2_snapshot": true
+    },
+    "specforge/hybrid/sglang_runtime.py": {
+      "sha256": "25692ed33536aa1d3870b0e93a28e4b23bc6781f57ef76e3c033fd4c50ee09b8",
+      "matches_r2_snapshot": true
+    },
+    "specforge/hybrid/verify_io.py": {
+      "sha256": "d0808b37d5467a3ae215d5715d1b69209ac9fd2b508fddd72b5e07b0807a05b7",
+      "matches_r2_snapshot": true
+    },
+    "specforge/hybrid/verify_io_kernels.py": {
+      "sha256": "b46a84d563b00bd7484f5bb76ad177485ed36841b7de8f8bb248e513101fd889",
+      "matches_r2_snapshot": true
+    },
+    "patches/sglang/v41-hybrid-spark-38d9e4a3fe/hybrid-runtime.patch": {
+      "sha256": "0d1809f6359ea76cdcf1b6b9ec14bdf49d5c30a54d7c325de27381f63d38a35d",
+      "matches_r2_snapshot": true
+    },
+    "patches/sglang/v41-hybrid-spark-38d9e4a3fe/manifest.json": {
+      "sha256": "1924c717b415a3452301b40b18089d7cff7949058bca9f1a392ea665ce7d8b52",
+      "matches_r2_snapshot": true
+    }
+  }
+}

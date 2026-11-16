@@ -1,0 +1,149 @@
+{
+  "full-r3": {
+    "uuid": "c17d80b7-534e-4523-8bb0-2a029a048f4a",
+    "gpu_job": "j-1794514003-220493",
+    "terminal_phase": "Failed",
+    "terminal_reconciled_at": "2026-11-12T20:20:16.153387+00:00",
+    "all_replicas_terminal": true,
+    "archive": {
+      "files": 741,
+      "bytes": 40449193,
+      "archive_bytes": 8902417,
+      "sha256": "9443319a96c0d8c19348159255ab7c5287baf647a3a55c515390ec23d184e6d9"
+    },
+    "jobs": {
+      "control": {
+        "job_id": "j-1794513991-237661",
+        "phase": "Succeeded",
+        "replicas": [
+          {
+            "name": "j-1794513991-237661-bpktc",
+            "phase": "Succeeded",
+            "end_time": "2026-11-12T20:20:40Z"
+          }
+        ]
+      },
+      "gpu": {
+        "job_id": "j-1794514003-220493",
+        "phase": "Failed",
+        "replicas": [
+          {
+            "name": "j-1794514003-220493-cfcd2",
+            "phase": "Failed",
+            "end_time": "2026-11-12T20:20:01Z"
+          }
+        ]
+      },
+      "observer": {
+        "job_id": "j-1794514024-64591",
+        "phase": "Succeeded",
+        "replicas": [
+          {
+            "name": "j-1794514024-64591-khlz7",
+            "phase": "Succeeded",
+            "end_time": "2026-11-12T20:20:14Z"
+          }
+        ]
+      }
+    }
+  },
+  "full-r4": {
+    "uuid": "7059a699-8807-452c-bb9d-2cfa0e3950e5",
+    "gpu_job": "j-1794515649-578212",
+    "terminal_phase": "Failed",
+    "terminal_reconciled_at": "2026-11-12T20:54:28.778334+00:00",
+    "all_replicas_terminal": true,
+    "archive": {
+      "files": 796,
+      "bytes": 49239404,
+      "archive_bytes": 10721469,
+      "sha256": "7ea40f68ade29e5856435ffb153d89d698f4deea1635cd2ff8c22a59ded24fac"
+    },
+    "jobs": {
+      "control": {
+        "job_id": "j-1794515636-930382",
+        "phase": "Succeeded",
+        "replicas": [
+          {
+            "name": "j-1794515636-930382-jwvwz",
+            "phase": "Succeeded",
+            "end_time": "2026-11-12T20:54:53Z"
+          }
+        ]
+      },
+      "observer": {
+        "job_id": "j-1794515637-576119",
+        "phase": "Succeeded",
+        "replicas": [
+          {
+            "name": "j-1794515637-576119-rs48v",
+            "phase": "Succeeded",
+            "end_time": "2026-11-12T20:54:06Z"
+          }
+        ]
+      },
+      "gpu": {
+        "job_id": "j-1794515649-578212",
+        "phase": "Failed",
+        "replicas": [
+          {
+            "name": "j-1794515649-578212-cfcd2",
+            "phase": "Failed",
+            "end_time": "2026-11-12T20:54:05Z"
+          }
+        ]
+      }
+    }
+  },
+  "full-r5": {
+    "uuid": "0e483eed-dc76-475d-b3f7-bb147dc70321",
+    "gpu_job": "j-1794517048-193114",
+    "terminal_phase": "Failed",
+    "terminal_reconciled_at": "2026-11-12T21:11:43.296339+00:00",
+    "archive": {
+      "files": 793,
+      "bytes": 49056989,
+      "archive_bytes": 10702040,
+      "sha256": "15b3bd05bf1515330017d0bb91b27b248d3283395236bcda536bf7fcd8c81301"
+    },
+    "per_file_sha256_verified": 792,
+    "additional_file": "control/artifact-index.json",
+    "failure_reason": "strict output equality failed (12/18); both nsp serving evaluations succeeded",
+    "jobs": {
+      "control": {
+        "job_id": "j-1794517033-63743",
+        "phase": "Succeeded",
+        "replicas": [
+          {
+            "name": "j-1794517033-63743-w7vvb",
+            "phase": "Succeeded",
+            "end_time": "2026-11-12T21:12:09Z"
+          }
+        ]
+      },
+      "observer": {
+        "job_id": "j-1794517033-998976",
+        "phase": "Succeeded",
+        "replicas": [
+          {
+            "name": "j-1794517033-998976-hmrz6",
+            "phase": "Succeeded",
+            "end_time": "2026-11-12T21:11:29Z"
+          }
+        ]
+      },
+      "gpu": {
+        "job_id": "j-1794517048-193114",
+        "phase": "Failed",
+        "replicas": [
+          {
+            "name": "j-1794517048-193114-cfcd2",
+            "phase": "Failed",
+            "end_time": "2026-11-12T21:11:22Z"
+          }
+        ]
+      }
+    },
+    "all_replicas_terminal": true
+  }
+}

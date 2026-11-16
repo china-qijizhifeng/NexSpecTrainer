@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "archive_sha256_verified": true,
+  "content_hashes_verified": 847,
+  "nsp_runs_succeeded": 4,
+  "parent_and_replica_terminal_checks": 6,
+  "regression_tests": 3,
+  "scope": "Probe analysis and resource receipt validation; no model-equivalence or kernel-cause claim."
+}

@@ -1,0 +1,32 @@
+{
+  "passed": true,
+  "scope": "Exercise the 64K harness through real detached nsp Runs and local HTTP.\n\nThis is a transport fixture. Token encoding and model output are synthetic;\nofficial tokenizer/model acceptance is performed separately on YiCloud.\n",
+  "nsp_runs": {
+    "target": {
+      "id": "ev_b48b42597323476097f236ba",
+      "state": "succeeded",
+      "measured_requests": 16
+    },
+    "dspark": {
+      "id": "ev_a66352cafa8841eb850ecf05",
+      "state": "succeeded",
+      "measured_requests": 16
+    },
+    "hybrid": {
+      "id": "ev_4acd686285c8458490c23995",
+      "state": "succeeded",
+      "measured_requests": 16
+    }
+  },
+  "total_http_requests": 51,
+  "measured_per_variant": 16,
+  "warmup_per_variant": 1,
+  "input_lengths": [
+    65494,
+    65522,
+    65536
+  ],
+  "max_input_output_tokens": 66048,
+  "server_context_length": 69632,
+  "corrupt_context_rejected": true
+}

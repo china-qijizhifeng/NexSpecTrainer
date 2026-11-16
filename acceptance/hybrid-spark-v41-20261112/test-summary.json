@@ -1,0 +1,25 @@
+{
+  "existing_nsp_tests": {
+    "passed": 13,
+    "elapsed_seconds": 8.65
+  },
+  "cpu_scan_differential": {
+    "cases": 135,
+    "length_dtypes": [
+      "int32",
+      "int64"
+    ],
+    "passed": true
+  },
+  "cpu_selection_differential": {
+    "cases": 54,
+    "allocation_cases": 331,
+    "passed": true
+  },
+  "nsp_native_protocol_and_calibration": {
+    "passed": true,
+    "receipt": "nsp-protocol-r2/summary.json"
+  },
+  "gpu_run_submitted": false,
+  "nsp_generated_source_snapshots": "removed after completion; manifest source hashes and lifecycle/results preserved"
+}

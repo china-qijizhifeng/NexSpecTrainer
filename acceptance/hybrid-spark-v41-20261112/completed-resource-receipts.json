@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "jobs": [
+    {
+      "label": "skill-part-0",
+      "job_id": "j-1794475002-529064",
+      "name": "hybrid-v41-skill-part-0-3c6626d-r1",
+      "project": "fdj-infra",
+      "phase": "Succeeded",
+      "replicas": [
+        {
+          "Name": "j-1794475002-529064-k67p7",
+          "Phase": "Succeeded",
+          "NodeName": "lg-cmc-cpu-0203.host.lg.shzhisuan.com",
+          "EndTime": "2026-11-12T09:19:06Z"
+        }
+      ]
+    },
+    {
+      "label": "skill-part-1",
+      "job_id": "j-1794475002-502553",
+      "name": "hybrid-v41-skill-part-1-3c6626d-r1",
+      "project": "fdj-infra",
+      "phase": "Succeeded",
+      "replicas": [
+        {
+          "Name": "j-1794475002-502553-5ldkv",
+          "Phase": "Succeeded",
+          "NodeName": "lg-cmc-cpu-0185.host.lg.shzhisuan.com",
+          "EndTime": "2026-11-12T09:19:05Z"
+        }
+      ]
+    },
+    {
+      "label": "skill-part-2",
+      "job_id": "j-1794475002-511439",
+      "name": "hybrid-v41-skill-part-2-3c6626d-r1",
+      "project": "fdj-infra",
+      "phase": "Succeeded",
+      "replicas": [
+        {
+          "Name": "j-1794475002-511439-6sxr7",
+          "Phase": "Succeeded",
+          "NodeName": "lg-cmc-cpu-0185.host.lg.shzhisuan.com",
+          "EndTime": "2026-11-12T09:19:05Z"
+        }
+      ]
+    },
+    {
+      "label": "kernel",
+      "job_id": "j-1794475750-48378",
+      "name": "hybrid-v41-kernel-1aeaa3c1-a709-4045-b45f-9e65662e3a2f",
+      "project": "fdj-infra",
+      "phase": "Succeeded",
+      "replicas": [
+        {
+          "Name": "j-1794475750-48378-zvjbs",
+          "Phase": "Succeeded",
+          "NodeName": "lg-cmc-gpu-1035.host.lg.shzhisuan.com",
+          "EndTime": "2026-11-12T09:33:09Z"
+        }
+      ]
+    },
+    {
+      "label": "kernel-control-r2",
+      "job_id": "j-1794475741-316771",
+      "name": "hybrid-v41-kernel-control-3c6626d-r2",
+      "project": "fdj-infra",
+      "phase": "Succeeded",
+      "replicas": [
+        {
+          "Name": "j-1794475741-316771-8qmdh",
+          "Phase": "Succeeded",
+          "NodeName": "lg-cmc-cpu-0185.host.lg.shzhisuan.com",
+          "EndTime": "2026-11-12T09:33:13Z"
+        }
+      ]
+    },
+    {
+      "label": "full-source-tokenizer",
+      "job_id": "j-1794475888-503043",
+      "name": "hybrid-v41-full-source-tokenizer-7018bd1-r1",
+      "project": "fdj-infra",
+      "phase": "Succeeded",
+      "replicas": [
+        {
+          "Name": "j-1794475888-503043-nsfqr",
+          "Phase": "Succeeded",
+          "NodeName": "lg-cmc-cpu-0185.host.lg.shzhisuan.com",
+          "EndTime": "2026-11-12T09:32:11Z"
+        }
+      ]
+    }
+  ]
+}

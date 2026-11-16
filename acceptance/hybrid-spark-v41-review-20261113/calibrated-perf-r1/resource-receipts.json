@@ -1,0 +1,76 @@
+{
+  "verified_at": "2026-11-13T19:58:29.977347+00:00",
+  "source_commit": "cd49c80802b855720b774a6b4ba384ded47dbb69",
+  "managed_uuid": "b292ad7e-a0e4-4637-b839-b9e54aed7666",
+  "run_dir": "/mnt/work/shom/training_runs/hybrid-v41-calibrated-perf-cd49c80-r1",
+  "jobs": {
+    "observer": {
+      "job_id": "j-1794590913-23259",
+      "name": "hybrid-v41-calibrated-perf-r1-observer",
+      "phase": "Succeeded",
+      "replica_phases": [
+        "Succeeded"
+      ]
+    },
+    "control": {
+      "job_id": "j-1794590913-809314",
+      "name": "hybrid-v41-calibrated-perf-r1-control",
+      "phase": "Succeeded",
+      "replica_phases": [
+        "Succeeded"
+      ]
+    },
+    "gpu": {
+      "job_id": "j-1794590931-182833",
+      "name": "hybrid-v41-calibrate-b292ad7e-a0e4-4637-b839-b9e54aed7666",
+      "phase": "Failed",
+      "replica_phases": [
+        "Failed"
+      ]
+    }
+  },
+  "readout_jobs": {
+    "live-readout": {
+      "job_id": "j-1794592685-101200",
+      "phase": "Succeeded",
+      "replica_phases": [
+        "Succeeded"
+      ]
+    },
+    "live-readout-r2": {
+      "job_id": "j-1794592849-445680",
+      "phase": "Succeeded",
+      "replica_phases": [
+        "Succeeded"
+      ]
+    }
+  },
+  "all_terminal": true,
+  "managed_terminal_reconciled_at": "2026-11-13T19:46:59.517551+00:00",
+  "measurement_state": "completed",
+  "postprocessing": {
+    "state": "recovered_on_cpu",
+    "reason": "static DSPARK omits cap histogram; validate proposed_drafts == 5 * verify and all native graphs == 6",
+    "corrected_analysis_sha256": "0806ba945d5086f6c7a0085c7e3a6a65fba5b57a1263c6cbfd0fa2fb212e7859",
+    "frozen_gpu_source_unchanged": true,
+    "platform_failure_preserved": true,
+    "completed_nsp_evaluations": 18
+  },
+  "archive": {
+    "files": 1716,
+    "bytes": 364358245,
+    "archive_bytes": 69102328,
+    "sha256": "c0f57d5c556ae6c264e9f6beac98aaad41a566a894578e14a9a795614866a24e"
+  },
+  "per_file_sha256_verified": 1715,
+  "measured_requests": 1089,
+  "measured_passes": 9,
+  "repeats_per_variant": 3,
+  "heldout_prefixes": 29,
+  "pinned_artifacts": {
+    "new-ngram-calibrator.json": "f30e1653f277913c1cbecdbfff892551d13523a6bd3d705ada636c969fb799c4",
+    "old-ngram-calibrator.json": "0f481ca190c4312613fc191ffc94af292407b2f6c3e69f0a4a09bc8b2b8a7d09",
+    "measured-sps-bs1.json": "1d31c2432200e3d256f481333d6922ab92eb279fd332e591d3323dd0fb06c88c"
+  },
+  "numerical_equivalence_tested": false
+}

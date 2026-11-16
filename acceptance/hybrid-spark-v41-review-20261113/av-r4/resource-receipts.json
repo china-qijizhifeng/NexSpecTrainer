@@ -1,0 +1,49 @@
+{
+  "verified_at_unix": 1794582476.581737,
+  "source_commit": "dfd548e2ee37e528e52634cf9bf2454f889cdd43",
+  "managed_uuid": "f64f4b60-e1a4-47af-9c6e-5f13064b9c29",
+  "run_dir": "/mnt/work/shom/training_runs/hybrid-v41-review-av-dfd548e-r4",
+  "jobs": {
+    "observer": {
+      "job_id": "j-1794579345-515359",
+      "phase": "Succeeded",
+      "replica_phases": [
+        "Succeeded"
+      ]
+    },
+    "control": {
+      "job_id": "j-1794579346-348936",
+      "phase": "Succeeded",
+      "replica_phases": [
+        "Succeeded"
+      ]
+    },
+    "gpu": {
+      "job_id": "j-1794579358-175282",
+      "phase": "Failed",
+      "replica_phases": [
+        "Failed"
+      ]
+    }
+  },
+  "all_terminal": true,
+  "actual_av_completed": false,
+  "actual_av_requests": 0,
+  "failure_stage": "fresh checker rejected startup warmup records before nsp warmup",
+  "archive_complete": false,
+  "partial_artifacts": 327,
+  "missing_transport_chunks": 909,
+  "all_files_recovered": true,
+  "original_archive": "platform log index stopped at 9981/10890 chunks; whole-archive hash not verified",
+  "recovered_files": 348,
+  "per_file_sha256_verified": 347,
+  "recovery_job": {
+    "job_id": "j-1794583315-105876",
+    "phase": "Succeeded",
+    "replica_phases": [
+      "Succeeded"
+    ]
+  },
+  "recovery_archive_sha256": "7477603b7af75e6d8297afd8ee0ff4d6982fd0ac75c2c1c98b36acb2b2fc46f5",
+  "managed_terminal_reconciled_at": "2026-11-13T14:32:06.159526+00:00"
+}

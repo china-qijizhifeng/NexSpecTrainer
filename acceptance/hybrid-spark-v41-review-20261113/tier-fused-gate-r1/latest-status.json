@@ -1,0 +1,32 @@
+{
+  "timestamp": 1794609026.887925,
+  "jobs": {
+    "control": {
+      "job_id": "j-1794608841-346120",
+      "phase": "Succeeded",
+      "replicas": [
+        {
+          "Name": "j-1794608841-346120-frbng",
+          "ReplicaIndex": "0",
+          "Phase": "Succeeded",
+          "NodeName": "lg-cmc-cpu-0182.host.lg.shzhisuan.com",
+          "EndTime": "2026-11-13T22:29:58Z"
+        }
+      ]
+    },
+    "gpu": {
+      "job_id": "j-1794608856-219512",
+      "phase": "Succeeded",
+      "replicas": [
+        {
+          "Name": "j-1794608856-219512-fpd9n",
+          "ReplicaIndex": "0",
+          "Phase": "Succeeded",
+          "NodeName": "lg-cmc-gpu-0460.host.lg.shzhisuan.com",
+          "EndTime": "2026-11-13T22:29:49Z"
+        }
+      ]
+    }
+  },
+  "receipts_collected": true
+}

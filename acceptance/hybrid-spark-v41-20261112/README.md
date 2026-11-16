@@ -257,6 +257,57 @@ source/toolchain/input pins in
 The earlier synthetic 64K Run was cancelled before model evaluation, as recorded
 in [ctx64k-r1-cancelled.json](ctx64k-r1-cancelled.json).
 
+## DeNovoSWE context sweep in 8K bins
+
+The sweep completed on 2026-11-13 (Asia/Shanghai), using the same sixteen
+validation trajectories as the 64K pilot. It retains 121 original prefixes
+across nine 8192-token intervals, with populations 2/9/15/16/16/16/16/16/15;
+23 missing trajectory/bin pairs remain excluded. Each prefix has at least
+128 recorded assistant tokens remaining and a 512-token generation budget
+that stays in its assigned interval. The last interval samples only contexts
+near 64K, rather than the whole 64–72K interval.
+
+Managed Run `dd123141-399a-4d23-a83d-b3f2e6d771d5`, source
+`0ec794c0a506db753015a5eb2573232c59da463d`, used one eight-H200 allocation
+for sequential target, DSPARK and Hybrid servers. All three nsp evaluations
+succeeded on all 121 requests. Native verify contexts were independently
+pooled in their actual 8K intervals and reconciled with overall HTTP counters.
+
+Overall AL was 4.1517 for DSPARK and 4.2630 for Hybrid (+2.68%). HTTP output
+throughput including prefill was 100.42 versus 99.40 tokens/s (-1.02%). The
+56–64K interval had +9.96% AL and +1.46% throughput; the sampled 64K interval
+had +6.46% AL and +0.79% throughput. The 24–32K interval had -3.27% AL.
+These observations do not establish a monotonic context-length benefit.
+
+Strict output equality failed: target/DSPARK matched 11/121 requests,
+target/Hybrid 10/121, and DSPARK/Hybrid 14/121. The measurements describe
+different generated continuations, so no lossless speedup claim follows.
+Hybrid recorded 649 commits over six tokens, 623 followed by continued decode,
+with a maximum of sixteen. No samples were replaced or GPU retries launched.
+
+The GPU parent and sole replica ended Failed after the equality gate;
+controller and observer ended Succeeded. All 48 transport jobs and three main
+jobs are terminal, with zero active GPUs. The 401-file receipt archive and all
+400 indexed file hashes were verified. A local log-pagination timeout lost
+previously fetched pages; read-only recovery completed the archive, and the
+monitor now persists each page before advancing its cursor. Its timeout/retry
+regression passed without changing the frozen measurement source.
+
+See the [per-bin report and plot](denovo-ctx8k-r1-report.md),
+[machine-readable analysis](denovo-ctx8k-r1-analysis.json),
+[pooled-count checks](denovo-ctx8k-r1-pooling-check.json),
+[resource receipts](denovo-ctx8k-r1-resource-receipts.json), and
+[transport recovery](denovo-ctx8k-r1-transport-recovery-receipt.json).
+
+The [overhead analysis](denovo-ctx8k-r1-overhead.md) reconstructs interior
+scheduler intervals from archived logs: medians are 11.30 ms for DSPARK and
+13.02 ms for Hybrid. Fixed-width verification still computes sixteen rows
+when the acceptance cap is six (86.9% of cycles), and Hybrid disables the
+folded accept/commit epilogue while retaining target/draft CUDA Graphs.
+These observations identify optimization targets; no profiler attribution
+or additional GPU workload was performed. The reproducible calculation is
+in [analyze_denovo_overhead.py](analyze_denovo_overhead.py).
+
 ## Environment and transport
 
 Image digest:

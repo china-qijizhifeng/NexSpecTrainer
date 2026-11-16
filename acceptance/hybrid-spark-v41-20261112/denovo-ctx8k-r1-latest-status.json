@@ -1,0 +1,56 @@
+{
+  "timestamp": 1794508149.0275671,
+  "jobs": {
+    "control": {
+      "job_id": "j-1794504682-22350",
+      "phase": "Succeeded",
+      "replicas": [
+        {
+          "Name": "j-1794504682-22350-kn8mv",
+          "ReplicaIndex": "0",
+          "Phase": "Succeeded",
+          "NodeName": "lg-cmc-cpu-0220.host.lg.shzhisuan.com",
+          "EndTime": "2026-11-12T18:17:20Z"
+        }
+      ]
+    },
+    "gpu": {
+      "job_id": "j-1794504694-400635",
+      "phase": "Failed",
+      "replicas": [
+        {
+          "Name": "j-1794504694-400635-cfcd2",
+          "ReplicaIndex": "0",
+          "Phase": "Failed",
+          "NodeName": "lg-cmc-gpu-0332.host.lg.shzhisuan.com",
+          "EndTime": "2026-11-12T18:16:47Z"
+        }
+      ]
+    },
+    "observer": {
+      "job_id": "j-1794504767-922937",
+      "phase": "Succeeded",
+      "replicas": [
+        {
+          "Name": "j-1794504767-922937-vflxq",
+          "ReplicaIndex": "0",
+          "Phase": "Succeeded",
+          "NodeName": "lg-cmc-cpu-0157.host.lg.shzhisuan.com",
+          "EndTime": "2026-11-12T18:16:51Z"
+        }
+      ]
+    }
+  },
+  "receipts_collected": true,
+  "receipt_recovery": {
+    "script": "denovo-ctx8k-r1-recover-receipts.py",
+    "raw_log_items": "denovo-ctx8k-r1-control-recovered-items.jsonl",
+    "recovered_log": "denovo-ctx8k-r1-control-recovered.log",
+    "original_failed_log": "denovo-ctx8k-r1-control-combined.log",
+    "limit": 500,
+    "pages_persisted": true,
+    "unique_items": 15034,
+    "chunks": 12376,
+    "per_file_sha256_verified": 400
+  }
+}

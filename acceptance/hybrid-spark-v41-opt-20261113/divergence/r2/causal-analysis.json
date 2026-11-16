@@ -1,0 +1,2757 @@
+{
+  "results": {
+    "target": {
+      "checks": {
+        "decode_input_checks": 567,
+        "decode_input_disagreements": 0,
+        "http_output_checks": 9,
+        "http_output_disagreements": 0
+      },
+      "observed_requests": 9,
+      "observed_repeated_pairs": [
+        {
+          "first_sample": "denovo-d39830ad81d8c5f76c44b63d-ctx0-8192-prefix-6705-repeat-00",
+          "second_sample": "denovo-d39830ad81d8c5f76c44b63d-ctx0-8192-prefix-6705-repeat-01",
+          "prompt_tokens": 6705,
+          "exact": false,
+          "first_difference": 13,
+          "identical_output_prefix_tokens": 13,
+          "first_length": 64,
+          "second_length": 64,
+          "first": {
+            "kind": "target_forward",
+            "row": 0,
+            "argmax": 270,
+            "top_ids": [
+              270,
+              105659,
+              1205,
+              855,
+              14220,
+              915,
+              71763,
+              13559
+            ],
+            "top_logits": [
+              28.25,
+              28.125,
+              27.5,
+              27.25,
+              26.0,
+              25.875,
+              25.75,
+              25.125
+            ],
+            "top2_margin": 0.125,
+            "probe_logits": {
+              "270": 28.25,
+              "105659": 28.125,
+              "11499": 17.875,
+              "7407": 11.625
+            }
+          },
+          "second": {
+            "kind": "target_forward",
+            "row": 0,
+            "argmax": 105659,
+            "top_ids": [
+              105659,
+              270,
+              1205,
+              855,
+              71763,
+              915,
+              14220,
+              13559
+            ],
+            "top_logits": [
+              28.375,
+              28.125,
+              27.875,
+              27.25,
+              26.0,
+              25.75,
+              25.5,
+              25.5
+            ],
+            "top2_margin": 0.25,
+            "probe_logits": {
+              "270": 28.125,
+              "105659": 28.375,
+              "11499": 17.875,
+              "7407": 11.625
+            }
+          }
+        },
+        {
+          "first_sample": "denovo-d39830ad81d8c5f76c44b63d-ctx0-8192-prefix-6705-repeat-00",
+          "second_sample": "denovo-d39830ad81d8c5f76c44b63d-ctx0-8192-prefix-6705-repeat-02",
+          "prompt_tokens": 6705,
+          "exact": true,
+          "tokens": 64
+        },
+        {
+          "first_sample": "denovo-d39830ad81d8c5f76c44b63d-ctx0-8192-prefix-6705-repeat-00",
+          "second_sample": "denovo-d39830ad81d8c5f76c44b63d-ctx0-8192-prefix-6705-repeat-03",
+          "prompt_tokens": 6705,
+          "exact": false,
+          "first_difference": 54,
+          "identical_output_prefix_tokens": 54,
+          "first_length": 64,
+          "second_length": 64,
+          "first": {
+            "kind": "target_forward",
+            "row": 0,
+            "argmax": 16,
+            "top_ids": [
+              16,
+              305,
+              4688,
+              304,
+              1312,
+              14,
+              1492,
+              23643
+            ],
+            "top_logits": [
+              32.25,
+              32.25,
+              31.0,
+              30.625,
+              28.75,
+              28.625,
+              28.375,
+              28.25
+            ],
+            "top2_margin": 0.0,
+            "probe_logits": {
+              "270": 18.375,
+              "105659": 11.875,
+              "11499": 11.875,
+              "7407": 16.125
+            }
+          },
+          "second": {
+            "kind": "target_forward",
+            "row": 0,
+            "argmax": 305,
+            "top_ids": [
+              305,
+              16,
+              4688,
+              304,
+              14,
+              1492,
+              1312,
+              23643
+            ],
+            "top_logits": [
+              32.5,
+              32.25,
+              31.125,
+              30.75,
+              28.75,
+              28.625,
+              28.5,
+              28.25
+            ],
+            "top2_margin": 0.25,
+            "probe_logits": {
+              "270": 18.375,
+              "105659": 11.6875,
+              "11499": 12.125,
+              "7407": 16.0
+            }
+          }
+        },
+        {
+          "first_sample": "denovo-41153e2e89a4456c79517dd5-ctx8192-16384-prefix-13018-repeat-00",
+          "second_sample": "denovo-41153e2e89a4456c79517dd5-ctx8192-16384-prefix-13018-repeat-01",
+          "prompt_tokens": 13018,
+          "exact": false,
+          "first_difference": 59,
+          "identical_output_prefix_tokens": 59,
+          "first_length": 64,
+          "second_length": 64,
+          "first": {
+            "kind": "target_forward",
+            "row": 0,
+            "argmax": 366,
+            "top_ids": [
+              1635,
+              366,
+              5261,
+              1762,
+              13742,
+              23393,
+              2572,
+              1178
+            ],
+            "top_logits": [
+              33.25,
+              33.25,
+              33.0,
+              30.875,
+              30.625,
+              27.5,
+              27.125,
+              25.625
+            ],
+            "top2_margin": 0.0,
+            "probe_logits": {
+              "270": 21.125,
+              "105659": 11.125,
+              "11499": 13.375,
+              "7407": 12.125
+            }
+          },
+          "second": {
+            "kind": "target_forward",
+            "row": 0,
+            "argmax": 1635,
+            "top_ids": [
+              1635,
+              366,
+              5261,
+              1762,
+              13742,
+              23393,
+              2572,
+              1178
+            ],
+            "top_logits": [
+              33.25,
+              33.0,
+              32.75,
+              30.75,
+              30.375,
+              27.25,
+              27.0,
+              25.625
+            ],
+            "top2_margin": 0.25,
+            "probe_logits": {
+              "270": 21.125,
+              "105659": 11.0625,
+              "11499": 13.4375,
+              "7407": 12.0
+            }
+          }
+        },
+        {
+          "first_sample": "denovo-41153e2e89a4456c79517dd5-ctx8192-16384-prefix-13018-repeat-00",
+          "second_sample": "denovo-41153e2e89a4456c79517dd5-ctx8192-16384-prefix-13018-repeat-02",
+          "prompt_tokens": 13018,
+          "exact": true,
+          "tokens": 64
+        },
+        {
+          "first_sample": "denovo-41153e2e89a4456c79517dd5-ctx8192-16384-prefix-13018-repeat-00",
+          "second_sample": "denovo-41153e2e89a4456c79517dd5-ctx8192-16384-prefix-13018-repeat-03",
+          "prompt_tokens": 13018,
+          "exact": false,
+          "first_difference": 19,
+          "identical_output_prefix_tokens": 19,
+          "first_length": 64,
+          "second_length": 64,
+          "first": {
+            "kind": "target_forward",
+            "row": 0,
+            "argmax": 455,
+            "top_ids": [
+              455,
+              4480,
+              342,
+              48837,
+              44564,
+              2275,
+              983,
+              12348
+            ],
+            "top_logits": [
+              32.0,
+              31.75,
+              30.25,
+              30.125,
+              27.375,
+              26.5,
+              26.0,
+              25.75
+            ],
+            "top2_margin": 0.25,
+            "probe_logits": {
+              "270": 18.625,
+              "105659": 9.875,
+              "11499": 7.28125,
+              "7407": 7.75
+            }
+          },
+          "second": {
+            "kind": "target_forward",
+            "row": 0,
+            "argmax": 4480,
+            "top_ids": [
+              4480,
+              455,
+              342,
+              48837,
+              44564,
+              2275,
+              983,
+              12348
+            ],
+            "top_logits": [
+              31.875,
+              31.75,
+              30.0,
+              29.875,
+              27.25,
+              26.375,
+              25.5,
+              25.375
+            ],
+            "top2_margin": 0.125,
+            "probe_logits": {
+              "270": 18.5,
+              "105659": 9.9375,
+              "11499": 7.03125,
+              "7407": 7.46875
+            }
+          }
+        },
+        {
+          "first_sample": "denovo-d39830ad81d8c5f76c44b63d-ctx0-8192-prefix-6705-repeat-01",
+          "second_sample": "denovo-d39830ad81d8c5f76c44b63d-ctx0-8192-prefix-6705-repeat-02",
+          "prompt_tokens": 6705,
+          "exact": false,
+          "first_difference": 13,
+          "identical_output_prefix_tokens": 13,
+          "first_length": 64,
+          "second_length": 64,
+          "first": {
+            "kind": "target_forward",
+            "row": 0,
+            "argmax": 105659,
+            "top_ids": [
+              105659,
+              270,
+              1205,
+              855,
+              71763,
+              915,
+              14220,
+              13559
+            ],
+            "top_logits": [
+              28.375,
+              28.125,
+              27.875,
+              27.25,
+              26.0,
+              25.75,
+              25.5,
+              25.5
+            ],
+            "top2_margin": 0.25,
+            "probe_logits": {
+              "270": 28.125,
+              "105659": 28.375,
+              "11499": 17.875,
+              "7407": 11.625
+            }
+          },
+          "second": {
+            "kind": "target_forward",
+            "row": 0,
+            "argmax": 270,
+            "top_ids": [
+              270,
+              105659,
+              1205,
+              855,
+              71763,
+              13559,
+              14220,
+              915
+            ],
+            "top_logits": [
+              28.25,
+              28.125,
+              27.625,
+              27.0,
+              26.125,
+              25.625,
+              25.625,
+              25.375
+            ],
+            "top2_margin": 0.125,
+            "probe_logits": {
+              "270": 28.25,
+              "105659": 28.125,
+              "11499": 17.625,
+              "7407": 11.9375
+            }
+          }
+        },
+        {
+          "first_sample": "denovo-d39830ad81d8c5f76c44b63d-ctx0-8192-prefix-6705-repeat-01",
+          "second_sample": "denovo-d39830ad81d8c5f76c44b63d-ctx0-8192-prefix-6705-repeat-03",
+          "prompt_tokens": 6705,
+          "exact": false,
+          "first_difference": 13,
+          "identical_output_prefix_tokens": 13,
+          "first_length": 64,
+          "second_length": 64,
+          "first": {
+            "kind": "target_forward",
+            "row": 0,
+            "argmax": 105659,
+            "top_ids": [
+              105659,
+              270,
+              1205,
+              855,
+              71763,
+              915,
+              14220,
+              13559
+            ],
+            "top_logits": [
+              28.375,
+              28.125,
+              27.875,
+              27.25,
+              26.0,
+              25.75,
+              25.5,
+              25.5
+            ],
+            "top2_margin": 0.25,
+            "probe_logits": {
+              "270": 28.125,
+              "105659": 28.375,
+              "11499": 17.875,
+              "7407": 11.625
+            }
+          },
+          "second": {
+            "kind": "target_forward",
+            "row": 0,
+            "argmax": 270,
+            "top_ids": [
+              270,
+              105659,
+              1205,
+              855,
+              71763,
+              915,
+              13559,
+              14220
+            ],
+            "top_logits": [
+              28.125,
+              28.0,
+              27.625,
+              27.125,
+              25.875,
+              25.625,
+              25.5,
+              25.375
+            ],
+            "top2_margin": 0.125,
+            "probe_logits": {
+              "270": 28.125,
+              "105659": 28.0,
+              "11499": 17.75,
+              "7407": 11.4375
+            }
+          }
+        },
+        {
+          "first_sample": "denovo-41153e2e89a4456c79517dd5-ctx8192-16384-prefix-13018-repeat-01",
+          "second_sample": "denovo-41153e2e89a4456c79517dd5-ctx8192-16384-prefix-13018-repeat-02",
+          "prompt_tokens": 13018,
+          "exact": false,
+          "first_difference": 59,
+          "identical_output_prefix_tokens": 59,
+          "first_length": 64,
+          "second_length": 64,
+          "first": {
+            "kind": "target_forward",
+            "row": 0,
+            "argmax": 1635,
+            "top_ids": [
+              1635,
+              366,
+              5261,
+              1762,
+              13742,
+              23393,
+              2572,
+              1178
+            ],
+            "top_logits": [
+              33.25,
+              33.0,
+              32.75,
+              30.75,
+              30.375,
+              27.25,
+              27.0,
+              25.625
+            ],
+            "top2_margin": 0.25,
+            "probe_logits": {
+              "270": 21.125,
+              "105659": 11.0625,
+              "11499": 13.4375,
+              "7407": 12.0
+            }
+          },
+          "second": {
+            "kind": "target_forward",
+            "row": 0,
+            "argmax": 366,
+            "top_ids": [
+              1635,
+              366,
+              5261,
+              1762,
+              13742,
+              2572,
+              23393,
+              1178
+            ],
+            "top_logits": [
+              33.25,
+              33.25,
+              33.0,
+              31.125,
+              30.625,
+              27.625,
+              27.5,
+              26.125
+            ],
+            "top2_margin": 0.0,
+            "probe_logits": {
+              "270": 21.25,
+              "105659": 11.0625,
+              "11499": 13.625,
+              "7407": 12.1875
+            }
+          }
+        },
+        {
+          "first_sample": "denovo-41153e2e89a4456c79517dd5-ctx8192-16384-prefix-13018-repeat-01",
+          "second_sample": "denovo-41153e2e89a4456c79517dd5-ctx8192-16384-prefix-13018-repeat-03",
+          "prompt_tokens": 13018,
+          "exact": false,
+          "first_difference": 19,
+          "identical_output_prefix_tokens": 19,
+          "first_length": 64,
+          "second_length": 64,
+          "first": {
+            "kind": "target_forward",
+            "row": 0,
+            "argmax": 455,
+            "top_ids": [
+              455,
+              4480,
+              342,
+              48837,
+              44564,
+              2275,
+              12348,
+              983
+            ],
+            "top_logits": [
+              31.875,
+              31.875,
+              30.125,
+              29.75,
+              27.75,
+              26.375,
+              25.875,
+              25.5
+            ],
+            "top2_margin": 0.0,
+            "probe_logits": {
+              "270": 18.625,
+              "105659": 9.8125,
+              "11499": 6.96875,
+              "7407": 7.65625
+            }
+          },
+          "second": {
+            "kind": "target_forward",
+            "row": 0,
+            "argmax": 4480,
+            "top_ids": [
+              4480,
+              455,
+              342,
+              48837,
+              44564,
+              2275,
+              983,
+              12348
+            ],
+            "top_logits": [
+              31.875,
+              31.75,
+              30.0,
+              29.875,
+              27.25,
+              26.375,
+              25.5,
+              25.375
+            ],
+            "top2_margin": 0.125,
+            "probe_logits": {
+              "270": 18.5,
+              "105659": 9.9375,
+              "11499": 7.03125,
+              "7407": 7.46875
+            }
+          }
+        },
+        {
+          "first_sample": "denovo-d39830ad81d8c5f76c44b63d-ctx0-8192-prefix-6705-repeat-02",
+          "second_sample": "denovo-d39830ad81d8c5f76c44b63d-ctx0-8192-prefix-6705-repeat-03",
+          "prompt_tokens": 6705,
+          "exact": false,
+          "first_difference": 54,
+          "identical_output_prefix_tokens": 54,
+          "first_length": 64,
+          "second_length": 64,
+          "first": {
+            "kind": "target_forward",
+            "row": 0,
+            "argmax": 16,
+            "top_ids": [
+              16,
+              305,
+              4688,
+              304,
+              1312,
+              14,
+              1492,
+              23643
+            ],
+            "top_logits": [
+              32.25,
+              32.25,
+              30.875,
+              30.5,
+              28.625,
+              28.5,
+              28.5,
+              28.0
+            ],
+            "top2_margin": 0.0,
+            "probe_logits": {
+              "270": 18.25,
+              "105659": 11.9375,
+              "11499": 12.0,
+              "7407": 16.25
+            }
+          },
+          "second": {
+            "kind": "target_forward",
+            "row": 0,
+            "argmax": 305,
+            "top_ids": [
+              305,
+              16,
+              4688,
+              304,
+              14,
+              1492,
+              1312,
+              23643
+            ],
+            "top_logits": [
+              32.5,
+              32.25,
+              31.125,
+              30.75,
+              28.75,
+              28.625,
+              28.5,
+              28.25
+            ],
+            "top2_margin": 0.25,
+            "probe_logits": {
+              "270": 18.375,
+              "105659": 11.6875,
+              "11499": 12.125,
+              "7407": 16.0
+            }
+          }
+        },
+        {
+          "first_sample": "denovo-41153e2e89a4456c79517dd5-ctx8192-16384-prefix-13018-repeat-02",
+          "second_sample": "denovo-41153e2e89a4456c79517dd5-ctx8192-16384-prefix-13018-repeat-03",
+          "prompt_tokens": 13018,
+          "exact": false,
+          "first_difference": 19,
+          "identical_output_prefix_tokens": 19,
+          "first_length": 64,
+          "second_length": 64,
+          "first": {
+            "kind": "target_forward",
+            "row": 0,
+            "argmax": 455,
+            "top_ids": [
+              455,
+              4480,
+              48837,
+              342,
+              44564,
+              2275,
+              12348,
+              983
+            ],
+            "top_logits": [
+              31.875,
+              31.75,
+              30.0,
+              30.0,
+              27.0,
+              26.375,
+              25.625,
+              25.625
+            ],
+            "top2_margin": 0.125,
+            "probe_logits": {
+              "270": 18.625,
+              "105659": 9.8125,
+              "11499": 6.9375,
+              "7407": 7.3125
+            }
+          },
+          "second": {
+            "kind": "target_forward",
+            "row": 0,
+            "argmax": 4480,
+            "top_ids": [
+              4480,
+              455,
+              342,
+              48837,
+              44564,
+              2275,
+              983,
+              12348
+            ],
+            "top_logits": [
+              31.875,
+              31.75,
+              30.0,
+              29.875,
+              27.25,
+              26.375,
+              25.5,
+              25.375
+            ],
+            "top2_margin": 0.125,
+            "probe_logits": {
+              "270": 18.5,
+              "105659": 9.9375,
+              "11499": 7.03125,
+              "7407": 7.46875
+            }
+          }
+        }
+      ],
+      "prefill_top8": {
+        "6705": [
+          {
+            "ids": [
+              25515,
+              71763,
+              21106,
+              58888,
+              37923,
+              48676,
+              54702,
+              1587
+            ],
+            "logits": [
+              33.0,
+              16.625,
+              16.0,
+              15.8125,
+              15.0625,
+              14.625,
+              14.0,
+              13.6875
+            ]
+          },
+          {
+            "ids": [
+              25515,
+              71763,
+              21106,
+              58888,
+              37923,
+              48676,
+              54702,
+              1587
+            ],
+            "logits": [
+              32.75,
+              16.25,
+              16.0,
+              15.75,
+              14.8125,
+              14.5625,
+              13.8125,
+              13.375
+            ]
+          },
+          {
+            "ids": [
+              25515,
+              71763,
+              58888,
+              21106,
+              37923,
+              48676,
+              54702,
+              1587
+            ],
+            "logits": [
+              32.25,
+              16.625,
+              15.3125,
+              15.25,
+              14.75,
+              14.5625,
+              13.6875,
+              13.375
+            ]
+          },
+          {
+            "ids": [
+              25515,
+              71763,
+              21106,
+              58888,
+              37923,
+              48676,
+              54702,
+              1587
+            ],
+            "logits": [
+              32.75,
+              16.5,
+              15.875,
+              15.5,
+              15.0,
+              14.75,
+              14.0,
+              13.5
+            ]
+          }
+        ],
+        "13018": [
+          {
+            "ids": [
+              342,
+              2513,
+              14,
+              270,
+              579,
+              396,
+              1031,
+              4480
+            ],
+            "logits": [
+              31.5,
+              30.875,
+              27.375,
+              23.875,
+              20.875,
+              20.25,
+              20.25,
+              20.125
+            ]
+          },
+          {
+            "ids": [
+              342,
+              2513,
+              14,
+              270,
+              579,
+              1031,
+              4480,
+              396
+            ],
+            "logits": [
+              31.625,
+              31.0,
+              27.5,
+              24.0,
+              21.125,
+              20.5,
+              20.125,
+              20.125
+            ]
+          },
+          {
+            "ids": [
+              342,
+              2513,
+              14,
+              270,
+              579,
+              396,
+              1031,
+              566
+            ],
+            "logits": [
+              31.625,
+              31.125,
+              27.25,
+              24.25,
+              21.125,
+              20.75,
+              20.375,
+              20.125
+            ]
+          },
+          {
+            "ids": [
+              342,
+              2513,
+              14,
+              270,
+              579,
+              4480,
+              1031,
+              396
+            ],
+            "logits": [
+              31.375,
+              31.0,
+              27.125,
+              23.625,
+              21.0,
+              20.25,
+              20.0,
+              20.0
+            ]
+          }
+        ]
+      },
+      "sampling_seeds": {
+        "unobserved": [
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57
+        ],
+        "observed": [
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49
+        ]
+      }
+    },
+    "hybrid": {
+      "checks": {
+        "anchor_checks": 159,
+        "anchor_disagreements": 0,
+        "assembly_checks": 159,
+        "assembly_disagreements": 0,
+        "committed_argmax_disagreements": 0,
+        "http_output_checks": 9,
+        "http_output_disagreements": 0
+      },
+      "observed_requests": 9,
+      "observed_repeated_pairs": [
+        {
+          "first_sample": "denovo-d39830ad81d8c5f76c44b63d-ctx0-8192-prefix-6705-repeat-00",
+          "second_sample": "denovo-d39830ad81d8c5f76c44b63d-ctx0-8192-prefix-6705-repeat-01",
+          "prompt_tokens": 6705,
+          "exact": true,
+          "tokens": 64
+        },
+        {
+          "first_sample": "denovo-d39830ad81d8c5f76c44b63d-ctx0-8192-prefix-6705-repeat-00",
+          "second_sample": "denovo-d39830ad81d8c5f76c44b63d-ctx0-8192-prefix-6705-repeat-02",
+          "prompt_tokens": 6705,
+          "exact": false,
+          "first_difference": 13,
+          "identical_output_prefix_tokens": 13,
+          "first_length": 64,
+          "second_length": 64,
+          "first": {
+            "kind": "accept",
+            "row": 5,
+            "argmax": 105659,
+            "top_ids": [
+              105659,
+              270,
+              1205,
+              855,
+              71763,
+              915,
+              14220,
+              13559
+            ],
+            "top_logits": [
+              28.0,
+              27.875,
+              27.625,
+              27.0,
+              25.875,
+              25.75,
+              25.5,
+              25.5
+            ],
+            "top2_margin": 0.125,
+            "probe_logits": {
+              "270": 27.875,
+              "105659": 28.0,
+              "11499": 17.75,
+              "7407": 11.5
+            },
+            "prefix_lens": 6712,
+            "verify_len": 6,
+            "candidates": [
+              344,
+              17228,
+              16,
+              4480,
+              678,
+              4085,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "correct_len": 5,
+            "commit_len": 6,
+            "output_role": "bonus"
+          },
+          "second": {
+            "kind": "accept",
+            "row": 5,
+            "argmax": 270,
+            "top_ids": [
+              270,
+              105659,
+              1205,
+              855,
+              71763,
+              13559,
+              14220,
+              915
+            ],
+            "top_logits": [
+              28.125,
+              27.75,
+              27.5,
+              27.0,
+              26.25,
+              25.5,
+              25.5,
+              25.375
+            ],
+            "top2_margin": 0.375,
+            "probe_logits": {
+              "270": 28.125,
+              "105659": 27.75,
+              "11499": 17.5,
+              "7407": 11.75
+            },
+            "prefix_lens": 6712,
+            "verify_len": 6,
+            "candidates": [
+              344,
+              17228,
+              16,
+              4480,
+              678,
+              4085,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "correct_len": 5,
+            "commit_len": 6,
+            "output_role": "bonus"
+          },
+          "same_verify_inputs": {
+            "candidates": true,
+            "prefix_lens": true,
+            "verify_lens": true,
+            "row": true
+          }
+        },
+        {
+          "first_sample": "denovo-d39830ad81d8c5f76c44b63d-ctx0-8192-prefix-6705-repeat-00",
+          "second_sample": "denovo-d39830ad81d8c5f76c44b63d-ctx0-8192-prefix-6705-repeat-03",
+          "prompt_tokens": 6705,
+          "exact": true,
+          "tokens": 64
+        },
+        {
+          "first_sample": "denovo-41153e2e89a4456c79517dd5-ctx8192-16384-prefix-13018-repeat-00",
+          "second_sample": "denovo-41153e2e89a4456c79517dd5-ctx8192-16384-prefix-13018-repeat-01",
+          "prompt_tokens": 13018,
+          "exact": false,
+          "first_difference": 19,
+          "identical_output_prefix_tokens": 19,
+          "first_length": 64,
+          "second_length": 64,
+          "first": {
+            "kind": "accept",
+            "row": 4,
+            "argmax": 455,
+            "top_ids": [
+              455,
+              4480,
+              342,
+              48837,
+              44564,
+              2275,
+              12348,
+              983
+            ],
+            "top_logits": [
+              32.0,
+              31.875,
+              30.375,
+              30.125,
+              27.625,
+              26.625,
+              25.75,
+              25.75
+            ],
+            "top2_margin": 0.125,
+            "probe_logits": {
+              "270": 18.5,
+              "105659": 9.8125,
+              "11499": 7.1875,
+              "7407": 7.625
+            },
+            "prefix_lens": 13032,
+            "verify_len": 6,
+            "candidates": [
+              2786,
+              611,
+              1047,
+              88964,
+              16,
+              4480,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "correct_len": 4,
+            "commit_len": 5,
+            "output_role": "bonus"
+          },
+          "second": {
+            "kind": "accept",
+            "row": 4,
+            "argmax": 4480,
+            "top_ids": [
+              4480,
+              455,
+              342,
+              48837,
+              44564,
+              2275,
+              983,
+              12348
+            ],
+            "top_logits": [
+              31.875,
+              31.75,
+              30.25,
+              30.0,
+              27.375,
+              26.5,
+              25.75,
+              25.625
+            ],
+            "top2_margin": 0.125,
+            "probe_logits": {
+              "270": 18.625,
+              "105659": 9.875,
+              "11499": 7.125,
+              "7407": 7.53125
+            },
+            "prefix_lens": 13032,
+            "verify_len": 6,
+            "candidates": [
+              2786,
+              611,
+              1047,
+              88964,
+              16,
+              4480,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "correct_len": 5,
+            "commit_len": 6,
+            "output_role": "accepted_draft"
+          },
+          "same_verify_inputs": {
+            "candidates": true,
+            "prefix_lens": true,
+            "verify_lens": true,
+            "row": true
+          }
+        },
+        {
+          "first_sample": "denovo-41153e2e89a4456c79517dd5-ctx8192-16384-prefix-13018-repeat-00",
+          "second_sample": "denovo-41153e2e89a4456c79517dd5-ctx8192-16384-prefix-13018-repeat-02",
+          "prompt_tokens": 13018,
+          "exact": false,
+          "first_difference": 8,
+          "identical_output_prefix_tokens": 8,
+          "first_length": 64,
+          "second_length": 64,
+          "first": {
+            "kind": "accept",
+            "row": 3,
+            "argmax": 990,
+            "top_ids": [
+              16166,
+              990,
+              4085,
+              2572,
+              1747,
+              7155,
+              2118,
+              1733
+            ],
+            "top_logits": [
+              32.5,
+              32.5,
+              32.25,
+              32.0,
+              31.5,
+              31.125,
+              30.5,
+              30.0
+            ],
+            "top2_margin": 0.0,
+            "probe_logits": {
+              "270": 19.25,
+              "105659": 9.4375,
+              "11499": 14.4375,
+              "7407": 12.9375
+            },
+            "prefix_lens": 13022,
+            "verify_len": 6,
+            "candidates": [
+              4940,
+              16,
+              4480,
+              678,
+              990,
+              4085,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "correct_len": 5,
+            "commit_len": 6,
+            "output_role": "accepted_draft"
+          },
+          "second": {
+            "kind": "accept",
+            "row": 3,
+            "argmax": 16166,
+            "top_ids": [
+              16166,
+              4085,
+              990,
+              2572,
+              1747,
+              7155,
+              2118,
+              13254
+            ],
+            "top_logits": [
+              32.25,
+              32.0,
+              32.0,
+              31.875,
+              31.375,
+              31.0,
+              30.375,
+              30.0
+            ],
+            "top2_margin": 0.25,
+            "probe_logits": {
+              "270": 19.25,
+              "105659": 9.4375,
+              "11499": 14.375,
+              "7407": 12.3125
+            },
+            "prefix_lens": 13022,
+            "verify_len": 6,
+            "candidates": [
+              4940,
+              16,
+              4480,
+              678,
+              990,
+              4085,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "correct_len": 3,
+            "commit_len": 4,
+            "output_role": "bonus"
+          },
+          "same_verify_inputs": {
+            "candidates": true,
+            "prefix_lens": true,
+            "verify_lens": true,
+            "row": true
+          }
+        },
+        {
+          "first_sample": "denovo-41153e2e89a4456c79517dd5-ctx8192-16384-prefix-13018-repeat-00",
+          "second_sample": "denovo-41153e2e89a4456c79517dd5-ctx8192-16384-prefix-13018-repeat-03",
+          "prompt_tokens": 13018,
+          "exact": true,
+          "tokens": 64
+        },
+        {
+          "first_sample": "denovo-d39830ad81d8c5f76c44b63d-ctx0-8192-prefix-6705-repeat-01",
+          "second_sample": "denovo-d39830ad81d8c5f76c44b63d-ctx0-8192-prefix-6705-repeat-02",
+          "prompt_tokens": 6705,
+          "exact": false,
+          "first_difference": 13,
+          "identical_output_prefix_tokens": 13,
+          "first_length": 64,
+          "second_length": 64,
+          "first": {
+            "kind": "accept",
+            "row": 5,
+            "argmax": 105659,
+            "top_ids": [
+              105659,
+              270,
+              1205,
+              855,
+              915,
+              71763,
+              14220,
+              13559
+            ],
+            "top_logits": [
+              28.375,
+              28.0,
+              27.5,
+              27.0,
+              25.875,
+              25.75,
+              25.75,
+              25.125
+            ],
+            "top2_margin": 0.375,
+            "probe_logits": {
+              "270": 28.0,
+              "105659": 28.375,
+              "11499": 18.0,
+              "7407": 11.875
+            },
+            "prefix_lens": 6712,
+            "verify_len": 6,
+            "candidates": [
+              344,
+              17228,
+              16,
+              4480,
+              678,
+              4085,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "correct_len": 5,
+            "commit_len": 6,
+            "output_role": "bonus"
+          },
+          "second": {
+            "kind": "accept",
+            "row": 5,
+            "argmax": 270,
+            "top_ids": [
+              270,
+              105659,
+              1205,
+              855,
+              71763,
+              13559,
+              14220,
+              915
+            ],
+            "top_logits": [
+              28.125,
+              27.75,
+              27.5,
+              27.0,
+              26.25,
+              25.5,
+              25.5,
+              25.375
+            ],
+            "top2_margin": 0.375,
+            "probe_logits": {
+              "270": 28.125,
+              "105659": 27.75,
+              "11499": 17.5,
+              "7407": 11.75
+            },
+            "prefix_lens": 6712,
+            "verify_len": 6,
+            "candidates": [
+              344,
+              17228,
+              16,
+              4480,
+              678,
+              4085,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "correct_len": 5,
+            "commit_len": 6,
+            "output_role": "bonus"
+          },
+          "same_verify_inputs": {
+            "candidates": true,
+            "prefix_lens": true,
+            "verify_lens": true,
+            "row": true
+          }
+        },
+        {
+          "first_sample": "denovo-d39830ad81d8c5f76c44b63d-ctx0-8192-prefix-6705-repeat-01",
+          "second_sample": "denovo-d39830ad81d8c5f76c44b63d-ctx0-8192-prefix-6705-repeat-03",
+          "prompt_tokens": 6705,
+          "exact": true,
+          "tokens": 64
+        },
+        {
+          "first_sample": "denovo-41153e2e89a4456c79517dd5-ctx8192-16384-prefix-13018-repeat-01",
+          "second_sample": "denovo-41153e2e89a4456c79517dd5-ctx8192-16384-prefix-13018-repeat-02",
+          "prompt_tokens": 13018,
+          "exact": false,
+          "first_difference": 8,
+          "identical_output_prefix_tokens": 8,
+          "first_length": 64,
+          "second_length": 64,
+          "first": {
+            "kind": "accept",
+            "row": 3,
+            "argmax": 990,
+            "top_ids": [
+              16166,
+              990,
+              2572,
+              4085,
+              1747,
+              7155,
+              2118,
+              13254
+            ],
+            "top_logits": [
+              32.25,
+              32.25,
+              32.0,
+              32.0,
+              31.5,
+              31.125,
+              30.375,
+              30.0
+            ],
+            "top2_margin": 0.0,
+            "probe_logits": {
+              "270": 19.5,
+              "105659": 9.5625,
+              "11499": 14.3125,
+              "7407": 13.0625
+            },
+            "prefix_lens": 13022,
+            "verify_len": 6,
+            "candidates": [
+              4940,
+              16,
+              4480,
+              678,
+              990,
+              4085,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "correct_len": 5,
+            "commit_len": 6,
+            "output_role": "accepted_draft"
+          },
+          "second": {
+            "kind": "accept",
+            "row": 3,
+            "argmax": 16166,
+            "top_ids": [
+              16166,
+              4085,
+              990,
+              2572,
+              1747,
+              7155,
+              2118,
+              13254
+            ],
+            "top_logits": [
+              32.25,
+              32.0,
+              32.0,
+              31.875,
+              31.375,
+              31.0,
+              30.375,
+              30.0
+            ],
+            "top2_margin": 0.25,
+            "probe_logits": {
+              "270": 19.25,
+              "105659": 9.4375,
+              "11499": 14.375,
+              "7407": 12.3125
+            },
+            "prefix_lens": 13022,
+            "verify_len": 6,
+            "candidates": [
+              4940,
+              16,
+              4480,
+              678,
+              990,
+              4085,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "correct_len": 3,
+            "commit_len": 4,
+            "output_role": "bonus"
+          },
+          "same_verify_inputs": {
+            "candidates": true,
+            "prefix_lens": true,
+            "verify_lens": true,
+            "row": true
+          }
+        },
+        {
+          "first_sample": "denovo-41153e2e89a4456c79517dd5-ctx8192-16384-prefix-13018-repeat-01",
+          "second_sample": "denovo-41153e2e89a4456c79517dd5-ctx8192-16384-prefix-13018-repeat-03",
+          "prompt_tokens": 13018,
+          "exact": false,
+          "first_difference": 19,
+          "identical_output_prefix_tokens": 19,
+          "first_length": 64,
+          "second_length": 64,
+          "first": {
+            "kind": "accept",
+            "row": 4,
+            "argmax": 4480,
+            "top_ids": [
+              4480,
+              455,
+              342,
+              48837,
+              44564,
+              2275,
+              983,
+              12348
+            ],
+            "top_logits": [
+              31.875,
+              31.75,
+              30.25,
+              30.0,
+              27.375,
+              26.5,
+              25.75,
+              25.625
+            ],
+            "top2_margin": 0.125,
+            "probe_logits": {
+              "270": 18.625,
+              "105659": 9.875,
+              "11499": 7.125,
+              "7407": 7.53125
+            },
+            "prefix_lens": 13032,
+            "verify_len": 6,
+            "candidates": [
+              2786,
+              611,
+              1047,
+              88964,
+              16,
+              4480,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "correct_len": 5,
+            "commit_len": 6,
+            "output_role": "accepted_draft"
+          },
+          "second": {
+            "kind": "accept",
+            "row": 4,
+            "argmax": 455,
+            "top_ids": [
+              455,
+              4480,
+              342,
+              48837,
+              44564,
+              2275,
+              12348,
+              983
+            ],
+            "top_logits": [
+              32.25,
+              31.875,
+              30.25,
+              30.0,
+              27.75,
+              26.375,
+              26.125,
+              26.0
+            ],
+            "top2_margin": 0.375,
+            "probe_logits": {
+              "270": 18.75,
+              "105659": 9.8125,
+              "11499": 7.15625,
+              "7407": 7.78125
+            },
+            "prefix_lens": 13032,
+            "verify_len": 6,
+            "candidates": [
+              2786,
+              611,
+              1047,
+              88964,
+              16,
+              4480,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "correct_len": 4,
+            "commit_len": 5,
+            "output_role": "bonus"
+          },
+          "same_verify_inputs": {
+            "candidates": true,
+            "prefix_lens": true,
+            "verify_lens": true,
+            "row": true
+          }
+        },
+        {
+          "first_sample": "denovo-d39830ad81d8c5f76c44b63d-ctx0-8192-prefix-6705-repeat-02",
+          "second_sample": "denovo-d39830ad81d8c5f76c44b63d-ctx0-8192-prefix-6705-repeat-03",
+          "prompt_tokens": 6705,
+          "exact": false,
+          "first_difference": 13,
+          "identical_output_prefix_tokens": 13,
+          "first_length": 64,
+          "second_length": 64,
+          "first": {
+            "kind": "accept",
+            "row": 5,
+            "argmax": 270,
+            "top_ids": [
+              270,
+              105659,
+              1205,
+              855,
+              71763,
+              13559,
+              14220,
+              915
+            ],
+            "top_logits": [
+              28.125,
+              27.75,
+              27.5,
+              27.0,
+              26.25,
+              25.5,
+              25.5,
+              25.375
+            ],
+            "top2_margin": 0.375,
+            "probe_logits": {
+              "270": 28.125,
+              "105659": 27.75,
+              "11499": 17.5,
+              "7407": 11.75
+            },
+            "prefix_lens": 6712,
+            "verify_len": 6,
+            "candidates": [
+              344,
+              17228,
+              16,
+              4480,
+              678,
+              4085,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "correct_len": 5,
+            "commit_len": 6,
+            "output_role": "bonus"
+          },
+          "second": {
+            "kind": "accept",
+            "row": 5,
+            "argmax": 105659,
+            "top_ids": [
+              105659,
+              270,
+              1205,
+              855,
+              915,
+              14220,
+              71763,
+              13559
+            ],
+            "top_logits": [
+              28.25,
+              28.125,
+              27.875,
+              27.375,
+              26.25,
+              26.125,
+              25.75,
+              25.375
+            ],
+            "top2_margin": 0.125,
+            "probe_logits": {
+              "270": 28.125,
+              "105659": 28.25,
+              "11499": 18.25,
+              "7407": 11.6875
+            },
+            "prefix_lens": 6712,
+            "verify_len": 6,
+            "candidates": [
+              344,
+              17228,
+              16,
+              4480,
+              678,
+              4085,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "correct_len": 5,
+            "commit_len": 6,
+            "output_role": "bonus"
+          },
+          "same_verify_inputs": {
+            "candidates": true,
+            "prefix_lens": true,
+            "verify_lens": true,
+            "row": true
+          }
+        },
+        {
+          "first_sample": "denovo-41153e2e89a4456c79517dd5-ctx8192-16384-prefix-13018-repeat-02",
+          "second_sample": "denovo-41153e2e89a4456c79517dd5-ctx8192-16384-prefix-13018-repeat-03",
+          "prompt_tokens": 13018,
+          "exact": false,
+          "first_difference": 8,
+          "identical_output_prefix_tokens": 8,
+          "first_length": 64,
+          "second_length": 64,
+          "first": {
+            "kind": "accept",
+            "row": 3,
+            "argmax": 16166,
+            "top_ids": [
+              16166,
+              4085,
+              990,
+              2572,
+              1747,
+              7155,
+              2118,
+              13254
+            ],
+            "top_logits": [
+              32.25,
+              32.0,
+              32.0,
+              31.875,
+              31.375,
+              31.0,
+              30.375,
+              30.0
+            ],
+            "top2_margin": 0.25,
+            "probe_logits": {
+              "270": 19.25,
+              "105659": 9.4375,
+              "11499": 14.375,
+              "7407": 12.3125
+            },
+            "prefix_lens": 13022,
+            "verify_len": 6,
+            "candidates": [
+              4940,
+              16,
+              4480,
+              678,
+              990,
+              4085,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "correct_len": 3,
+            "commit_len": 4,
+            "output_role": "bonus"
+          },
+          "second": {
+            "kind": "accept",
+            "row": 3,
+            "argmax": 990,
+            "top_ids": [
+              990,
+              16166,
+              4085,
+              2572,
+              1747,
+              7155,
+              2118,
+              1733
+            ],
+            "top_logits": [
+              32.5,
+              32.25,
+              32.25,
+              31.75,
+              31.5,
+              31.25,
+              30.375,
+              30.0
+            ],
+            "top2_margin": 0.25,
+            "probe_logits": {
+              "270": 19.375,
+              "105659": 9.5,
+              "11499": 14.4375,
+              "7407": 12.9375
+            },
+            "prefix_lens": 13022,
+            "verify_len": 6,
+            "candidates": [
+              4940,
+              16,
+              4480,
+              678,
+              990,
+              4085,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "correct_len": 5,
+            "commit_len": 6,
+            "output_role": "accepted_draft"
+          },
+          "same_verify_inputs": {
+            "candidates": true,
+            "prefix_lens": true,
+            "verify_lens": true,
+            "row": true
+          }
+        }
+      ],
+      "prefill_top8": {
+        "6705": [
+          {
+            "ids": [
+              25515,
+              71763,
+              21106,
+              58888,
+              37923,
+              48676,
+              54702,
+              1587
+            ],
+            "logits": [
+              32.5,
+              16.5,
+              16.0,
+              15.625,
+              14.8125,
+              14.4375,
+              13.625,
+              13.3125
+            ]
+          },
+          {
+            "ids": [
+              25515,
+              71763,
+              21106,
+              58888,
+              37923,
+              48676,
+              54702,
+              1587
+            ],
+            "logits": [
+              33.0,
+              16.5,
+              15.8125,
+              15.5625,
+              14.875,
+              14.75,
+              14.0625,
+              13.6875
+            ]
+          },
+          {
+            "ids": [
+              25515,
+              71763,
+              21106,
+              58888,
+              37923,
+              48676,
+              54702,
+              1587
+            ],
+            "logits": [
+              32.5,
+              16.125,
+              15.625,
+              15.5,
+              14.6875,
+              14.4375,
+              13.75,
+              13.1875
+            ]
+          },
+          {
+            "ids": [
+              25515,
+              71763,
+              21106,
+              58888,
+              37923,
+              48676,
+              54702,
+              1587
+            ],
+            "logits": [
+              32.75,
+              17.125,
+              15.375,
+              15.375,
+              15.1875,
+              14.4375,
+              13.75,
+              13.375
+            ]
+          }
+        ],
+        "13018": [
+          {
+            "ids": [
+              342,
+              2513,
+              14,
+              270,
+              579,
+              396,
+              4480,
+              1031
+            ],
+            "logits": [
+              31.625,
+              31.0,
+              27.125,
+              23.5,
+              21.375,
+              20.5,
+              20.5,
+              20.25
+            ]
+          },
+          {
+            "ids": [
+              342,
+              2513,
+              14,
+              270,
+              579,
+              4480,
+              1031,
+              396
+            ],
+            "logits": [
+              31.5,
+              31.0,
+              27.375,
+              23.5,
+              21.0,
+              20.375,
+              20.125,
+              20.0
+            ]
+          },
+          {
+            "ids": [
+              342,
+              2513,
+              14,
+              270,
+              579,
+              396,
+              1031,
+              4480
+            ],
+            "logits": [
+              31.5,
+              31.0,
+              27.25,
+              23.875,
+              21.125,
+              20.375,
+              20.25,
+              20.125
+            ]
+          },
+          {
+            "ids": [
+              342,
+              2513,
+              14,
+              270,
+              579,
+              1031,
+              4480,
+              396
+            ],
+            "logits": [
+              31.5,
+              31.125,
+              27.375,
+              24.0,
+              21.125,
+              20.25,
+              20.125,
+              20.125
+            ]
+          }
+        ]
+      },
+      "sampling_seeds": {
+        "unobserved": [
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57
+        ],
+        "observed": [
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49
+        ]
+      }
+    }
+  },
+  "observed_target_vs_hybrid": [
+    {
+      "sample_id": "denovo-d39830ad81d8c5f76c44b63d-ctx0-8192-prefix-6705-repeat-00",
+      "prompt_tokens": 6705,
+      "exact": false,
+      "first_difference": 13,
+      "identical_output_prefix_tokens": 13,
+      "first_length": 64,
+      "second_length": 64,
+      "first": {
+        "kind": "target_forward",
+        "row": 0,
+        "argmax": 270,
+        "top_ids": [
+          270,
+          105659,
+          1205,
+          855,
+          14220,
+          915,
+          71763,
+          13559
+        ],
+        "top_logits": [
+          28.25,
+          28.125,
+          27.5,
+          27.25,
+          26.0,
+          25.875,
+          25.75,
+          25.125
+        ],
+        "top2_margin": 0.125,
+        "probe_logits": {
+          "270": 28.25,
+          "105659": 28.125,
+          "11499": 17.875,
+          "7407": 11.625
+        }
+      },
+      "second": {
+        "kind": "accept",
+        "row": 5,
+        "argmax": 105659,
+        "top_ids": [
+          105659,
+          270,
+          1205,
+          855,
+          71763,
+          915,
+          14220,
+          13559
+        ],
+        "top_logits": [
+          28.0,
+          27.875,
+          27.625,
+          27.0,
+          25.875,
+          25.75,
+          25.5,
+          25.5
+        ],
+        "top2_margin": 0.125,
+        "probe_logits": {
+          "270": 27.875,
+          "105659": 28.0,
+          "11499": 17.75,
+          "7407": 11.5
+        },
+        "prefix_lens": 6712,
+        "verify_len": 6,
+        "candidates": [
+          344,
+          17228,
+          16,
+          4480,
+          678,
+          4085,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "correct_len": 5,
+        "commit_len": 6,
+        "output_role": "bonus"
+      }
+    },
+    {
+      "sample_id": "denovo-41153e2e89a4456c79517dd5-ctx8192-16384-prefix-13018-repeat-00",
+      "prompt_tokens": 13018,
+      "exact": true,
+      "tokens": 64
+    },
+    {
+      "sample_id": "denovo-d39830ad81d8c5f76c44b63d-ctx0-8192-prefix-6705-repeat-01",
+      "prompt_tokens": 6705,
+      "exact": true,
+      "tokens": 64
+    },
+    {
+      "sample_id": "denovo-41153e2e89a4456c79517dd5-ctx8192-16384-prefix-13018-repeat-01",
+      "prompt_tokens": 13018,
+      "exact": false,
+      "first_difference": 19,
+      "identical_output_prefix_tokens": 19,
+      "first_length": 64,
+      "second_length": 64,
+      "first": {
+        "kind": "target_forward",
+        "row": 0,
+        "argmax": 455,
+        "top_ids": [
+          455,
+          4480,
+          342,
+          48837,
+          44564,
+          2275,
+          12348,
+          983
+        ],
+        "top_logits": [
+          31.875,
+          31.875,
+          30.125,
+          29.75,
+          27.75,
+          26.375,
+          25.875,
+          25.5
+        ],
+        "top2_margin": 0.0,
+        "probe_logits": {
+          "270": 18.625,
+          "105659": 9.8125,
+          "11499": 6.96875,
+          "7407": 7.65625
+        }
+      },
+      "second": {
+        "kind": "accept",
+        "row": 4,
+        "argmax": 4480,
+        "top_ids": [
+          4480,
+          455,
+          342,
+          48837,
+          44564,
+          2275,
+          983,
+          12348
+        ],
+        "top_logits": [
+          31.875,
+          31.75,
+          30.25,
+          30.0,
+          27.375,
+          26.5,
+          25.75,
+          25.625
+        ],
+        "top2_margin": 0.125,
+        "probe_logits": {
+          "270": 18.625,
+          "105659": 9.875,
+          "11499": 7.125,
+          "7407": 7.53125
+        },
+        "prefix_lens": 13032,
+        "verify_len": 6,
+        "candidates": [
+          2786,
+          611,
+          1047,
+          88964,
+          16,
+          4480,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "correct_len": 5,
+        "commit_len": 6,
+        "output_role": "accepted_draft"
+      }
+    },
+    {
+      "sample_id": "denovo-d39830ad81d8c5f76c44b63d-ctx0-8192-prefix-6705-repeat-02",
+      "prompt_tokens": 6705,
+      "exact": true,
+      "tokens": 64
+    },
+    {
+      "sample_id": "denovo-41153e2e89a4456c79517dd5-ctx8192-16384-prefix-13018-repeat-02",
+      "prompt_tokens": 13018,
+      "exact": false,
+      "first_difference": 8,
+      "identical_output_prefix_tokens": 8,
+      "first_length": 64,
+      "second_length": 64,
+      "first": {
+        "kind": "target_forward",
+        "row": 0,
+        "argmax": 990,
+        "top_ids": [
+          990,
+          16166,
+          4085,
+          2572,
+          1747,
+          7155,
+          2118,
+          13254
+        ],
+        "top_logits": [
+          32.25,
+          32.25,
+          32.25,
+          31.875,
+          31.5,
+          31.0,
+          30.375,
+          30.0
+        ],
+        "top2_margin": 0.0,
+        "probe_logits": {
+          "270": 19.25,
+          "105659": 9.5,
+          "11499": 14.5,
+          "7407": 12.8125
+        }
+      },
+      "second": {
+        "kind": "accept",
+        "row": 3,
+        "argmax": 16166,
+        "top_ids": [
+          16166,
+          4085,
+          990,
+          2572,
+          1747,
+          7155,
+          2118,
+          13254
+        ],
+        "top_logits": [
+          32.25,
+          32.0,
+          32.0,
+          31.875,
+          31.375,
+          31.0,
+          30.375,
+          30.0
+        ],
+        "top2_margin": 0.25,
+        "probe_logits": {
+          "270": 19.25,
+          "105659": 9.4375,
+          "11499": 14.375,
+          "7407": 12.3125
+        },
+        "prefix_lens": 13022,
+        "verify_len": 6,
+        "candidates": [
+          4940,
+          16,
+          4480,
+          678,
+          990,
+          4085,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "correct_len": 3,
+        "commit_len": 4,
+        "output_role": "bonus"
+      }
+    },
+    {
+      "sample_id": "denovo-d39830ad81d8c5f76c44b63d-ctx0-8192-prefix-6705-repeat-03",
+      "prompt_tokens": 6705,
+      "exact": false,
+      "first_difference": 13,
+      "identical_output_prefix_tokens": 13,
+      "first_length": 64,
+      "second_length": 64,
+      "first": {
+        "kind": "target_forward",
+        "row": 0,
+        "argmax": 270,
+        "top_ids": [
+          270,
+          105659,
+          1205,
+          855,
+          71763,
+          915,
+          13559,
+          14220
+        ],
+        "top_logits": [
+          28.125,
+          28.0,
+          27.625,
+          27.125,
+          25.875,
+          25.625,
+          25.5,
+          25.375
+        ],
+        "top2_margin": 0.125,
+        "probe_logits": {
+          "270": 28.125,
+          "105659": 28.0,
+          "11499": 17.75,
+          "7407": 11.4375
+        }
+      },
+      "second": {
+        "kind": "accept",
+        "row": 5,
+        "argmax": 105659,
+        "top_ids": [
+          105659,
+          270,
+          1205,
+          855,
+          915,
+          14220,
+          71763,
+          13559
+        ],
+        "top_logits": [
+          28.25,
+          28.125,
+          27.875,
+          27.375,
+          26.25,
+          26.125,
+          25.75,
+          25.375
+        ],
+        "top2_margin": 0.125,
+        "probe_logits": {
+          "270": 28.125,
+          "105659": 28.25,
+          "11499": 18.25,
+          "7407": 11.6875
+        },
+        "prefix_lens": 6712,
+        "verify_len": 6,
+        "candidates": [
+          344,
+          17228,
+          16,
+          4480,
+          678,
+          4085,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "correct_len": 5,
+        "commit_len": 6,
+        "output_role": "bonus"
+      }
+    },
+    {
+      "sample_id": "denovo-41153e2e89a4456c79517dd5-ctx8192-16384-prefix-13018-repeat-03",
+      "prompt_tokens": 13018,
+      "exact": false,
+      "first_difference": 19,
+      "identical_output_prefix_tokens": 19,
+      "first_length": 64,
+      "second_length": 64,
+      "first": {
+        "kind": "target_forward",
+        "row": 0,
+        "argmax": 4480,
+        "top_ids": [
+          4480,
+          455,
+          342,
+          48837,
+          44564,
+          2275,
+          983,
+          12348
+        ],
+        "top_logits": [
+          31.875,
+          31.75,
+          30.0,
+          29.875,
+          27.25,
+          26.375,
+          25.5,
+          25.375
+        ],
+        "top2_margin": 0.125,
+        "probe_logits": {
+          "270": 18.5,
+          "105659": 9.9375,
+          "11499": 7.03125,
+          "7407": 7.46875
+        }
+      },
+      "second": {
+        "kind": "accept",
+        "row": 4,
+        "argmax": 455,
+        "top_ids": [
+          455,
+          4480,
+          342,
+          48837,
+          44564,
+          2275,
+          12348,
+          983
+        ],
+        "top_logits": [
+          32.25,
+          31.875,
+          30.25,
+          30.0,
+          27.75,
+          26.375,
+          26.125,
+          26.0
+        ],
+        "top2_margin": 0.375,
+        "probe_logits": {
+          "270": 18.75,
+          "105659": 9.8125,
+          "11499": 7.15625,
+          "7407": 7.78125
+        },
+        "prefix_lens": 13032,
+        "verify_len": 6,
+        "candidates": [
+          2786,
+          611,
+          1047,
+          88964,
+          16,
+          4480,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "correct_len": 4,
+        "commit_len": 5,
+        "output_role": "bonus"
+      }
+    }
+  ],
+  "source_sha256": {
+    "target/snapshots/rank-0.jsonl": "3e52c641afec0c5d61ffe69c693f40f5ff2c76165fe75cd16aa95be2ed20aa38",
+    "target/nsp/runs/ev_319a9ee26cdd4e25871cb484/attempts/0001/warmup.jsonl": "07341fd84064684d52d887a64f12001c6d00f02411f29b635261f8bd391294b8",
+    "target/nsp/runs/ev_319a9ee26cdd4e25871cb484/attempts/0001/requests.jsonl": "14c007556758485b3620726ef778118eda65d48ff58a6f378f60fcbdfc7d007f",
+    "hybrid/snapshots/rank-0.jsonl": "6df9f760e31ee72122e07d098a743ea44a241a04846208a9ed8d558cbfbc1123",
+    "hybrid/nsp/runs/ev_04fb627d71854cab8aa65165/attempts/0001/warmup.jsonl": "d1208237d3f2c3ed03c739b1ff9ff777f55047db60d694103ec70e75bfacbb21",
+    "hybrid/nsp/runs/ev_04fb627d71854cab8aa65165/attempts/0001/requests.jsonl": "efde71a1e12abf1c730237eabd7b85431a990360d0e48efeeebcf3882174a1d2"
+  },
+  "limitations": [
+    "Synchronizing probes can perturb execution timing.",
+    "Only rank zero is reconciled here; analyze_probe checks all eight ranks.",
+    "The model forward/KV/backend cause is not identified by final logits alone.",
+    "nsp uses seed + request index; T=0 repeats do not all have the same request seed."
+  ]
+}

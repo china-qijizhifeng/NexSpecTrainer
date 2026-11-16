@@ -1,0 +1,6 @@
+{
+  "reason": "static DSPARK omits cap histogram; validate proposed_drafts == 5 * verify and all native graphs == 6",
+  "frozen_gpu_source_unchanged": true,
+  "corrected_analysis_sha256": "0806ba945d5086f6c7a0085c7e3a6a65fba5b57a1263c6cbfd0fa2fb212e7859",
+  "scope": "postprocessing only; all measured model/runtime paths unchanged"
+}

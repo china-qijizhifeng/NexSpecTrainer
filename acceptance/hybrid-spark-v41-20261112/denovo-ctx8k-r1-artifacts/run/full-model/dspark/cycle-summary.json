@@ -1,0 +1,1215 @@
+{
+  "suites": {
+    "denovo-swe-ctx-0-8192": {
+      "requests": 2,
+      "cycles": 42,
+      "output_tokens": 227,
+      "prefill_only_requests": 0,
+      "prefill_only_output_tokens": 0,
+      "verify_committed_tokens": 225,
+      "maximum_commit": 6,
+      "ctx_min": 3660,
+      "ctx_max": 6820,
+      "al": 5.404761904761905,
+      "mean_verify_commit": 5.357142857142857
+    },
+    "denovo-swe-ctx-8192-16384": {
+      "requests": 9,
+      "cycles": 547,
+      "output_tokens": 2212,
+      "prefill_only_requests": 0,
+      "prefill_only_output_tokens": 0,
+      "verify_committed_tokens": 2203,
+      "maximum_commit": 6,
+      "ctx_min": 10842,
+      "ctx_max": 13155,
+      "al": 4.043875685557587,
+      "mean_verify_commit": 4.027422303473492
+    },
+    "denovo-swe-ctx-16384-24576": {
+      "requests": 15,
+      "cycles": 1570,
+      "output_tokens": 6646,
+      "prefill_only_requests": 0,
+      "prefill_only_output_tokens": 0,
+      "verify_committed_tokens": 6631,
+      "maximum_commit": 6,
+      "ctx_min": 20477,
+      "ctx_max": 22415,
+      "al": 4.23312101910828,
+      "mean_verify_commit": 4.223566878980892
+    },
+    "denovo-swe-ctx-24576-32768": {
+      "requests": 16,
+      "cycles": 2048,
+      "output_tokens": 7999,
+      "prefill_only_requests": 0,
+      "prefill_only_output_tokens": 0,
+      "verify_committed_tokens": 7983,
+      "maximum_commit": 6,
+      "ctx_min": 28673,
+      "ctx_max": 29559,
+      "al": 3.90576171875,
+      "mean_verify_commit": 3.89794921875
+    },
+    "denovo-swe-ctx-32768-40960": {
+      "requests": 16,
+      "cycles": 1734,
+      "output_tokens": 7172,
+      "prefill_only_requests": 0,
+      "prefill_only_output_tokens": 0,
+      "verify_committed_tokens": 7156,
+      "maximum_commit": 6,
+      "ctx_min": 36497,
+      "ctx_max": 37392,
+      "al": 4.136101499423298,
+      "mean_verify_commit": 4.126874279123414
+    },
+    "denovo-swe-ctx-40960-49152": {
+      "requests": 16,
+      "cycles": 1663,
+      "output_tokens": 7055,
+      "prefill_only_requests": 0,
+      "prefill_only_output_tokens": 0,
+      "verify_committed_tokens": 7039,
+      "maximum_commit": 6,
+      "ctx_min": 44426,
+      "ctx_max": 45700,
+      "al": 4.242333132892363,
+      "mean_verify_commit": 4.232711966325917
+    },
+    "denovo-swe-ctx-49152-57344": {
+      "requests": 16,
+      "cycles": 1702,
+      "output_tokens": 7152,
+      "prefill_only_requests": 0,
+      "prefill_only_output_tokens": 0,
+      "verify_committed_tokens": 7136,
+      "maximum_commit": 6,
+      "ctx_min": 52969,
+      "ctx_max": 54293,
+      "al": 4.202115158636897,
+      "mean_verify_commit": 4.192714453584019
+    },
+    "denovo-swe-ctx-57344-65536": {
+      "requests": 16,
+      "cycles": 1519,
+      "output_tokens": 6346,
+      "prefill_only_requests": 0,
+      "prefill_only_output_tokens": 0,
+      "verify_committed_tokens": 6330,
+      "maximum_commit": 6,
+      "ctx_min": 60764,
+      "ctx_max": 61951,
+      "al": 4.1777485187623435,
+      "mean_verify_commit": 4.167215273206057
+    },
+    "denovo-swe-ctx-65536-73728": {
+      "requests": 15,
+      "cycles": 1386,
+      "output_tokens": 5887,
+      "prefill_only_requests": 0,
+      "prefill_only_output_tokens": 0,
+      "verify_committed_tokens": 5872,
+      "maximum_commit": 6,
+      "ctx_min": 65537,
+      "ctx_max": 66121,
+      "al": 4.247474747474747,
+      "mean_verify_commit": 4.236652236652237
+    }
+  },
+  "total_cycles": 12211,
+  "requests": [
+    {
+      "sample_id": "denovo-d39830ad81d8c5f76c44b63d-ctx0-8192-prefix-6705",
+      "input_tokens": 6705,
+      "output_tokens": 118,
+      "verify_cycles": 24,
+      "al": 4.916666666666667,
+      "mean_verify_commit": 4.875,
+      "maximum_commit": 6
+    },
+    {
+      "sample_id": "denovo-d71fbfb145a0acf001a20716-ctx0-8192-prefix-3659",
+      "input_tokens": 3659,
+      "output_tokens": 109,
+      "verify_cycles": 18,
+      "al": 6.055555555555555,
+      "mean_verify_commit": 6.0,
+      "maximum_commit": 6
+    },
+    {
+      "sample_id": "denovo-3d92a40db805bcd98e10b93a-ctx8192-16384-prefix-12288",
+      "input_tokens": 12288,
+      "output_tokens": 512,
+      "verify_cycles": 139,
+      "al": 3.683453237410072,
+      "mean_verify_commit": 3.676258992805755,
+      "maximum_commit": 6
+    },
+    {
+      "sample_id": "denovo-b7922d72d397549a0b9c0684-ctx8192-16384-prefix-10841",
+      "input_tokens": 10841,
+      "output_tokens": 76,
+      "verify_cycles": 17,
+      "al": 4.470588235294118,
+      "mean_verify_commit": 4.411764705882353,
+      "maximum_commit": 6
+    },
+    {
+      "sample_id": "denovo-41153e2e89a4456c79517dd5-ctx8192-16384-prefix-13018",
+      "input_tokens": 13018,
+      "output_tokens": 138,
+      "verify_cycles": 35,
+      "al": 3.942857142857143,
+      "mean_verify_commit": 3.914285714285714,
+      "maximum_commit": 6
+    },
+    {
+      "sample_id": "denovo-d39830ad81d8c5f76c44b63d-ctx8192-16384-prefix-12288",
+      "input_tokens": 12288,
+      "output_tokens": 512,
+      "verify_cycles": 139,
+      "al": 3.683453237410072,
+      "mean_verify_commit": 3.676258992805755,
+      "maximum_commit": 6
+    },
+    {
+      "sample_id": "denovo-6b1f7b35bedd17b4f9775bf6-ctx8192-16384-prefix-12288",
+      "input_tokens": 12288,
+      "output_tokens": 405,
+      "verify_cycles": 90,
+      "al": 4.5,
+      "mean_verify_commit": 4.488888888888889,
+      "maximum_commit": 6
+    },
+    {
+      "sample_id": "denovo-d71fbfb145a0acf001a20716-ctx8192-16384-prefix-12887",
+      "input_tokens": 12887,
+      "output_tokens": 202,
+      "verify_cycles": 52,
+      "al": 3.8846153846153846,
+      "mean_verify_commit": 3.8653846153846154,
+      "maximum_commit": 6
+    },
+    {
+      "sample_id": "denovo-91b22fd200a227a27718b472-ctx8192-16384-prefix-11327",
+      "input_tokens": 11327,
+      "output_tokens": 138,
+      "verify_cycles": 25,
+      "al": 5.52,
+      "mean_verify_commit": 5.48,
+      "maximum_commit": 6
+    },
+    {
+      "sample_id": "denovo-d4ed0b2942e72478f6eafd0f-ctx8192-16384-prefix-11916",
+      "input_tokens": 11916,
+      "output_tokens": 143,
+      "verify_cycles": 33,
+      "al": 4.333333333333333,
+      "mean_verify_commit": 4.303030303030303,
+      "maximum_commit": 6
+    },
+    {
+      "sample_id": "denovo-7896e204180ee7544d88c76f-ctx8192-16384-prefix-12746",
+      "input_tokens": 12746,
+      "output_tokens": 86,
+      "verify_cycles": 17,
+      "al": 5.0588235294117645,
+      "mean_verify_commit": 5.0,
+      "maximum_commit": 6
+    },
+    {
+      "sample_id": "denovo-3d92a40db805bcd98e10b93a-ctx16384-24576-prefix-20476",
+      "input_tokens": 20476,
+      "output_tokens": 39,
+      "verify_cycles": 7,
+      "al": 5.571428571428571,
+      "mean_verify_commit": 5.428571428571429,
+      "maximum_commit": 6
+    },
+    {
+      "sample_id": "denovo-b7922d72d397549a0b9c0684-ctx16384-24576-prefix-20480",
+      "input_tokens": 20480,
+      "output_tokens": 512,
+      "verify_cycles": 113,
+      "al": 4.530973451327434,
+      "mean_verify_commit": 4.522123893805309,
+      "maximum_commit": 6
+    },
+    {
+      "sample_id": "denovo-d3f036044dbe1e1e2e3333f3-ctx16384-24576-prefix-20480",
+      "input_tokens": 20480,
+      "output_tokens": 512,
+      "verify_cycles": 104,
+      "al": 4.923076923076923,
+      "mean_verify_commit": 4.913461538461538,
+      "maximum_commit": 6
+    },
+    {
+      "sample_id": "denovo-aaed8b011ec055206c02c02e-ctx16384-24576-prefix-22104",
+      "input_tokens": 22104,
+      "output_tokens": 317,
+      "verify_cycles": 72,
+      "al": 4.402777777777778,
+      "mean_verify_commit": 4.388888888888889,
+      "maximum_commit": 6
+    },
+    {
+      "sample_id": "denovo-9f3e4d043ada559eb4bd7932-ctx16384-24576-prefix-20480",
+      "input_tokens": 20480,
+      "output_tokens": 512,
+      "verify_cycles": 137,
+      "al": 3.7372262773722627,
+      "mean_verify_commit": 3.72992700729927,
+      "maximum_commit": 6
+    },
+    {
+      "sample_id": "denovo-e38565c488931794a45b8f9e-ctx16384-24576-prefix-20480",
+      "input_tokens": 20480,
+      "output_tokens": 512,
+      "verify_cycles": 117,
+      "al": 4.3760683760683765,
+      "mean_verify_commit": 4.367521367521367,
+      "maximum_commit": 6
+    },
+    {
+      "sample_id": "denovo-41153e2e89a4456c79517dd5-ctx16384-24576-prefix-20480",
+      "input_tokens": 20480,
+      "output_tokens": 512,
+      "verify_cycles": 133,
+      "al": 3.8496240601503757,
+      "mean_verify_commit": 3.8421052631578947,
+      "maximum_commit": 6
+    },
+    {
+      "sample_id": "denovo-ceea581165389f620fb89626-ctx16384-24576-prefix-20480",
+      "input_tokens": 20480,
+      "output_tokens": 512,
+      "verify_cycles": 121,
+      "al": 4.231404958677686,
+      "mean_verify_commit": 4.223140495867769,
+      "maximum_commit": 6
+    },
+    {
+      "sample_id": "denovo-d39830ad81d8c5f76c44b63d-ctx16384-24576-prefix-20480",
+      "input_tokens": 20480,
+      "output_tokens": 512,
+      "verify_cycles": 122,
+      "al": 4.19672131147541,
+      "mean_verify_commit": 4.188524590163935,
+      "maximum_commit": 6
+    },
+    {
+      "sample_id": "denovo-6b1f7b35bedd17b4f9775bf6-ctx16384-24576-prefix-20480",
+      "input_tokens": 20480,
+      "output_tokens": 429,
+      "verify_cycles": 87,
+      "al": 4.931034482758621,
+      "mean_verify_commit": 4.919540229885057,
+      "maximum_commit": 6
+    },
+    {
+      "sample_id": "denovo-20740c7f2c0f241deb0ee965-ctx16384-24576-prefix-20480",
+      "input_tokens": 20480,
+      "output_tokens": 512,
+      "verify_cycles": 114,
+      "al": 4.491228070175438,
+      "mean_verify_commit": 4.482456140350878,
+      "maximum_commit": 6
+    },
+    {
+      "sample_id": "denovo-d71fbfb145a0acf001a20716-ctx16384-24576-prefix-20480",
+      "input_tokens": 20480,
+      "output_tokens": 512,
+      "verify_cycles": 130,
+      "al": 3.9384615384615387,
+      "mean_verify_commit": 3.9307692307692306,
+      "maximum_commit": 6
+    },
+    {
+      "sample_id": "denovo-91b22fd200a227a27718b472-ctx16384-24576-prefix-21455",
+      "input_tokens": 21455,
+      "output_tokens": 229,
+      "verify_cycles": 44,
+      "al": 5.204545454545454,
+      "mean_verify_commit": 5.181818181818182,
+      "maximum_commit": 6
+    },
+    {
+      "sample_id": "denovo-d4ed0b2942e72478f6eafd0f-ctx16384-24576-prefix-20480",
+      "input_tokens": 20480,
+      "output_tokens": 512,
+      "verify_cycles": 157,
+      "al": 3.261146496815287,
+      "mean_verify_commit": 3.254777070063694,
+      "maximum_commit": 6
+    },
+    {
+      "sample_id": "denovo-7896e204180ee7544d88c76f-ctx16384-24576-prefix-20480",
+      "input_tokens": 20480,
+      "output_tokens": 512,
+      "verify_cycles": 112,
+      "al": 4.571428571428571,
+      "mean_verify_commit": 4.5625,
+      "maximum_commit": 6
+    },
+    {
+      "sample_id": "denovo-3d92a40db805bcd98e10b93a-ctx24576-32768-prefix-28672",
+      "input_tokens": 28672,
+      "output_tokens": 512,
+      "verify_cycles": 150,
+      "al": 3.4133333333333336,
+      "mean_verify_commit": 3.4066666666666667,
+      "maximum_commit": 6
+    },
+    {
+      "sample_id": "denovo-b7922d72d397549a0b9c0684-ctx24576-32768-prefix-28672",
+      "input_tokens": 28672,
+      "output_tokens": 512,
+      "verify_cycles": 143,
+      "al": 3.5804195804195804,
+      "mean_verify_commit": 3.5734265734265733,
+      "maximum_commit": 6
+    },
+    {
+      "sample_id": "denovo-d3f036044dbe1e1e2e3333f3-ctx24576-32768-prefix-28672",
+      "input_tokens": 28672,
+      "output_tokens": 512,
+      "verify_cycles": 125,
+      "al": 4.096,
+      "mean_verify_commit": 4.088,
+      "maximum_commit": 6
+    },
+    {
+      "sample_id": "denovo-d18b39ff0d1b8b6786aefa9b-ctx24576-32768-prefix-28672",
+      "input_tokens": 28672,
+      "output_tokens": 512,
+      "verify_cycles": 135,
+      "al": 3.7925925925925927,
+      "mean_verify_commit": 3.785185185185185,
+      "maximum_commit": 6
+    },
+    {
+      "sample_id": "denovo-aaed8b011ec055206c02c02e-ctx24576-32768-prefix-29243",
+      "input_tokens": 29243,
+      "output_tokens": 319,
+      "verify_cycles": 68,
+      "al": 4.6911764705882355,
+      "mean_verify_commit": 4.676470588235294,
+      "maximum_commit": 6
+    },
+    {
+      "sample_id": "denovo-9f3e4d043ada559eb4bd7932-ctx24576-32768-prefix-28672",
+      "input_tokens": 28672,
+      "output_tokens": 512,
+      "verify_cycles": 126,
+      "al": 4.063492063492063,
+      "mean_verify_commit": 4.055555555555555,
+      "maximum_commit": 6
+    },
+    {
+      "sample_id": "denovo-e38565c488931794a45b8f9e-ctx24576-32768-prefix-28672",
+      "input_tokens": 28672,
+      "output_tokens": 512,
+      "verify_cycles": 126,
+      "al": 4.063492063492063,
+      "mean_verify_commit": 4.055555555555555,
+      "maximum_commit": 6
+    },
+    {
+      "sample_id": "denovo-41153e2e89a4456c79517dd5-ctx24576-32768-prefix-28672",
+      "input_tokens": 28672,
+      "output_tokens": 512,
+      "verify_cycles": 132,
+      "al": 3.878787878787879,
+      "mean_verify_commit": 3.871212121212121,
+      "maximum_commit": 6
+    },
+    {
+      "sample_id": "denovo-ceea581165389f620fb89626-ctx24576-32768-prefix-28672",
+      "input_tokens": 28672,
+      "output_tokens": 512,
+      "verify_cycles": 115,
+      "al": 4.452173913043478,
+      "mean_verify_commit": 4.443478260869565,
+      "maximum_commit": 6
+    },
+    {
+      "sample_id": "denovo-d39830ad81d8c5f76c44b63d-ctx24576-32768-prefix-28672",
+      "input_tokens": 28672,
+      "output_tokens": 512,
+      "verify_cycles": 128,
+      "al": 4.0,
+      "mean_verify_commit": 3.9921875,
+      "maximum_commit": 6
+    },
+    {
+      "sample_id": "denovo-6b1f7b35bedd17b4f9775bf6-ctx24576-32768-prefix-28672",
+      "input_tokens": 28672,
+      "output_tokens": 512,
+      "verify_cycles": 129,
+      "al": 3.9689922480620154,
+      "mean_verify_commit": 3.9612403100775193,
+      "maximum_commit": 6
+    },
+    {
+      "sample_id": "denovo-20740c7f2c0f241deb0ee965-ctx24576-32768-prefix-28672",
+      "input_tokens": 28672,
+      "output_tokens": 512,
+      "verify_cycles": 124,
+      "al": 4.129032258064516,
+      "mean_verify_commit": 4.120967741935484,
+      "maximum_commit": 6
+    },
+    {
+      "sample_id": "denovo-d71fbfb145a0acf001a20716-ctx24576-32768-prefix-28672",
+      "input_tokens": 28672,
+      "output_tokens": 512,
+      "verify_cycles": 103,
+      "al": 4.970873786407767,
+      "mean_verify_commit": 4.961165048543689,
+      "maximum_commit": 6
+    },
+    {
+      "sample_id": "denovo-91b22fd200a227a27718b472-ctx24576-32768-prefix-28672",
+      "input_tokens": 28672,
+      "output_tokens": 512,
+      "verify_cycles": 150,
+      "al": 3.4133333333333336,
+      "mean_verify_commit": 3.4066666666666667,
+      "maximum_commit": 6
+    },
+    {
+      "sample_id": "denovo-d4ed0b2942e72478f6eafd0f-ctx24576-32768-prefix-28672",
+      "input_tokens": 28672,
+      "output_tokens": 512,
+      "verify_cycles": 143,
+      "al": 3.5804195804195804,
+      "mean_verify_commit": 3.5734265734265733,
+      "maximum_commit": 6
+    },
+    {
+      "sample_id": "denovo-7896e204180ee7544d88c76f-ctx24576-32768-prefix-28672",
+      "input_tokens": 28672,
+      "output_tokens": 512,
+      "verify_cycles": 151,
+      "al": 3.390728476821192,
+      "mean_verify_commit": 3.384105960264901,
+      "maximum_commit": 6
+    },
+    {
+      "sample_id": "denovo-3d92a40db805bcd98e10b93a-ctx32768-40960-prefix-36665",
+      "input_tokens": 36665,
+      "output_tokens": 99,
+      "verify_cycles": 18,
+      "al": 5.5,
+      "mean_verify_commit": 5.444444444444445,
+      "maximum_commit": 6
+    },
+    {
+      "sample_id": "denovo-b7922d72d397549a0b9c0684-ctx32768-40960-prefix-36496",
+      "input_tokens": 36496,
+      "output_tokens": 133,
+      "verify_cycles": 28,
+      "al": 4.75,
+      "mean_verify_commit": 4.714285714285714,
+      "maximum_commit": 6
+    },
+    {
+      "sample_id": "denovo-d3f036044dbe1e1e2e3333f3-ctx32768-40960-prefix-36864",
+      "input_tokens": 36864,
+      "output_tokens": 494,
+      "verify_cycles": 128,
+      "al": 3.859375,
+      "mean_verify_commit": 3.8515625,
+      "maximum_commit": 6
+    },
+    {
+      "sample_id": "denovo-d18b39ff0d1b8b6786aefa9b-ctx32768-40960-prefix-36864",
+      "input_tokens": 36864,
+      "output_tokens": 512,
+      "verify_cycles": 131,
+      "al": 3.9083969465648853,
+      "mean_verify_commit": 3.900763358778626,
+      "maximum_commit": 6
+    },
+    {
+      "sample_id": "denovo-aaed8b011ec055206c02c02e-ctx32768-40960-prefix-36864",
+      "input_tokens": 36864,
+      "output_tokens": 512,
+      "verify_cycles": 129,
+      "al": 3.9689922480620154,
+      "mean_verify_commit": 3.9612403100775193,
+      "maximum_commit": 6
+    },
+    {
+      "sample_id": "denovo-9f3e4d043ada559eb4bd7932-ctx32768-40960-prefix-36864",
+      "input_tokens": 36864,
+      "output_tokens": 512,
+      "verify_cycles": 116,
+      "al": 4.413793103448276,
+      "mean_verify_commit": 4.405172413793103,
+      "maximum_commit": 6
+    },
+    {
+      "sample_id": "denovo-e38565c488931794a45b8f9e-ctx32768-40960-prefix-36864",
+      "input_tokens": 36864,
+      "output_tokens": 512,
+      "verify_cycles": 115,
+      "al": 4.452173913043478,
+      "mean_verify_commit": 4.443478260869565,
+      "maximum_commit": 6
+    },
+    {
+      "sample_id": "denovo-41153e2e89a4456c79517dd5-ctx32768-40960-prefix-36897",
+      "input_tokens": 36897,
+      "output_tokens": 302,
+      "verify_cycles": 70,
+      "al": 4.314285714285714,
+      "mean_verify_commit": 4.3,
+      "maximum_commit": 6
+    },
+    {
+      "sample_id": "denovo-ceea581165389f620fb89626-ctx32768-40960-prefix-36864",
+      "input_tokens": 36864,
+      "output_tokens": 512,
+      "verify_cycles": 142,
+      "al": 3.6056338028169015,
+      "mean_verify_commit": 3.5985915492957745,
+      "maximum_commit": 6
+    },
+    {
+      "sample_id": "denovo-d39830ad81d8c5f76c44b63d-ctx32768-40960-prefix-36864",
+      "input_tokens": 36864,
+      "output_tokens": 512,
+      "verify_cycles": 134,
+      "al": 3.8208955223880596,
+      "mean_verify_commit": 3.8134328358208953,
+      "maximum_commit": 6
+    },
+    {
+      "sample_id": "denovo-6b1f7b35bedd17b4f9775bf6-ctx32768-40960-prefix-36883",
+      "input_tokens": 36883,
+      "output_tokens": 512,
+      "verify_cycles": 95,
+      "al": 5.389473684210526,
+      "mean_verify_commit": 5.378947368421053,
+      "maximum_commit": 6
+    },
+    {
+      "sample_id": "denovo-20740c7f2c0f241deb0ee965-ctx32768-40960-prefix-36864",
+      "input_tokens": 36864,
+      "output_tokens": 512,
+      "verify_cycles": 112,
+      "al": 4.571428571428571,
+      "mean_verify_commit": 4.5625,
+      "maximum_commit": 6
+    },
+    {
+      "sample_id": "denovo-d71fbfb145a0acf001a20716-ctx32768-40960-prefix-36864",
+      "input_tokens": 36864,
+      "output_tokens": 512,
+      "verify_cycles": 119,
+      "al": 4.302521008403361,
+      "mean_verify_commit": 4.294117647058823,
+      "maximum_commit": 6
+    },
+    {
+      "sample_id": "denovo-91b22fd200a227a27718b472-ctx32768-40960-prefix-36864",
+      "input_tokens": 36864,
+      "output_tokens": 512,
+      "verify_cycles": 150,
+      "al": 3.4133333333333336,
+      "mean_verify_commit": 3.4066666666666667,
+      "maximum_commit": 6
+    },
+    {
+      "sample_id": "denovo-d4ed0b2942e72478f6eafd0f-ctx32768-40960-prefix-36864",
+      "input_tokens": 36864,
+      "output_tokens": 512,
+      "verify_cycles": 104,
+      "al": 4.923076923076923,
+      "mean_verify_commit": 4.913461538461538,
+      "maximum_commit": 6
+    },
+    {
+      "sample_id": "denovo-7896e204180ee7544d88c76f-ctx32768-40960-prefix-36864",
+      "input_tokens": 36864,
+      "output_tokens": 512,
+      "verify_cycles": 143,
+      "al": 3.5804195804195804,
+      "mean_verify_commit": 3.5734265734265733,
+      "maximum_commit": 6
+    },
+    {
+      "sample_id": "denovo-3d92a40db805bcd98e10b93a-ctx40960-49152-prefix-45056",
+      "input_tokens": 45056,
+      "output_tokens": 512,
+      "verify_cycles": 129,
+      "al": 3.9689922480620154,
+      "mean_verify_commit": 3.9612403100775193,
+      "maximum_commit": 6
+    },
+    {
+      "sample_id": "denovo-b7922d72d397549a0b9c0684-ctx40960-49152-prefix-45056",
+      "input_tokens": 45056,
+      "output_tokens": 512,
+      "verify_cycles": 95,
+      "al": 5.389473684210526,
+      "mean_verify_commit": 5.378947368421053,
+      "maximum_commit": 6
+    },
+    {
+      "sample_id": "denovo-d3f036044dbe1e1e2e3333f3-ctx40960-49152-prefix-45191",
+      "input_tokens": 45191,
+      "output_tokens": 512,
+      "verify_cycles": 144,
+      "al": 3.5555555555555554,
+      "mean_verify_commit": 3.548611111111111,
+      "maximum_commit": 6
+    },
+    {
+      "sample_id": "denovo-d18b39ff0d1b8b6786aefa9b-ctx40960-49152-prefix-45056",
+      "input_tokens": 45056,
+      "output_tokens": 512,
+      "verify_cycles": 122,
+      "al": 4.19672131147541,
+      "mean_verify_commit": 4.188524590163935,
+      "maximum_commit": 6
+    },
+    {
+      "sample_id": "denovo-aaed8b011ec055206c02c02e-ctx40960-49152-prefix-45056",
+      "input_tokens": 45056,
+      "output_tokens": 512,
+      "verify_cycles": 107,
+      "al": 4.785046728971962,
+      "mean_verify_commit": 4.775700934579439,
+      "maximum_commit": 6
+    },
+    {
+      "sample_id": "denovo-9f3e4d043ada559eb4bd7932-ctx40960-49152-prefix-45056",
+      "input_tokens": 45056,
+      "output_tokens": 512,
+      "verify_cycles": 115,
+      "al": 4.452173913043478,
+      "mean_verify_commit": 4.443478260869565,
+      "maximum_commit": 6
+    },
+    {
+      "sample_id": "denovo-e38565c488931794a45b8f9e-ctx40960-49152-prefix-45025",
+      "input_tokens": 45025,
+      "output_tokens": 104,
+      "verify_cycles": 19,
+      "al": 5.473684210526316,
+      "mean_verify_commit": 5.421052631578948,
+      "maximum_commit": 6
+    },
+    {
+      "sample_id": "denovo-41153e2e89a4456c79517dd5-ctx40960-49152-prefix-45056",
+      "input_tokens": 45056,
+      "output_tokens": 512,
+      "verify_cycles": 132,
+      "al": 3.878787878787879,
+      "mean_verify_commit": 3.871212121212121,
+      "maximum_commit": 6
+    },
+    {
+      "sample_id": "denovo-ceea581165389f620fb89626-ctx40960-49152-prefix-44425",
+      "input_tokens": 44425,
+      "output_tokens": 80,
+      "verify_cycles": 16,
+      "al": 5.0,
+      "mean_verify_commit": 4.9375,
+      "maximum_commit": 6
+    },
+    {
+      "sample_id": "denovo-d39830ad81d8c5f76c44b63d-ctx40960-49152-prefix-45056",
+      "input_tokens": 45056,
+      "output_tokens": 512,
+      "verify_cycles": 98,
+      "al": 5.224489795918367,
+      "mean_verify_commit": 5.214285714285714,
+      "maximum_commit": 6
+    },
+    {
+      "sample_id": "denovo-6b1f7b35bedd17b4f9775bf6-ctx40960-49152-prefix-45056",
+      "input_tokens": 45056,
+      "output_tokens": 512,
+      "verify_cycles": 131,
+      "al": 3.9083969465648853,
+      "mean_verify_commit": 3.900763358778626,
+      "maximum_commit": 6
+    },
+    {
+      "sample_id": "denovo-20740c7f2c0f241deb0ee965-ctx40960-49152-prefix-45056",
+      "input_tokens": 45056,
+      "output_tokens": 512,
+      "verify_cycles": 134,
+      "al": 3.8208955223880596,
+      "mean_verify_commit": 3.8134328358208953,
+      "maximum_commit": 6
+    },
+    {
+      "sample_id": "denovo-d71fbfb145a0acf001a20716-ctx40960-49152-prefix-45056",
+      "input_tokens": 45056,
+      "output_tokens": 512,
+      "verify_cycles": 148,
+      "al": 3.4594594594594597,
+      "mean_verify_commit": 3.4527027027027026,
+      "maximum_commit": 6
+    },
+    {
+      "sample_id": "denovo-91b22fd200a227a27718b472-ctx40960-49152-prefix-45056",
+      "input_tokens": 45056,
+      "output_tokens": 466,
+      "verify_cycles": 84,
+      "al": 5.5476190476190474,
+      "mean_verify_commit": 5.535714285714286,
+      "maximum_commit": 6
+    },
+    {
+      "sample_id": "denovo-d4ed0b2942e72478f6eafd0f-ctx40960-49152-prefix-45071",
+      "input_tokens": 45071,
+      "output_tokens": 261,
+      "verify_cycles": 47,
+      "al": 5.553191489361702,
+      "mean_verify_commit": 5.531914893617022,
+      "maximum_commit": 6
+    },
+    {
+      "sample_id": "denovo-7896e204180ee7544d88c76f-ctx40960-49152-prefix-45056",
+      "input_tokens": 45056,
+      "output_tokens": 512,
+      "verify_cycles": 142,
+      "al": 3.6056338028169015,
+      "mean_verify_commit": 3.5985915492957745,
+      "maximum_commit": 6
+    },
+    {
+      "sample_id": "denovo-3d92a40db805bcd98e10b93a-ctx49152-57344-prefix-53248",
+      "input_tokens": 53248,
+      "output_tokens": 512,
+      "verify_cycles": 126,
+      "al": 4.063492063492063,
+      "mean_verify_commit": 4.055555555555555,
+      "maximum_commit": 6
+    },
+    {
+      "sample_id": "denovo-b7922d72d397549a0b9c0684-ctx49152-57344-prefix-53248",
+      "input_tokens": 53248,
+      "output_tokens": 512,
+      "verify_cycles": 134,
+      "al": 3.8208955223880596,
+      "mean_verify_commit": 3.8134328358208953,
+      "maximum_commit": 6
+    },
+    {
+      "sample_id": "denovo-d3f036044dbe1e1e2e3333f3-ctx49152-57344-prefix-53402",
+      "input_tokens": 53402,
+      "output_tokens": 512,
+      "verify_cycles": 116,
+      "al": 4.413793103448276,
+      "mean_verify_commit": 4.405172413793103,
+      "maximum_commit": 6
+    },
+    {
+      "sample_id": "denovo-d18b39ff0d1b8b6786aefa9b-ctx49152-57344-prefix-53248",
+      "input_tokens": 53248,
+      "output_tokens": 512,
+      "verify_cycles": 140,
+      "al": 3.657142857142857,
+      "mean_verify_commit": 3.65,
+      "maximum_commit": 6
+    },
+    {
+      "sample_id": "denovo-aaed8b011ec055206c02c02e-ctx49152-57344-prefix-53248",
+      "input_tokens": 53248,
+      "output_tokens": 512,
+      "verify_cycles": 139,
+      "al": 3.683453237410072,
+      "mean_verify_commit": 3.676258992805755,
+      "maximum_commit": 6
+    },
+    {
+      "sample_id": "denovo-9f3e4d043ada559eb4bd7932-ctx49152-57344-prefix-53238",
+      "input_tokens": 53238,
+      "output_tokens": 342,
+      "verify_cycles": 81,
+      "al": 4.222222222222222,
+      "mean_verify_commit": 4.209876543209877,
+      "maximum_commit": 6
+    },
+    {
+      "sample_id": "denovo-e38565c488931794a45b8f9e-ctx49152-57344-prefix-52968",
+      "input_tokens": 52968,
+      "output_tokens": 85,
+      "verify_cycles": 17,
+      "al": 5.0,
+      "mean_verify_commit": 4.9411764705882355,
+      "maximum_commit": 6
+    },
+    {
+      "sample_id": "denovo-41153e2e89a4456c79517dd5-ctx49152-57344-prefix-53284",
+      "input_tokens": 53284,
+      "output_tokens": 394,
+      "verify_cycles": 96,
+      "al": 4.104166666666667,
+      "mean_verify_commit": 4.09375,
+      "maximum_commit": 6
+    },
+    {
+      "sample_id": "denovo-ceea581165389f620fb89626-ctx49152-57344-prefix-53379",
+      "input_tokens": 53379,
+      "output_tokens": 512,
+      "verify_cycles": 127,
+      "al": 4.031496062992126,
+      "mean_verify_commit": 4.0236220472440944,
+      "maximum_commit": 6
+    },
+    {
+      "sample_id": "denovo-d39830ad81d8c5f76c44b63d-ctx49152-57344-prefix-53248",
+      "input_tokens": 53248,
+      "output_tokens": 481,
+      "verify_cycles": 83,
+      "al": 5.795180722891566,
+      "mean_verify_commit": 5.783132530120482,
+      "maximum_commit": 6
+    },
+    {
+      "sample_id": "denovo-6b1f7b35bedd17b4f9775bf6-ctx49152-57344-prefix-53248",
+      "input_tokens": 53248,
+      "output_tokens": 512,
+      "verify_cycles": 139,
+      "al": 3.683453237410072,
+      "mean_verify_commit": 3.676258992805755,
+      "maximum_commit": 6
+    },
+    {
+      "sample_id": "denovo-20740c7f2c0f241deb0ee965-ctx49152-57344-prefix-53248",
+      "input_tokens": 53248,
+      "output_tokens": 512,
+      "verify_cycles": 115,
+      "al": 4.452173913043478,
+      "mean_verify_commit": 4.443478260869565,
+      "maximum_commit": 6
+    },
+    {
+      "sample_id": "denovo-d71fbfb145a0acf001a20716-ctx49152-57344-prefix-53324",
+      "input_tokens": 53324,
+      "output_tokens": 218,
+      "verify_cycles": 38,
+      "al": 5.7368421052631575,
+      "mean_verify_commit": 5.7105263157894735,
+      "maximum_commit": 6
+    },
+    {
+      "sample_id": "denovo-91b22fd200a227a27718b472-ctx49152-57344-prefix-53787",
+      "input_tokens": 53787,
+      "output_tokens": 512,
+      "verify_cycles": 110,
+      "al": 4.654545454545454,
+      "mean_verify_commit": 4.6454545454545455,
+      "maximum_commit": 6
+    },
+    {
+      "sample_id": "denovo-d4ed0b2942e72478f6eafd0f-ctx49152-57344-prefix-53248",
+      "input_tokens": 53248,
+      "output_tokens": 512,
+      "verify_cycles": 106,
+      "al": 4.830188679245283,
+      "mean_verify_commit": 4.820754716981132,
+      "maximum_commit": 6
+    },
+    {
+      "sample_id": "denovo-7896e204180ee7544d88c76f-ctx49152-57344-prefix-53248",
+      "input_tokens": 53248,
+      "output_tokens": 512,
+      "verify_cycles": 135,
+      "al": 3.7925925925925927,
+      "mean_verify_commit": 3.785185185185185,
+      "maximum_commit": 6
+    },
+    {
+      "sample_id": "denovo-3d92a40db805bcd98e10b93a-ctx57344-65536-prefix-61440",
+      "input_tokens": 61440,
+      "output_tokens": 512,
+      "verify_cycles": 135,
+      "al": 3.7925925925925927,
+      "mean_verify_commit": 3.785185185185185,
+      "maximum_commit": 6
+    },
+    {
+      "sample_id": "denovo-b7922d72d397549a0b9c0684-ctx57344-65536-prefix-61546",
+      "input_tokens": 61546,
+      "output_tokens": 369,
+      "verify_cycles": 96,
+      "al": 3.84375,
+      "mean_verify_commit": 3.8333333333333335,
+      "maximum_commit": 6
+    },
+    {
+      "sample_id": "denovo-d3f036044dbe1e1e2e3333f3-ctx57344-65536-prefix-61440",
+      "input_tokens": 61440,
+      "output_tokens": 512,
+      "verify_cycles": 128,
+      "al": 4.0,
+      "mean_verify_commit": 3.9921875,
+      "maximum_commit": 6
+    },
+    {
+      "sample_id": "denovo-d18b39ff0d1b8b6786aefa9b-ctx57344-65536-prefix-61440",
+      "input_tokens": 61440,
+      "output_tokens": 512,
+      "verify_cycles": 91,
+      "al": 5.626373626373627,
+      "mean_verify_commit": 5.615384615384615,
+      "maximum_commit": 6
+    },
+    {
+      "sample_id": "denovo-aaed8b011ec055206c02c02e-ctx57344-65536-prefix-61440",
+      "input_tokens": 61440,
+      "output_tokens": 512,
+      "verify_cycles": 110,
+      "al": 4.654545454545454,
+      "mean_verify_commit": 4.6454545454545455,
+      "maximum_commit": 6
+    },
+    {
+      "sample_id": "denovo-9f3e4d043ada559eb4bd7932-ctx57344-65536-prefix-61440",
+      "input_tokens": 61440,
+      "output_tokens": 512,
+      "verify_cycles": 110,
+      "al": 4.654545454545454,
+      "mean_verify_commit": 4.6454545454545455,
+      "maximum_commit": 6
+    },
+    {
+      "sample_id": "denovo-e38565c488931794a45b8f9e-ctx57344-65536-prefix-61440",
+      "input_tokens": 61440,
+      "output_tokens": 512,
+      "verify_cycles": 101,
+      "al": 5.069306930693069,
+      "mean_verify_commit": 5.0594059405940595,
+      "maximum_commit": 6
+    },
+    {
+      "sample_id": "denovo-41153e2e89a4456c79517dd5-ctx57344-65536-prefix-61440",
+      "input_tokens": 61440,
+      "output_tokens": 512,
+      "verify_cycles": 139,
+      "al": 3.683453237410072,
+      "mean_verify_commit": 3.676258992805755,
+      "maximum_commit": 6
+    },
+    {
+      "sample_id": "denovo-ceea581165389f620fb89626-ctx57344-65536-prefix-61440",
+      "input_tokens": 61440,
+      "output_tokens": 160,
+      "verify_cycles": 36,
+      "al": 4.444444444444445,
+      "mean_verify_commit": 4.416666666666667,
+      "maximum_commit": 6
+    },
+    {
+      "sample_id": "denovo-d39830ad81d8c5f76c44b63d-ctx57344-65536-prefix-61586",
+      "input_tokens": 61586,
+      "output_tokens": 177,
+      "verify_cycles": 35,
+      "al": 5.057142857142857,
+      "mean_verify_commit": 5.0285714285714285,
+      "maximum_commit": 6
+    },
+    {
+      "sample_id": "denovo-6b1f7b35bedd17b4f9775bf6-ctx57344-65536-prefix-61036",
+      "input_tokens": 61036,
+      "output_tokens": 127,
+      "verify_cycles": 22,
+      "al": 5.7727272727272725,
+      "mean_verify_commit": 5.7272727272727275,
+      "maximum_commit": 6
+    },
+    {
+      "sample_id": "denovo-20740c7f2c0f241deb0ee965-ctx57344-65536-prefix-61440",
+      "input_tokens": 61440,
+      "output_tokens": 512,
+      "verify_cycles": 142,
+      "al": 3.6056338028169015,
+      "mean_verify_commit": 3.5985915492957745,
+      "maximum_commit": 6
+    },
+    {
+      "sample_id": "denovo-d71fbfb145a0acf001a20716-ctx57344-65536-prefix-60763",
+      "input_tokens": 60763,
+      "output_tokens": 512,
+      "verify_cycles": 137,
+      "al": 3.7372262773722627,
+      "mean_verify_commit": 3.72992700729927,
+      "maximum_commit": 6
+    },
+    {
+      "sample_id": "denovo-91b22fd200a227a27718b472-ctx57344-65536-prefix-61440",
+      "input_tokens": 61440,
+      "output_tokens": 350,
+      "verify_cycles": 94,
+      "al": 3.723404255319149,
+      "mean_verify_commit": 3.7127659574468086,
+      "maximum_commit": 6
+    },
+    {
+      "sample_id": "denovo-d4ed0b2942e72478f6eafd0f-ctx57344-65536-prefix-61440",
+      "input_tokens": 61440,
+      "output_tokens": 135,
+      "verify_cycles": 24,
+      "al": 5.625,
+      "mean_verify_commit": 5.583333333333333,
+      "maximum_commit": 6
+    },
+    {
+      "sample_id": "denovo-7896e204180ee7544d88c76f-ctx57344-65536-prefix-61440",
+      "input_tokens": 61440,
+      "output_tokens": 420,
+      "verify_cycles": 119,
+      "al": 3.5294117647058822,
+      "mean_verify_commit": 3.5210084033613445,
+      "maximum_commit": 6
+    },
+    {
+      "sample_id": "denovo-3d92a40db805bcd98e10b93a-ctx65536-73728-prefix-65536",
+      "input_tokens": 65536,
+      "output_tokens": 389,
+      "verify_cycles": 73,
+      "al": 5.328767123287672,
+      "mean_verify_commit": 5.315068493150685,
+      "maximum_commit": 6
+    },
+    {
+      "sample_id": "denovo-d3f036044dbe1e1e2e3333f3-ctx65536-73728-prefix-65536",
+      "input_tokens": 65536,
+      "output_tokens": 212,
+      "verify_cycles": 46,
+      "al": 4.608695652173913,
+      "mean_verify_commit": 4.586956521739131,
+      "maximum_commit": 6
+    },
+    {
+      "sample_id": "denovo-d18b39ff0d1b8b6786aefa9b-ctx65536-73728-prefix-65536",
+      "input_tokens": 65536,
+      "output_tokens": 512,
+      "verify_cycles": 100,
+      "al": 5.12,
+      "mean_verify_commit": 5.11,
+      "maximum_commit": 6
+    },
+    {
+      "sample_id": "denovo-aaed8b011ec055206c02c02e-ctx65536-73728-prefix-65536",
+      "input_tokens": 65536,
+      "output_tokens": 512,
+      "verify_cycles": 134,
+      "al": 3.8208955223880596,
+      "mean_verify_commit": 3.8134328358208953,
+      "maximum_commit": 6
+    },
+    {
+      "sample_id": "denovo-9f3e4d043ada559eb4bd7932-ctx65536-73728-prefix-65536",
+      "input_tokens": 65536,
+      "output_tokens": 512,
+      "verify_cycles": 109,
+      "al": 4.697247706422019,
+      "mean_verify_commit": 4.6880733944954125,
+      "maximum_commit": 6
+    },
+    {
+      "sample_id": "denovo-e38565c488931794a45b8f9e-ctx65536-73728-prefix-65536",
+      "input_tokens": 65536,
+      "output_tokens": 512,
+      "verify_cycles": 136,
+      "al": 3.764705882352941,
+      "mean_verify_commit": 3.7573529411764706,
+      "maximum_commit": 6
+    },
+    {
+      "sample_id": "denovo-41153e2e89a4456c79517dd5-ctx65536-73728-prefix-65536",
+      "input_tokens": 65536,
+      "output_tokens": 173,
+      "verify_cycles": 49,
+      "al": 3.5306122448979593,
+      "mean_verify_commit": 3.510204081632653,
+      "maximum_commit": 6
+    },
+    {
+      "sample_id": "denovo-ceea581165389f620fb89626-ctx65536-73728-prefix-65536",
+      "input_tokens": 65536,
+      "output_tokens": 490,
+      "verify_cycles": 121,
+      "al": 4.049586776859504,
+      "mean_verify_commit": 4.041322314049586,
+      "maximum_commit": 6
+    },
+    {
+      "sample_id": "denovo-d39830ad81d8c5f76c44b63d-ctx65536-73728-prefix-65627",
+      "input_tokens": 65627,
+      "output_tokens": 172,
+      "verify_cycles": 47,
+      "al": 3.6595744680851063,
+      "mean_verify_commit": 3.6382978723404253,
+      "maximum_commit": 6
+    },
+    {
+      "sample_id": "denovo-6b1f7b35bedd17b4f9775bf6-ctx65536-73728-prefix-65536",
+      "input_tokens": 65536,
+      "output_tokens": 249,
+      "verify_cycles": 63,
+      "al": 3.9523809523809526,
+      "mean_verify_commit": 3.9365079365079363,
+      "maximum_commit": 6
+    },
+    {
+      "sample_id": "denovo-20740c7f2c0f241deb0ee965-ctx65536-73728-prefix-65536",
+      "input_tokens": 65536,
+      "output_tokens": 512,
+      "verify_cycles": 134,
+      "al": 3.8208955223880596,
+      "mean_verify_commit": 3.8134328358208953,
+      "maximum_commit": 6
+    },
+    {
+      "sample_id": "denovo-d71fbfb145a0acf001a20716-ctx65536-73728-prefix-65536",
+      "input_tokens": 65536,
+      "output_tokens": 319,
+      "verify_cycles": 56,
+      "al": 5.696428571428571,
+      "mean_verify_commit": 5.678571428571429,
+      "maximum_commit": 6
+    },
+    {
+      "sample_id": "denovo-91b22fd200a227a27718b472-ctx65536-73728-prefix-65536",
+      "input_tokens": 65536,
+      "output_tokens": 512,
+      "verify_cycles": 148,
+      "al": 3.4594594594594597,
+      "mean_verify_commit": 3.4527027027027026,
+      "maximum_commit": 6
+    },
+    {
+      "sample_id": "denovo-d4ed0b2942e72478f6eafd0f-ctx65536-73728-prefix-65825",
+      "input_tokens": 65825,
+      "output_tokens": 299,
+      "verify_cycles": 68,
+      "al": 4.397058823529412,
+      "mean_verify_commit": 4.382352941176471,
+      "maximum_commit": 6
+    },
+    {
+      "sample_id": "denovo-7896e204180ee7544d88c76f-ctx65536-73728-prefix-65536",
+      "input_tokens": 65536,
+      "output_tokens": 512,
+      "verify_cycles": 102,
+      "al": 5.019607843137255,
+      "mean_verify_commit": 5.009803921568627,
+      "maximum_commit": 6
+    }
+  ],
+  "long_commits_followed_by_decode": [],
+  "scope": "actual context per verify cycle; AL includes initial prefill token of verified requests, excludes prefill-only requests; mean_verify_commit excludes prefill tokens"
+}

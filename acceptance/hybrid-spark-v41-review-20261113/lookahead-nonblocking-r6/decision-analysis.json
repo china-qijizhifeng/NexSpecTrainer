@@ -1,0 +1,571 @@
+{
+  "common_records": 2752,
+  "records_per_rank": {
+    "0": 2752,
+    "1": 2752,
+    "2": 2752,
+    "3": 2752,
+    "4": 2752,
+    "5": 2752,
+    "6": 2752,
+    "7": 2752
+  },
+  "first_difference": null,
+  "differences": [],
+  "graphs_per_rank": {
+    "0": {
+      "(16, 16, 'cold')": 19,
+      "(16, 6, 'short')": 7,
+      "(6, 6, 'unready')": 1255,
+      "(16, 16, 'long')": 6,
+      "(16, 16, 'unready')": 89
+    },
+    "1": {
+      "(16, 16, 'cold')": 19,
+      "(16, 6, 'short')": 7,
+      "(6, 6, 'unready')": 1255,
+      "(16, 16, 'long')": 6,
+      "(16, 16, 'unready')": 89
+    },
+    "2": {
+      "(16, 16, 'cold')": 19,
+      "(16, 6, 'short')": 7,
+      "(6, 6, 'unready')": 1255,
+      "(16, 16, 'long')": 6,
+      "(16, 16, 'unready')": 89
+    },
+    "3": {
+      "(16, 16, 'cold')": 19,
+      "(16, 6, 'short')": 7,
+      "(6, 6, 'unready')": 1255,
+      "(16, 16, 'long')": 6,
+      "(16, 16, 'unready')": 89
+    },
+    "4": {
+      "(16, 16, 'cold')": 19,
+      "(16, 6, 'short')": 7,
+      "(6, 6, 'unready')": 1255,
+      "(16, 16, 'long')": 6,
+      "(16, 16, 'unready')": 89
+    },
+    "5": {
+      "(16, 16, 'cold')": 19,
+      "(16, 6, 'short')": 7,
+      "(6, 6, 'unready')": 1255,
+      "(16, 16, 'long')": 6,
+      "(16, 16, 'unready')": 89
+    },
+    "6": {
+      "(16, 16, 'cold')": 19,
+      "(16, 6, 'short')": 7,
+      "(6, 6, 'unready')": 1255,
+      "(16, 16, 'long')": 6,
+      "(16, 16, 'unready')": 89
+    },
+    "7": {
+      "(16, 16, 'cold')": 19,
+      "(16, 6, 'short')": 7,
+      "(6, 6, 'unready')": 1255,
+      "(16, 16, 'long')": 6,
+      "(16, 16, 'unready')": 89
+    }
+  },
+  "last_per_rank": {
+    "0": [
+      {
+        "event": "proposal",
+        "cycle": 1374,
+        "request_id": "nsp-7fa8f59dac3147db9229439aaa95929e",
+        "key": [
+          1374,
+          1,
+          19,
+          0
+        ],
+        "hint": [
+          0,
+          0,
+          0,
+          0,
+          16
+        ],
+        "cached": true,
+        "output_tokens": 502,
+        "budget": 5,
+        "price": 0.7070407510693284
+      },
+      {
+        "event": "graph",
+        "cycle": 1375,
+        "original": 6,
+        "rows": 6,
+        "status": "unready",
+        "budget": 5
+      },
+      {
+        "event": "proposal",
+        "cycle": 1375,
+        "request_id": "nsp-7fa8f59dac3147db9229439aaa95929e",
+        "key": [
+          1375,
+          1,
+          19,
+          0
+        ],
+        "hint": [
+          0,
+          0,
+          0,
+          0,
+          16
+        ],
+        "cached": true,
+        "output_tokens": 505,
+        "budget": 5,
+        "price": 0.5390855062181743
+      },
+      {
+        "event": "graph",
+        "cycle": 1376,
+        "original": 6,
+        "rows": 6,
+        "status": "unready",
+        "budget": 5
+      }
+    ],
+    "1": [
+      {
+        "event": "proposal",
+        "cycle": 1374,
+        "request_id": "nsp-7fa8f59dac3147db9229439aaa95929e",
+        "key": [
+          1374,
+          1,
+          19,
+          0
+        ],
+        "hint": [
+          0,
+          0,
+          0,
+          0,
+          16
+        ],
+        "cached": true,
+        "output_tokens": 502,
+        "budget": 5,
+        "price": 0.7070407510693284
+      },
+      {
+        "event": "graph",
+        "cycle": 1375,
+        "original": 6,
+        "rows": 6,
+        "status": "unready",
+        "budget": 5
+      },
+      {
+        "event": "proposal",
+        "cycle": 1375,
+        "request_id": "nsp-7fa8f59dac3147db9229439aaa95929e",
+        "key": [
+          1375,
+          1,
+          19,
+          0
+        ],
+        "hint": [
+          0,
+          0,
+          0,
+          0,
+          16
+        ],
+        "cached": true,
+        "output_tokens": 505,
+        "budget": 5,
+        "price": 0.5390855062181743
+      },
+      {
+        "event": "graph",
+        "cycle": 1376,
+        "original": 6,
+        "rows": 6,
+        "status": "unready",
+        "budget": 5
+      }
+    ],
+    "2": [
+      {
+        "event": "proposal",
+        "cycle": 1374,
+        "request_id": "nsp-7fa8f59dac3147db9229439aaa95929e",
+        "key": [
+          1374,
+          1,
+          19,
+          0
+        ],
+        "hint": [
+          0,
+          0,
+          0,
+          0,
+          16
+        ],
+        "cached": true,
+        "output_tokens": 502,
+        "budget": 5,
+        "price": 0.7070407510693284
+      },
+      {
+        "event": "graph",
+        "cycle": 1375,
+        "original": 6,
+        "rows": 6,
+        "status": "unready",
+        "budget": 5
+      },
+      {
+        "event": "proposal",
+        "cycle": 1375,
+        "request_id": "nsp-7fa8f59dac3147db9229439aaa95929e",
+        "key": [
+          1375,
+          1,
+          19,
+          0
+        ],
+        "hint": [
+          0,
+          0,
+          0,
+          0,
+          16
+        ],
+        "cached": true,
+        "output_tokens": 505,
+        "budget": 5,
+        "price": 0.5390855062181743
+      },
+      {
+        "event": "graph",
+        "cycle": 1376,
+        "original": 6,
+        "rows": 6,
+        "status": "unready",
+        "budget": 5
+      }
+    ],
+    "3": [
+      {
+        "event": "proposal",
+        "cycle": 1374,
+        "request_id": "nsp-7fa8f59dac3147db9229439aaa95929e",
+        "key": [
+          1374,
+          1,
+          19,
+          0
+        ],
+        "hint": [
+          0,
+          0,
+          0,
+          0,
+          16
+        ],
+        "cached": true,
+        "output_tokens": 502,
+        "budget": 5,
+        "price": 0.7070407510693284
+      },
+      {
+        "event": "graph",
+        "cycle": 1375,
+        "original": 6,
+        "rows": 6,
+        "status": "unready",
+        "budget": 5
+      },
+      {
+        "event": "proposal",
+        "cycle": 1375,
+        "request_id": "nsp-7fa8f59dac3147db9229439aaa95929e",
+        "key": [
+          1375,
+          1,
+          19,
+          0
+        ],
+        "hint": [
+          0,
+          0,
+          0,
+          0,
+          16
+        ],
+        "cached": true,
+        "output_tokens": 505,
+        "budget": 5,
+        "price": 0.5390855062181743
+      },
+      {
+        "event": "graph",
+        "cycle": 1376,
+        "original": 6,
+        "rows": 6,
+        "status": "unready",
+        "budget": 5
+      }
+    ],
+    "4": [
+      {
+        "event": "proposal",
+        "cycle": 1374,
+        "request_id": "nsp-7fa8f59dac3147db9229439aaa95929e",
+        "key": [
+          1374,
+          1,
+          19,
+          0
+        ],
+        "hint": [
+          0,
+          0,
+          0,
+          0,
+          16
+        ],
+        "cached": true,
+        "output_tokens": 502,
+        "budget": 5,
+        "price": 0.7070407510693284
+      },
+      {
+        "event": "graph",
+        "cycle": 1375,
+        "original": 6,
+        "rows": 6,
+        "status": "unready",
+        "budget": 5
+      },
+      {
+        "event": "proposal",
+        "cycle": 1375,
+        "request_id": "nsp-7fa8f59dac3147db9229439aaa95929e",
+        "key": [
+          1375,
+          1,
+          19,
+          0
+        ],
+        "hint": [
+          0,
+          0,
+          0,
+          0,
+          16
+        ],
+        "cached": true,
+        "output_tokens": 505,
+        "budget": 5,
+        "price": 0.5390855062181743
+      },
+      {
+        "event": "graph",
+        "cycle": 1376,
+        "original": 6,
+        "rows": 6,
+        "status": "unready",
+        "budget": 5
+      }
+    ],
+    "5": [
+      {
+        "event": "proposal",
+        "cycle": 1374,
+        "request_id": "nsp-7fa8f59dac3147db9229439aaa95929e",
+        "key": [
+          1374,
+          1,
+          19,
+          0
+        ],
+        "hint": [
+          0,
+          0,
+          0,
+          0,
+          16
+        ],
+        "cached": true,
+        "output_tokens": 502,
+        "budget": 5,
+        "price": 0.7070407510693284
+      },
+      {
+        "event": "graph",
+        "cycle": 1375,
+        "original": 6,
+        "rows": 6,
+        "status": "unready",
+        "budget": 5
+      },
+      {
+        "event": "proposal",
+        "cycle": 1375,
+        "request_id": "nsp-7fa8f59dac3147db9229439aaa95929e",
+        "key": [
+          1375,
+          1,
+          19,
+          0
+        ],
+        "hint": [
+          0,
+          0,
+          0,
+          0,
+          16
+        ],
+        "cached": true,
+        "output_tokens": 505,
+        "budget": 5,
+        "price": 0.5390855062181743
+      },
+      {
+        "event": "graph",
+        "cycle": 1376,
+        "original": 6,
+        "rows": 6,
+        "status": "unready",
+        "budget": 5
+      }
+    ],
+    "6": [
+      {
+        "event": "proposal",
+        "cycle": 1374,
+        "request_id": "nsp-7fa8f59dac3147db9229439aaa95929e",
+        "key": [
+          1374,
+          1,
+          19,
+          0
+        ],
+        "hint": [
+          0,
+          0,
+          0,
+          0,
+          16
+        ],
+        "cached": true,
+        "output_tokens": 502,
+        "budget": 5,
+        "price": 0.7070407510693284
+      },
+      {
+        "event": "graph",
+        "cycle": 1375,
+        "original": 6,
+        "rows": 6,
+        "status": "unready",
+        "budget": 5
+      },
+      {
+        "event": "proposal",
+        "cycle": 1375,
+        "request_id": "nsp-7fa8f59dac3147db9229439aaa95929e",
+        "key": [
+          1375,
+          1,
+          19,
+          0
+        ],
+        "hint": [
+          0,
+          0,
+          0,
+          0,
+          16
+        ],
+        "cached": true,
+        "output_tokens": 505,
+        "budget": 5,
+        "price": 0.5390855062181743
+      },
+      {
+        "event": "graph",
+        "cycle": 1376,
+        "original": 6,
+        "rows": 6,
+        "status": "unready",
+        "budget": 5
+      }
+    ],
+    "7": [
+      {
+        "event": "proposal",
+        "cycle": 1374,
+        "request_id": "nsp-7fa8f59dac3147db9229439aaa95929e",
+        "key": [
+          1374,
+          1,
+          19,
+          0
+        ],
+        "hint": [
+          0,
+          0,
+          0,
+          0,
+          16
+        ],
+        "cached": true,
+        "output_tokens": 502,
+        "budget": 5,
+        "price": 0.7070407510693284
+      },
+      {
+        "event": "graph",
+        "cycle": 1375,
+        "original": 6,
+        "rows": 6,
+        "status": "unready",
+        "budget": 5
+      },
+      {
+        "event": "proposal",
+        "cycle": 1375,
+        "request_id": "nsp-7fa8f59dac3147db9229439aaa95929e",
+        "key": [
+          1375,
+          1,
+          19,
+          0
+        ],
+        "hint": [
+          0,
+          0,
+          0,
+          0,
+          16
+        ],
+        "cached": true,
+        "output_tokens": 505,
+        "budget": 5,
+        "price": 0.5390855062181743
+      },
+      {
+        "event": "graph",
+        "cycle": 1376,
+        "original": 6,
+        "rows": 6,
+        "status": "unready",
+        "budget": 5
+      }
+    ]
+  }
+}

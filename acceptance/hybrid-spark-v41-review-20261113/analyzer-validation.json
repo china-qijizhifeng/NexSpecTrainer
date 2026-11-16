@@ -1,0 +1,32 @@
+{
+  "fixture": "/var/folders/4y/b_9vszm50vv7k7zzw2p41m6m0000gn/T/hybrid-perf-analysis-mqutpqe1",
+  "existing_event_cycles": 288,
+  "bins": {
+    "dspark-a": 9,
+    "lookahead-a": 9
+  },
+  "traces": 2,
+  "unprofiled_runs": {
+    "dspark-a": 2,
+    "lookahead-a": 2
+  },
+  "numerical_equivalence_tested": false,
+  "real_r1_validation": {
+    "event_cycles": 576,
+    "server_variants": 4,
+    "unprofiled_runs": 12,
+    "interior_scheduler_logs": 6370,
+    "ordering_checks": "nsp created_at, prefill token counts, native verify counts; one server warmup excluded",
+    "analyzer_sha256": "62897b0de2031150f4722e75887da1cf7f802e9c47e174a90a088e0238b1515e",
+    "analysis": "r1/analysis.json"
+  },
+  "real_r2_validation": {
+    "event_cycles": 32,
+    "traces": 2,
+    "unprofiled_runs": 6,
+    "interior_scheduler_logs": 347,
+    "analysis": "r2/analysis.json",
+    "numerical_equivalence_tested": false,
+    "analyzer_sha256": "62897b0de2031150f4722e75887da1cf7f802e9c47e174a90a088e0238b1515e"
+  }
+}

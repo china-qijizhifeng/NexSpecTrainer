@@ -1,0 +1,32 @@
+{
+  "timestamp": 1794637714.652004,
+  "jobs": {
+    "observer": {
+      "job_id": "j-1794637435-153835",
+      "phase": "Succeeded",
+      "replicas": [
+        {
+          "Name": "j-1794637435-153835-zdnw5",
+          "ReplicaIndex": "0",
+          "Phase": "Succeeded",
+          "NodeName": "lg-cmc-cpu-0230.host.lg.shzhisuan.com",
+          "EndTime": "2026-11-14T06:27:40Z"
+        }
+      ]
+    },
+    "control": {
+      "job_id": "j-1794637435-969216",
+      "phase": "Failed",
+      "replicas": [
+        {
+          "Name": "j-1794637435-969216-4lpnt",
+          "ReplicaIndex": "0",
+          "Phase": "Failed",
+          "NodeName": "lg-cmc-cpu-0217.host.lg.shzhisuan.com",
+          "EndTime": "2026-11-14T06:27:03Z"
+        }
+      ]
+    }
+  },
+  "receipts_collected": true
+}

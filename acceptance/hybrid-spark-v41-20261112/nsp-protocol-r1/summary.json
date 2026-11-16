@@ -1,0 +1,16 @@
+{
+  "scope": "real HTTP/detached nsp protocol fixtures",
+  "gpu_tested": false,
+  "passed": true,
+  "eval_run_id": "ev_53328d9605da4155a9ab96f8",
+  "calibration_run_id": "ca_4a8ee5ad93294012b37b30e6",
+  "measured_requests": 8,
+  "warmup_requests": 2,
+  "peak_http_concurrency": 4,
+  "expected_failures": [
+    "missing-cycles",
+    "malformed-output",
+    "warmup-calibration"
+  ],
+  "calibrator_sha256": "5581a04b91368ec5c0c1e3bd8ea29e85442de67de46533e092a72e718c06bfe8"
+}

@@ -1,0 +1,58 @@
+{
+  "source_run_uuid": "c675617d-beb9-40e1-9ff3-470baea4ea45",
+  "sglang_commit": "38d9e4a3fe4a493b0ae468477a274e83defda81a",
+  "tokenizer": {
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+    "revision": "08c8657f02291e11b6f6b63e0e16014f8e748518",
+    "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b",
+    "matches_run_provenance": true
+  },
+  "first_divergence": {
+    "output_index": 51,
+    "target_token": 666,
+    "target_text": "**",
+    "native_dspark_token": 42499,
+    "native_dspark_text": "**.",
+    "tokens_are_special": false,
+    "common_output_tokens": 51,
+    "common_context_tokens": 95
+  },
+  "native_dspark_cycle": {
+    "cycle_id": 10,
+    "ctx_len": 93,
+    "committed_output_tokens": 3,
+    "accepted_draft_tokens": 2,
+    "verify_row": 2,
+    "kind": "bonus/correction after two accepted drafts under the native accept contract"
+  },
+  "stop": {
+    "target": {
+      "type": "stop",
+      "matched": 1
+    },
+    "native_dspark": {
+      "type": "stop",
+      "matched": 1
+    },
+    "both_output_lengths": 53,
+    "eos_token": 1,
+    "eos_text": "<\uff5cend\u2581of\u2581sentence\uff5c>",
+    "eos_output_index": 52
+  },
+  "code_findings": [
+    "SamplingParams normalizes temperature=0 to top_k=1; SamplingBatchInfo marks the batch all-greedy.",
+    "Ordinary target greedy Sampler.forward and native DSPARK AcceptGreedy use the same row-wise sampling.argmax.",
+    "The argmax contract breaks exact value ties by lowest vocabulary index.",
+    "Native AcceptGreedy accepts leading candidates[:,1:]==target_predict[:,:-1], then emits target_predict[correct_len] as bonus.",
+    "Req._check_token_based_finish scans emitted IDs and truncates through the first EOS, preserving preceding token IDs."
+  ],
+  "conclusion": "The available receipts locate the discrepancy in target verify argmax, before EOS truncation. They do not establish logit margin or distinguish floating-point shape effects from a state/logic defect.",
+  "next_diagnostic": {
+    "scope": "separate nsp diagnostic runs after the primary measurement, inside each already loaded variant",
+    "original_reasoning_repeats": 2,
+    "common_prefix_next_token_repeats": 2,
+    "sampling_seed": 58,
+    "temperature": 0,
+    "note": "A single-token common-prefix request executes prefill. Agreement there does not prove AR decode/verify logit equivalence; main correctness gates remain unchanged."
+  }
+}

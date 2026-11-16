@@ -1,0 +1,24 @@
+{
+  "patch_sha256": "0d1809f6359ea76cdcf1b6b9ec14bdf49d5c30a54d7c325de27381f63d38a35d",
+  "files": 16,
+  "checks": [
+    {
+      "state": "validated",
+      "base_revision": "38d9e4a3fe4a493b0ae468477a274e83defda81a",
+      "patch_sha256": "0d1809f6359ea76cdcf1b6b9ec14bdf49d5c30a54d7c325de27381f63d38a35d",
+      "files": 16
+    },
+    {
+      "state": "applied",
+      "base_revision": "38d9e4a3fe4a493b0ae468477a274e83defda81a",
+      "patch_sha256": "0d1809f6359ea76cdcf1b6b9ec14bdf49d5c30a54d7c325de27381f63d38a35d",
+      "files": 16
+    },
+    {
+      "state": "already-applied",
+      "patch_sha256": "0d1809f6359ea76cdcf1b6b9ec14bdf49d5c30a54d7c325de27381f63d38a35d"
+    }
+  ],
+  "validation_root": "/var/folders/4y/b_9vszm50vv7k7zzw2p41m6m0000gn/T/hybrid-review-final-patch-eyyc0yc0",
+  "pristine_root": "/var/folders/4y/b_9vszm50vv7k7zzw2p41m6m0000gn/T/hybrid-review-pristine-afkvjncy"
+}

@@ -1,0 +1,977 @@
+{
+  "passed": false,
+  "temperature": 0,
+  "results": {
+    "target": {
+      "schema_version": 1,
+      "stage": "serving",
+      "complete": true,
+      "checkpoint": "/gpfs/shared-model-weight/models/deepseek-ai/DeepSeek-V4.1-Flash-1017",
+      "runtime": {
+        "version": "0.0.0.dev1+g38d9e4a3f",
+        "disable_radix_cache": true,
+        "json_model_override_args": "{}",
+        "model_path": "/gpfs/shared-model-weight/models/deepseek-ai/DeepSeek-V4.1-Flash-1017",
+        "speculative_algorithm": null,
+        "speculative_draft_model_path": null,
+        "speculative_num_draft_tokens": null,
+        "weight_version": "default"
+      },
+      "prompts_sha256": "d0a87c09575deaa96e7395a51ad9dae365f7c612bde81d8aca2db9d8068a4fda",
+      "checkpoint_identity": {
+        "format": "external-path-config-sha256-shard-stat-v1",
+        "path": "/gpfs/shared-model-weight/models/deepseek-ai/DeepSeek-V4.1-Flash-1017",
+        "files": [
+          {
+            "name": ".gitattributes",
+            "size": 2143,
+            "mtime_ns": 1793798747390931833
+          },
+          {
+            "name": "LICENSE",
+            "size": 1084,
+            "mtime_ns": 1793798747353981231
+          },
+          {
+            "name": "README.md",
+            "size": 5231,
+            "mtime_ns": 1793798747313730000
+          },
+          {
+            "name": "config.json",
+            "size": 3311,
+            "mtime_ns": 1793798747323810098,
+            "sha256": "8be45ce0476004a3f529fd896115a4a2e800a129ad2d3ec05b16050f52e21879"
+          },
+          {
+            "name": "configuration.json",
+            "size": 26,
+            "mtime_ns": 1793798747356952287,
+            "sha256": "563571360b3c5a4cf9b14b09732f686a8ed9da2d0dfcd1728d72140b4aeb1467"
+          },
+          {
+            "name": "encoding/README.md",
+            "size": 12164,
+            "mtime_ns": 1793798747334745212
+          },
+          {
+            "name": "encoding/__pycache__/encoding.cpython-310.pyc",
+            "size": 25581,
+            "mtime_ns": 1793896503472725000
+          },
+          {
+            "name": "encoding/encoding.py",
+            "size": 37962,
+            "mtime_ns": 1793798747397129201
+          },
+          {
+            "name": "encoding/test_encoding.py",
+            "size": 22449,
+            "mtime_ns": 1793798747404769072
+          },
+          {
+            "name": "encoding/tests/test_input_1.json",
+            "size": 2761,
+            "mtime_ns": 1793798747687222030,
+            "sha256": "6a5a86694e47169c8f0c9243a7e24cc5db05447be0d3d3a9891034e913c518de"
+          },
+          {
+            "name": "encoding/tests/test_input_2.json",
+            "size": 527,
+            "mtime_ns": 1793798747638990085,
+            "sha256": "fd985cda88e8640b8e2404d8e659f7006cad204eb41f73c9e6662b1f218c01aa"
+          },
+          {
+            "name": "encoding/tests/test_input_3.json",
+            "size": 2554,
+            "mtime_ns": 1793798747715598026,
+            "sha256": "4207613f15c79b95ad92074bdb8b2b81c5ce9cfdf15b7a67f58ded6bb3ec4fa5"
+          },
+          {
+            "name": "encoding/tests/test_input_4.json",
+            "size": 712,
+            "mtime_ns": 1793798747711304819,
+            "sha256": "4c3890a7bc042ec6396d98d024a39a73cdcffbe1d0253e852da0c35e65296f3e"
+          },
+          {
+            "name": "encoding/tests/test_input_5.json",
+            "size": 1143,
+            "mtime_ns": 1793798747696052473,
+            "sha256": "88289b0aac8d650aa55c4ffeb392818fff3a0ac83c2293ddfd90546804d5e5c4"
+          },
+          {
+            "name": "encoding/tests/test_output_1.txt",
+            "size": 2476,
+            "mtime_ns": 1793798747705659422
+          },
+          {
+            "name": "encoding/tests/test_output_2.txt",
+            "size": 294,
+            "mtime_ns": 1793798747733495947
+          },
+          {
+            "name": "encoding/tests/test_output_3.txt",
+            "size": 2481,
+            "mtime_ns": 1793798747704171814
+          },
+          {
+            "name": "encoding/tests/test_output_4.txt",
+            "size": 574,
+            "mtime_ns": 1793798747976459930
+          },
+          {
+            "name": "encoding/tests/test_output_5.txt",
+            "size": 408,
+            "mtime_ns": 1793798748017283365
+          },
+          {
+            "name": "inference/README.md",
+            "size": 2029,
+            "mtime_ns": 1793798748006655981
+          },
+          {
+            "name": "inference/config.json",
+            "size": 1982,
+            "mtime_ns": 1793798748009085020,
+            "sha256": "2e84f45cf1dac8c7fcbb200e96667d4b913275690668ed496f24c7747207a809"
+          },
+          {
+            "name": "inference/convert.py",
+            "size": 9458,
+            "mtime_ns": 1793798748016266528
+          },
+          {
+            "name": "inference/engram.py",
+            "size": 8138,
+            "mtime_ns": 1793798748034920000
+          },
+          {
+            "name": "inference/examples/example.txt",
+            "size": 332,
+            "mtime_ns": 1793798748004710012
+          },
+          {
+            "name": "inference/examples/example_harmony.json",
+            "size": 2156,
+            "mtime_ns": 1793798748016552938,
+            "sha256": "44ae84a3cbd360b1b8d303ed4006756afb77e5d014c4abb7c61ff9b9a094f6ea"
+          },
+          {
+            "name": "inference/examples/images/carrots.jpeg",
+            "size": 212495,
+            "mtime_ns": 1793798748492899525
+          },
+          {
+            "name": "inference/examples/images/corn.jpeg",
+            "size": 56122,
+            "mtime_ns": 1793798748466897538
+          },
+          {
+            "name": "inference/generate.py",
+            "size": 8722,
+            "mtime_ns": 1793798748347026838
+          },
+          {
+            "name": "inference/image_processor.py",
+            "size": 7699,
+            "mtime_ns": 1793798748341537000
+          },
+          {
+            "name": "inference/kernel.py",
+            "size": 23790,
+            "mtime_ns": 1793798748385362949
+          },
+          {
+            "name": "inference/model.py",
+            "size": 61669,
+            "mtime_ns": 1793798748440612339
+          },
+          {
+            "name": "inference/requirements.txt",
+            "size": 98,
+            "mtime_ns": 1793798748378993279
+          },
+          {
+            "name": "inference/run.sh",
+            "size": 1759,
+            "mtime_ns": 1793798748393312253
+          },
+          {
+            "name": "inference/vision.py",
+            "size": 4457,
+            "mtime_ns": 1793798748664935000
+          },
+          {
+            "name": "model-00001-of-00048.safetensors",
+            "size": 970533624,
+            "mtime_ns": 1793798830570736426
+          },
+          {
+            "name": "model-00002-of-00048.safetensors",
+            "size": 1323858272,
+            "mtime_ns": 1793798819532159527
+          },
+          {
+            "name": "model-00003-of-00048.safetensors",
+            "size": 7389759032,
+            "mtime_ns": 1793799806314524538
+          },
+          {
+            "name": "model-00004-of-00048.safetensors",
+            "size": 7389759032,
+            "mtime_ns": 1793799092441532055
+          },
+          {
+            "name": "model-00005-of-00048.safetensors",
+            "size": 7405953784,
+            "mtime_ns": 1793799117493005989
+          },
+          {
+            "name": "model-00006-of-00048.safetensors",
+            "size": 7389759032,
+            "mtime_ns": 1793799361655116314
+          },
+          {
+            "name": "model-00007-of-00048.safetensors",
+            "size": 7389759032,
+            "mtime_ns": 1793799099441908925
+          },
+          {
+            "name": "model-00008-of-00048.safetensors",
+            "size": 7389759032,
+            "mtime_ns": 1793799117269070738
+          },
+          {
+            "name": "model-00009-of-00048.safetensors",
+            "size": 7389759032,
+            "mtime_ns": 1793799314338409578
+          },
+          {
+            "name": "model-00010-of-00048.safetensors",
+            "size": 7389759032,
+            "mtime_ns": 1793799392909398908
+          },
+          {
+            "name": "model-00011-of-00048.safetensors",
+            "size": 7405953784,
+            "mtime_ns": 1793799417927969598
+          },
+          {
+            "name": "model-00012-of-00048.safetensors",
+            "size": 7389759032,
+            "mtime_ns": 1793799453902975458
+          },
+          {
+            "name": "model-00013-of-00048.safetensors",
+            "size": 7389761368,
+            "mtime_ns": 1793799887390073275
+          },
+          {
+            "name": "model-00014-of-00048.safetensors",
+            "size": 7389761368,
+            "mtime_ns": 1793800648733865157
+          },
+          {
+            "name": "model-00015-of-00048.safetensors",
+            "size": 7389761368,
+            "mtime_ns": 1793800034194189400
+          },
+          {
+            "name": "model-00016-of-00048.safetensors",
+            "size": 7389761368,
+            "mtime_ns": 1793799851326158565
+          },
+          {
+            "name": "model-00017-of-00048.safetensors",
+            "size": 7405956128,
+            "mtime_ns": 1793801711442948104
+          },
+          {
+            "name": "model-00018-of-00048.safetensors",
+            "size": 7389761368,
+            "mtime_ns": 1793802436630078371
+          },
+          {
+            "name": "model-00019-of-00048.safetensors",
+            "size": 7389761368,
+            "mtime_ns": 1793799727710910613
+          },
+          {
+            "name": "model-00020-of-00048.safetensors",
+            "size": 7389761368,
+            "mtime_ns": 1793799959084625377
+          },
+          {
+            "name": "model-00021-of-00048.safetensors",
+            "size": 7389761368,
+            "mtime_ns": 1793800317345128751
+          },
+          {
+            "name": "model-00022-of-00048.safetensors",
+            "size": 7389761368,
+            "mtime_ns": 1793800442690309368
+          },
+          {
+            "name": "model-00023-of-00048.safetensors",
+            "size": 7400713088,
+            "mtime_ns": 1793800529369778435
+          },
+          {
+            "name": "model-00024-of-00048.safetensors",
+            "size": 7389761368,
+            "mtime_ns": 1793800325260974036
+          },
+          {
+            "name": "model-00025-of-00048.safetensors",
+            "size": 7389761368,
+            "mtime_ns": 1793800761325647401
+          },
+          {
+            "name": "model-00026-of-00048.safetensors",
+            "size": 7389761368,
+            "mtime_ns": 1793800941814209522
+          },
+          {
+            "name": "model-00027-of-00048.safetensors",
+            "size": 7395337384,
+            "mtime_ns": 1793800846504151964
+          },
+          {
+            "name": "model-00028-of-00048.safetensors",
+            "size": 7389761368,
+            "mtime_ns": 1793800967169044378
+          },
+          {
+            "name": "model-00029-of-00048.safetensors",
+            "size": 7389761368,
+            "mtime_ns": 1793801625694327739
+          },
+          {
+            "name": "model-00030-of-00048.safetensors",
+            "size": 7389761368,
+            "mtime_ns": 1793800940272311588
+          },
+          {
+            "name": "model-00031-of-00048.safetensors",
+            "size": 7395337384,
+            "mtime_ns": 1793801141939436639
+          },
+          {
+            "name": "model-00032-of-00048.safetensors",
+            "size": 7389761368,
+            "mtime_ns": 1793802300988926888
+          },
+          {
+            "name": "model-00033-of-00048.safetensors",
+            "size": 7389761368,
+            "mtime_ns": 1793801269169703784
+          },
+          {
+            "name": "model-00034-of-00048.safetensors",
+            "size": 7389761368,
+            "mtime_ns": 1793801268387681238
+          },
+          {
+            "name": "model-00035-of-00048.safetensors",
+            "size": 7395337384,
+            "mtime_ns": 1793801331020724038
+          },
+          {
+            "name": "model-00036-of-00048.safetensors",
+            "size": 7389761368,
+            "mtime_ns": 1793801470442489224
+          },
+          {
+            "name": "model-00037-of-00048.safetensors",
+            "size": 7389761368,
+            "mtime_ns": 1793801585123611073
+          },
+          {
+            "name": "model-00038-of-00048.safetensors",
+            "size": 7389761368,
+            "mtime_ns": 1793801580655244688
+          },
+          {
+            "name": "model-00039-of-00048.safetensors",
+            "size": 7395337384,
+            "mtime_ns": 1793801824842226139
+          },
+          {
+            "name": "model-00040-of-00048.safetensors",
+            "size": 7389761368,
+            "mtime_ns": 1793802031439228456
+          },
+          {
+            "name": "model-00041-of-00048.safetensors",
+            "size": 7389761368,
+            "mtime_ns": 1793801786717210035
+          },
+          {
+            "name": "model-00042-of-00048.safetensors",
+            "size": 7389761368,
+            "mtime_ns": 1793802037712280735
+          },
+          {
+            "name": "model-00043-of-00048.safetensors",
+            "size": 1323837624,
+            "mtime_ns": 1793801699213395957
+          },
+          {
+            "name": "model-00044-of-00048.safetensors",
+            "size": 2652728736,
+            "mtime_ns": 1793802632855191648
+          },
+          {
+            "name": "model-00045-of-00048.safetensors",
+            "size": 2573998176,
+            "mtime_ns": 1793801846034941270
+          },
+          {
+            "name": "model-00046-of-00048.safetensors",
+            "size": 2706402896,
+            "mtime_ns": 1793802142519867519
+          },
+          {
+            "name": "model-00047-of-00048.safetensors",
+            "size": 101535150936,
+            "mtime_ns": 1793804673822314347
+          },
+          {
+            "name": "model-00048-of-00048.safetensors",
+            "size": 101537926640,
+            "mtime_ns": 1793804720755082684
+          },
+          {
+            "name": "model.safetensors.index.json",
+            "size": 7470294,
+            "mtime_ns": 1793802043721152374,
+            "sha256": "74b0686a3d2891980d5e303251b075a3bccae2c2ff650747db2620a649b98fa8"
+          },
+          {
+            "name": "tokenizer.json",
+            "size": 6367257,
+            "mtime_ns": 1793802045082547794,
+            "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+          },
+          {
+            "name": "tokenizer_config.json",
+            "size": 801,
+            "mtime_ns": 1793802046262036294,
+            "sha256": "6ac8c8dc065ed118161d02dd532749ae3f52c243deac27872134fae2f50d8547"
+          }
+        ],
+        "fingerprint": "5d82ad0f6d268a07d547fce2aa04fbbe225ddb073519ffddb1ed57ee87053663"
+      },
+      "request_count": 17,
+      "overall": {},
+      "bins": [],
+      "sampling": {
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "max_new_tokens": 256,
+        "seed": 42,
+        "concurrency": 4,
+        "protocol": "native",
+        "warmup_requests": 2
+      },
+      "performance": {
+        "wall_seconds": 10.636621838901192,
+        "completion_tokens": 3235,
+        "output_tokens_per_second": 304.1379160598408,
+        "request_latency_p50_seconds": 2.187602302990854,
+        "request_latency_p95_seconds": 4.0539825251325965,
+        "timing_scope": "nonstreaming HTTP end-to-end; excludes warmup"
+      }
+    },
+    "dspark": {
+      "schema_version": 1,
+      "stage": "serving",
+      "complete": true,
+      "checkpoint": "/gpfs/shared-model-weight/models/deepseek-ai/DeepSeek-V4.1-Flash-1017",
+      "runtime": {
+        "version": "0.0.0.dev1+g38d9e4a3f",
+        "disable_radix_cache": true,
+        "json_model_override_args": "{}",
+        "model_path": "/gpfs/shared-model-weight/models/deepseek-ai/DeepSeek-V4.1-Flash-1017",
+        "speculative_algorithm": "DSPARK",
+        "speculative_draft_model_path": "/gpfs/shared-model-weight/models/deepseek-ai/DeepSeek-V4.1-Flash-1017",
+        "speculative_num_draft_tokens": 6,
+        "weight_version": "default"
+      },
+      "prompts_sha256": "d0a87c09575deaa96e7395a51ad9dae365f7c612bde81d8aca2db9d8068a4fda",
+      "checkpoint_identity": {
+        "format": "external-path-config-sha256-shard-stat-v1",
+        "path": "/gpfs/shared-model-weight/models/deepseek-ai/DeepSeek-V4.1-Flash-1017",
+        "files": [
+          {
+            "name": ".gitattributes",
+            "size": 2143,
+            "mtime_ns": 1793798747390931833
+          },
+          {
+            "name": "LICENSE",
+            "size": 1084,
+            "mtime_ns": 1793798747353981231
+          },
+          {
+            "name": "README.md",
+            "size": 5231,
+            "mtime_ns": 1793798747313730000
+          },
+          {
+            "name": "config.json",
+            "size": 3311,
+            "mtime_ns": 1793798747323810098,
+            "sha256": "8be45ce0476004a3f529fd896115a4a2e800a129ad2d3ec05b16050f52e21879"
+          },
+          {
+            "name": "configuration.json",
+            "size": 26,
+            "mtime_ns": 1793798747356952287,
+            "sha256": "563571360b3c5a4cf9b14b09732f686a8ed9da2d0dfcd1728d72140b4aeb1467"
+          },
+          {
+            "name": "encoding/README.md",
+            "size": 12164,
+            "mtime_ns": 1793798747334745212
+          },
+          {
+            "name": "encoding/__pycache__/encoding.cpython-310.pyc",
+            "size": 25581,
+            "mtime_ns": 1793896503472725000
+          },
+          {
+            "name": "encoding/encoding.py",
+            "size": 37962,
+            "mtime_ns": 1793798747397129201
+          },
+          {
+            "name": "encoding/test_encoding.py",
+            "size": 22449,
+            "mtime_ns": 1793798747404769072
+          },
+          {
+            "name": "encoding/tests/test_input_1.json",
+            "size": 2761,
+            "mtime_ns": 1793798747687222030,
+            "sha256": "6a5a86694e47169c8f0c9243a7e24cc5db05447be0d3d3a9891034e913c518de"
+          },
+          {
+            "name": "encoding/tests/test_input_2.json",
+            "size": 527,
+            "mtime_ns": 1793798747638990085,
+            "sha256": "fd985cda88e8640b8e2404d8e659f7006cad204eb41f73c9e6662b1f218c01aa"
+          },
+          {
+            "name": "encoding/tests/test_input_3.json",
+            "size": 2554,
+            "mtime_ns": 1793798747715598026,
+            "sha256": "4207613f15c79b95ad92074bdb8b2b81c5ce9cfdf15b7a67f58ded6bb3ec4fa5"
+          },
+          {
+            "name": "encoding/tests/test_input_4.json",
+            "size": 712,
+            "mtime_ns": 1793798747711304819,
+            "sha256": "4c3890a7bc042ec6396d98d024a39a73cdcffbe1d0253e852da0c35e65296f3e"
+          },
+          {
+            "name": "encoding/tests/test_input_5.json",
+            "size": 1143,
+            "mtime_ns": 1793798747696052473,
+            "sha256": "88289b0aac8d650aa55c4ffeb392818fff3a0ac83c2293ddfd90546804d5e5c4"
+          },
+          {
+            "name": "encoding/tests/test_output_1.txt",
+            "size": 2476,
+            "mtime_ns": 1793798747705659422
+          },
+          {
+            "name": "encoding/tests/test_output_2.txt",
+            "size": 294,
+            "mtime_ns": 1793798747733495947
+          },
+          {
+            "name": "encoding/tests/test_output_3.txt",
+            "size": 2481,
+            "mtime_ns": 1793798747704171814
+          },
+          {
+            "name": "encoding/tests/test_output_4.txt",
+            "size": 574,
+            "mtime_ns": 1793798747976459930
+          },
+          {
+            "name": "encoding/tests/test_output_5.txt",
+            "size": 408,
+            "mtime_ns": 1793798748017283365
+          },
+          {
+            "name": "inference/README.md",
+            "size": 2029,
+            "mtime_ns": 1793798748006655981
+          },
+          {
+            "name": "inference/config.json",
+            "size": 1982,
+            "mtime_ns": 1793798748009085020,
+            "sha256": "2e84f45cf1dac8c7fcbb200e96667d4b913275690668ed496f24c7747207a809"
+          },
+          {
+            "name": "inference/convert.py",
+            "size": 9458,
+            "mtime_ns": 1793798748016266528
+          },
+          {
+            "name": "inference/engram.py",
+            "size": 8138,
+            "mtime_ns": 1793798748034920000
+          },
+          {
+            "name": "inference/examples/example.txt",
+            "size": 332,
+            "mtime_ns": 1793798748004710012
+          },
+          {
+            "name": "inference/examples/example_harmony.json",
+            "size": 2156,
+            "mtime_ns": 1793798748016552938,
+            "sha256": "44ae84a3cbd360b1b8d303ed4006756afb77e5d014c4abb7c61ff9b9a094f6ea"
+          },
+          {
+            "name": "inference/examples/images/carrots.jpeg",
+            "size": 212495,
+            "mtime_ns": 1793798748492899525
+          },
+          {
+            "name": "inference/examples/images/corn.jpeg",
+            "size": 56122,
+            "mtime_ns": 1793798748466897538
+          },
+          {
+            "name": "inference/generate.py",
+            "size": 8722,
+            "mtime_ns": 1793798748347026838
+          },
+          {
+            "name": "inference/image_processor.py",
+            "size": 7699,
+            "mtime_ns": 1793798748341537000
+          },
+          {
+            "name": "inference/kernel.py",
+            "size": 23790,
+            "mtime_ns": 1793798748385362949
+          },
+          {
+            "name": "inference/model.py",
+            "size": 61669,
+            "mtime_ns": 1793798748440612339
+          },
+          {
+            "name": "inference/requirements.txt",
+            "size": 98,
+            "mtime_ns": 1793798748378993279
+          },
+          {
+            "name": "inference/run.sh",
+            "size": 1759,
+            "mtime_ns": 1793798748393312253
+          },
+          {
+            "name": "inference/vision.py",
+            "size": 4457,
+            "mtime_ns": 1793798748664935000
+          },
+          {
+            "name": "model-00001-of-00048.safetensors",
+            "size": 970533624,
+            "mtime_ns": 1793798830570736426
+          },
+          {
+            "name": "model-00002-of-00048.safetensors",
+            "size": 1323858272,
+            "mtime_ns": 1793798819532159527
+          },
+          {
+            "name": "model-00003-of-00048.safetensors",
+            "size": 7389759032,
+            "mtime_ns": 1793799806314524538
+          },
+          {
+            "name": "model-00004-of-00048.safetensors",
+            "size": 7389759032,
+            "mtime_ns": 1793799092441532055
+          },
+          {
+            "name": "model-00005-of-00048.safetensors",
+            "size": 7405953784,
+            "mtime_ns": 1793799117493005989
+          },
+          {
+            "name": "model-00006-of-00048.safetensors",
+            "size": 7389759032,
+            "mtime_ns": 1793799361655116314
+          },
+          {
+            "name": "model-00007-of-00048.safetensors",
+            "size": 7389759032,
+            "mtime_ns": 1793799099441908925
+          },
+          {
+            "name": "model-00008-of-00048.safetensors",
+            "size": 7389759032,
+            "mtime_ns": 1793799117269070738
+          },
+          {
+            "name": "model-00009-of-00048.safetensors",
+            "size": 7389759032,
+            "mtime_ns": 1793799314338409578
+          },
+          {
+            "name": "model-00010-of-00048.safetensors",
+            "size": 7389759032,
+            "mtime_ns": 1793799392909398908
+          },
+          {
+            "name": "model-00011-of-00048.safetensors",
+            "size": 7405953784,
+            "mtime_ns": 1793799417927969598
+          },
+          {
+            "name": "model-00012-of-00048.safetensors",
+            "size": 7389759032,
+            "mtime_ns": 1793799453902975458
+          },
+          {
+            "name": "model-00013-of-00048.safetensors",
+            "size": 7389761368,
+            "mtime_ns": 1793799887390073275
+          },
+          {
+            "name": "model-00014-of-00048.safetensors",
+            "size": 7389761368,
+            "mtime_ns": 1793800648733865157
+          },
+          {
+            "name": "model-00015-of-00048.safetensors",
+            "size": 7389761368,
+            "mtime_ns": 1793800034194189400
+          },
+          {
+            "name": "model-00016-of-00048.safetensors",
+            "size": 7389761368,
+            "mtime_ns": 1793799851326158565
+          },
+          {
+            "name": "model-00017-of-00048.safetensors",
+            "size": 7405956128,
+            "mtime_ns": 1793801711442948104
+          },
+          {
+            "name": "model-00018-of-00048.safetensors",
+            "size": 7389761368,
+            "mtime_ns": 1793802436630078371
+          },
+          {
+            "name": "model-00019-of-00048.safetensors",
+            "size": 7389761368,
+            "mtime_ns": 1793799727710910613
+          },
+          {
+            "name": "model-00020-of-00048.safetensors",
+            "size": 7389761368,
+            "mtime_ns": 1793799959084625377
+          },
+          {
+            "name": "model-00021-of-00048.safetensors",
+            "size": 7389761368,
+            "mtime_ns": 1793800317345128751
+          },
+          {
+            "name": "model-00022-of-00048.safetensors",
+            "size": 7389761368,
+            "mtime_ns": 1793800442690309368
+          },
+          {
+            "name": "model-00023-of-00048.safetensors",
+            "size": 7400713088,
+            "mtime_ns": 1793800529369778435
+          },
+          {
+            "name": "model-00024-of-00048.safetensors",
+            "size": 7389761368,
+            "mtime_ns": 1793800325260974036
+          },
+          {
+            "name": "model-00025-of-00048.safetensors",
+            "size": 7389761368,
+            "mtime_ns": 1793800761325647401
+          },
+          {
+            "name": "model-00026-of-00048.safetensors",
+            "size": 7389761368,
+            "mtime_ns": 1793800941814209522
+          },
+          {
+            "name": "model-00027-of-00048.safetensors",
+            "size": 7395337384,
+            "mtime_ns": 1793800846504151964
+          },
+          {
+            "name": "model-00028-of-00048.safetensors",
+            "size": 7389761368,
+            "mtime_ns": 1793800967169044378
+          },
+          {
+            "name": "model-00029-of-00048.safetensors",
+            "size": 7389761368,
+            "mtime_ns": 1793801625694327739
+          },
+          {
+            "name": "model-00030-of-00048.safetensors",
+            "size": 7389761368,
+            "mtime_ns": 1793800940272311588
+          },
+          {
+            "name": "model-00031-of-00048.safetensors",
+            "size": 7395337384,
+            "mtime_ns": 1793801141939436639
+          },
+          {
+            "name": "model-00032-of-00048.safetensors",
+            "size": 7389761368,
+            "mtime_ns": 1793802300988926888
+          },
+          {
+            "name": "model-00033-of-00048.safetensors",
+            "size": 7389761368,
+            "mtime_ns": 1793801269169703784
+          },
+          {
+            "name": "model-00034-of-00048.safetensors",
+            "size": 7389761368,
+            "mtime_ns": 1793801268387681238
+          },
+          {
+            "name": "model-00035-of-00048.safetensors",
+            "size": 7395337384,
+            "mtime_ns": 1793801331020724038
+          },
+          {
+            "name": "model-00036-of-00048.safetensors",
+            "size": 7389761368,
+            "mtime_ns": 1793801470442489224
+          },
+          {
+            "name": "model-00037-of-00048.safetensors",
+            "size": 7389761368,
+            "mtime_ns": 1793801585123611073
+          },
+          {
+            "name": "model-00038-of-00048.safetensors",
+            "size": 7389761368,
+            "mtime_ns": 1793801580655244688
+          },
+          {
+            "name": "model-00039-of-00048.safetensors",
+            "size": 7395337384,
+            "mtime_ns": 1793801824842226139
+          },
+          {
+            "name": "model-00040-of-00048.safetensors",
+            "size": 7389761368,
+            "mtime_ns": 1793802031439228456
+          },
+          {
+            "name": "model-00041-of-00048.safetensors",
+            "size": 7389761368,
+            "mtime_ns": 1793801786717210035
+          },
+          {
+            "name": "model-00042-of-00048.safetensors",
+            "size": 7389761368,
+            "mtime_ns": 1793802037712280735
+          },
+          {
+            "name": "model-00043-of-00048.safetensors",
+            "size": 1323837624,
+            "mtime_ns": 1793801699213395957
+          },
+          {
+            "name": "model-00044-of-00048.safetensors",
+            "size": 2652728736,
+            "mtime_ns": 1793802632855191648
+          },
+          {
+            "name": "model-00045-of-00048.safetensors",
+            "size": 2573998176,
+            "mtime_ns": 1793801846034941270
+          },
+          {
+            "name": "model-00046-of-00048.safetensors",
+            "size": 2706402896,
+            "mtime_ns": 1793802142519867519
+          },
+          {
+            "name": "model-00047-of-00048.safetensors",
+            "size": 101535150936,
+            "mtime_ns": 1793804673822314347
+          },
+          {
+            "name": "model-00048-of-00048.safetensors",
+            "size": 101537926640,
+            "mtime_ns": 1793804720755082684
+          },
+          {
+            "name": "model.safetensors.index.json",
+            "size": 7470294,
+            "mtime_ns": 1793802043721152374,
+            "sha256": "74b0686a3d2891980d5e303251b075a3bccae2c2ff650747db2620a649b98fa8"
+          },
+          {
+            "name": "tokenizer.json",
+            "size": 6367257,
+            "mtime_ns": 1793802045082547794,
+            "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+          },
+          {
+            "name": "tokenizer_config.json",
+            "size": 801,
+            "mtime_ns": 1793802046262036294,
+            "sha256": "6ac8c8dc065ed118161d02dd532749ae3f52c243deac27872134fae2f50d8547"
+          }
+        ],
+        "fingerprint": "5d82ad0f6d268a07d547fce2aa04fbbe225ddb073519ffddb1ed57ee87053663"
+      },
+      "request_count": 17,
+      "overall": {
+        "al": {
+          "value": 5.903284671532846,
+          "numerator": 3235.0,
+          "denominator": 548.0
+        }
+      },
+      "bins": [],
+      "sampling": {
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "max_new_tokens": 256,
+        "seed": 42,
+        "concurrency": 4,
+        "protocol": "native",
+        "warmup_requests": 2
+      },
+      "performance": {
+        "wall_seconds": 6.736033532302827,
+        "completion_tokens": 3235,
+        "output_tokens_per_second": 480.25295368356944,
+        "request_latency_p50_seconds": 0.872271565720439,
+        "request_latency_p95_seconds": 4.040143453981727,
+        "timing_scope": "nonstreaming HTTP end-to-end; excludes warmup"
+      },
+      "definition": "committed output tokens / verify cycles, including actual correction/bonus tokens"
+    }
+  },
+  "calibration_artifact": "/mnt/work/shom/training_runs/hybrid-v41-full-8225a6c-r3/full-model/nsp/runs/ca_56cb77679f434225908522be/attempts/0001/ngram-calibrator.json",
+  "budget_scope": "fixed 15 extra slots/request engineering gate; no AV throughput or calibration-quality claim"
+}

@@ -1,0 +1,141 @@
+{
+  "verified_at": "2026-11-14T07:15:47.168297+00:00",
+  "source_commit": "f94aba54c2b48958314081cd7803946ba21b589f",
+  "run_dir": "/mnt/work/shom/training_runs/hybrid-v41-lookahead-f94aba5-r8",
+  "managed_uuid": "90845054-e9e5-4972-980a-1e97370fc670",
+  "managed_terminal_reconciled_at": "2026-11-14T07:08:12.502475+00:00",
+  "jobs": {
+    "observer": {
+      "job_id": "j-1794638519-574633",
+      "phase": "Succeeded",
+      "replicas": [
+        {
+          "Name": "j-1794638519-574633-vx9nb",
+          "Namespace": "fdj-infra",
+          "JobName": "j-1794638519-574633",
+          "TaskType": "t0",
+          "ReplicaIndex": "0",
+          "Phase": "Succeeded",
+          "NodeName": "lg-cmc-cpu-0178.host.lg.shzhisuan.com",
+          "PodIP": "172.21.193.251",
+          "EndTime": "2026-11-14T07:08:04Z",
+          "CreationTime": "2026-11-14T06:41:59Z",
+          "Image": "registry.gate.yicloud.com.cn/fdj-infra/nexspec-sglang:v41-c6da252c6837-20261104@sha256:03a08910ead2720094402c9bc36fa896611a60e48b6ffb026f0ca6be3a9fd298",
+          "Command": [
+            "/kubebrain/worker-init",
+            "run",
+            "--enable-pid-monitor",
+            "--",
+            "python3",
+            "-c",
+            "\"\"\"Read shared DeNovo 8K-bin run progress without changing source or jobs.\"\"\"\nimport hashlib\nimport json\nfrom pathlib import Path\nimport sys\nimport time\n\n\nrun = Path(sys.argv[1])\npositions, seen, request_positions, request_counts, partial = {}, {}, {}, {}, {}\nfor tick in range(1960):\n    for path in sorted(run.glob(\"logs/replica-*.log\")):\n        offset = positions.get(str(path), 0)\n        size = path.stat().st_size\n        if size <= offset:\n            continue\n        with path.open(\"rb\") as source:\n            source.seek(offset)\n            raw = source.read().decode(errors=\"replace\")\n        positions[str(path)] = size\n        print(\"RUNTIME_PROGRESS\", str(path), raw[-16000:], flush=True)\n    for path in sorted(run.glob(\"**/server.log\")):\n        offset = positions.get(str(path), 0)\n        size = path.stat().st_size\n        if size <= offset:\n            continue\n        with path.open(\"rb\") as source:\n            source.seek(offset)\n            raw = source.read().decode(errors=\"replace\")\n        positions[str(path)] = size\n        lines, warmup = [], []\n        for line in raw.splitlines():\n            if any(marker in line for marker in (\"DeepGEMM warmup:\", \"[AutoTuner]: Tuning\", \"TensorRT-LLM][INFO]\")) and \\\n               not any(marker in line for marker in (\"ERROR\", \"Exception\", \"Traceback\", \"RuntimeError\")):\n                warmup.append(line)\n            else:\n                lines.append(line)\n        print(\"SERVER_LOG_FILE\", str(path), flush=True)\n        if warmup:\n            print(\"WARMUP_PROGRESS\", warmup[-1], flush=True)\n        if lines:\n            print(\"\\n\".join(lines)[-35000:], flush=True)\n    for pattern in (\"**/probe-trace-rank-*.jsonl\", \"**/decision-trace-rank-*.json\", \"**/decision-trace-rank-*.json\", \"**/decision-trace-rank-*.json\", \"**/decision-trace-rank-*.json\", \"**/decision-trace-rank-*.json\", \"**/attempts/*/worker.log\"):\n        for path in sorted(run.glob(pattern)):\n            offset = positions.get(str(path), 0)\n            size = path.stat().st_size\n            if size <= offset:\n                continue\n            with path.open('rb') as source:\n                source.seek(offset)\n                raw = source.read().decode(errors='replace')\n            positions[str(path)] = size\n            print('PROBE_TRACE', str(path), raw[-16000:], flush=True)\n    for path in sorted(run.glob(\"**/cells.jsonl\")):\n        raw = path.read_bytes()\n        complete_lines = raw.split(b\"\\n\")[:-1]\n        if request_counts.get(str(path), 0) != len(complete_lines):\n            rows = [json.loads(line) for line in complete_lines if line.strip()]\n            if rows:\n                last = rows[-1]\n                print(\"COST_PROGRESS\", json.dumps(dict(cells=len(rows), repeat=last[\"repeat\"],\n                    requested_m=last[\"requested_m\"], context_bin=last[\"ctx_bin_lower\"],\n                    median_step_ms=last[\"median_step_seconds\"]*1000)), flush=True)\n            request_counts[str(path)] = len(complete_lines)\n    for path in sorted(run.glob(\"**/nsp/runs/*/attempts/*/requests.jsonl\")):\n        key = str(path)\n        offset = request_positions.get(key, 0)\n        size = path.stat().st_size\n        if size <= offset:\n            continue\n        with path.open(\"rb\") as source:\n            source.seek(offset)\n            data = partial.get(key, b\"\") + source.read()\n        request_positions[key] = size\n        rows = data.split(b\"\\n\")\n        partial[key] = rows.pop()\n        complete = [json.loads(row) for row in rows if row.strip()]\n        request_counts[key] = request_counts.get(key, 0) + len(complete)\n        if complete:\n            print(\"REQUEST_PROGRESS\", key, json.dumps(dict(measured_receipts=request_counts[key],\n                last_sample_id=complete[-1].get(\"sample_id\"))), flush=True)\n    for pattern in (\"config.yaml\", \"**/readiness.json\", \"**/server-info.json\", \"**/summary.json\", \"**/*vs*.json\",\n                    \"**/*preflight*.json\", \"**/long-commits.json\", \"**/cycle-summary.json\", \"**/fit.json\", \"**/actual-av-validation.json\", \"**/native-load-check.json\", \"**/nsp/runs/*/run.json\",\n                    \"**/nsp/runs/*/attempts/*/status.json\", \"logs/runtime-finished-replica-0.json\"):\n        for path in sorted(run.glob(pattern)):\n            raw = path.read_bytes()\n            fingerprint = hashlib.sha256(raw).hexdigest()\n            if seen.get(str(path)) == fingerprint:\n                continue\n            seen[str(path)] = fingerprint\n            receipt = json.loads(raw)\n            if path.name == \"server-info.json\":\n                print(\"SERVER_READY\", str(path), flush=True)\n            elif path.name == \"status.json\":\n                print(\"NSP_STATUS\", str(path), json.dumps({k: receipt.get(k) for k in\n                    (\"state\", \"started_at\", \"finished_at\", \"exit_code\", \"error\")}), flush=True)\n            elif path.name == \"config.yaml\":\n                print(\"CONFIG_VALID\", json.dumps(dict(sha256=fingerprint, config=receipt)), flush=True)\n            else:\n                print(\"ARTIFACT_STATUS\", str(path), raw.decode()[:12000], flush=True)\n    if Path(sys.argv[2], \"control/controller-finished.json\").is_file():\n        print(\"OBSERVER_FINISHED\", flush=True)\n        break\n    manifest = json.loads((run / \"run.json\").read_text()) if (run / \"run.json\").is_file() else {}\n    if manifest.get(\"yicloud\", {}).get(\"terminal_reconciled_at\") or (run / \"logs/runtime-finished-replica-0.json\").is_file():\n        print(\"OBSERVER_FINISHED\", flush=True)\n        break\n    time.sleep(15)\nelse:\n    raise TimeoutError(\"bounded 8K-bin observer expired\")\n",
+            "/mnt/work/shom/training_runs/hybrid-v41-lookahead-f94aba5-r8",
+            "/mnt/work/shom/hybrid-spark-native-v41-lookahead-nonblocking-20261114-r8"
+          ],
+          "CPU": "4",
+          "Memory": "16Gi",
+          "GPU": "0",
+          "CustomResources": {
+            "mellanox.com/mlnx_rdma": "0",
+            "rdma/mlnx_shared": "0"
+          },
+          "Internet": true,
+          "RegionId": "cn-shanghai",
+          "ZoneId": "cn-shanghai-a"
+        }
+      ]
+    },
+    "control": {
+      "job_id": "j-1794638520-591757",
+      "phase": "Succeeded",
+      "replicas": [
+        {
+          "Name": "j-1794638520-591757-6qlpn",
+          "Namespace": "fdj-infra",
+          "JobName": "j-1794638520-591757",
+          "TaskType": "t0",
+          "ReplicaIndex": "0",
+          "Phase": "Succeeded",
+          "NodeName": "lg-cmc-cpu-0230.host.lg.shzhisuan.com",
+          "PodIP": "172.21.135.233",
+          "EndTime": "2026-11-14T07:09:26Z",
+          "CreationTime": "2026-11-14T06:42:00Z",
+          "Image": "registry.gate.yicloud.com.cn/fdj-infra/nexspec-sglang:v41-c6da252c6837-20261104@sha256:03a08910ead2720094402c9bc36fa896611a60e48b6ffb026f0ca6be3a9fd298",
+          "Command": [
+            "/kubebrain/worker-init",
+            "run",
+            "--enable-pid-monitor",
+            "--",
+            "python3",
+            "-c",
+            "\"\"\"Transport frozen DeNovo prefixes and pinned source, then manage one GPU run.\"\"\"\nimport base64\nimport zlib\nimport hashlib\nimport io\nimport json\nimport os\nfrom pathlib import Path\nimport subprocess\nimport sys\nimport tarfile\nimport time\n\n\ninputs = json.loads(zlib.decompress(base64.b64decode(sys.argv[1])))\nroot = Path(inputs[\"control_root\"])\nroot.mkdir(exist_ok=False)\ncontrol = root / \"control\"\ncontrol.mkdir()\nsource = root / \"source\"\nskill = root / \"yicloud-skill\"\nrun = Path(inputs[\"run_dir\"])\nenv = {key: value for key, value in os.environ.items()\n       if key.lower() not in {\"http_proxy\", \"https_proxy\", \"all_proxy\"}}\nfor name, path in ((\"YICLOUD_PUBLIC_KEY\", \"/.auth/accesskey_id\"),\n                   (\"YICLOUD_SECRET_KEY\", \"/.auth/accesskey_secret\")):\n    if not env.get(name):\n        env[name] = Path(path).read_text().strip()\n\n\ndef call(argv, label, call_env=None):\n    print(\"CONTROL_COMMAND\", json.dumps(argv), flush=True)\n    result = subprocess.run(argv, env=call_env or env, capture_output=True, text=True)\n    (control / (label + \".stdout\")).write_text(result.stdout)\n    (control / (label + \".stderr\")).write_text(result.stderr)\n    print(result.stdout, flush=True)\n    print(result.stderr, file=sys.stderr, flush=True)\n    if result.returncode:\n        raise RuntimeError(label + \" exited \" + str(result.returncode))\n    return result.stdout\n\n\ndef unpack_bundle(label):\n    if label + \"_bundle_parts\" in inputs:\n        fragments = []\n        for part in inputs[label + \"_bundle_parts\"]:\n            content = Path(part[\"path\"]).read_bytes()\n            if len(content) != part[\"bytes\"] or hashlib.sha256(content).hexdigest() != part[\"sha256\"]:\n                raise RuntimeError(label + \" source transport part differs\")\n            fragments.append(content)\n        raw = b\"\".join(fragments)\n    else:\n        raw = base64.b64decode(inputs[label + \"_bundle\"])\n    expected = inputs[label + \"_bundle_sha256\"]\n    if hashlib.sha256(raw).hexdigest() != expected:\n        raise RuntimeError(label + \" bundle hash differs\")\n    path = control / (label + \".bundle\")\n    path.write_bytes(raw)\n    return path\n\n\ndef collect():\n    files = {}\n    for directory, prefix in ((control, \"control\"), (run, \"run\")):\n        if not directory.is_dir():\n            continue\n        for path in sorted(directory.rglob(\"*\")):\n            if not path.is_file() or path.is_symlink():\n                continue\n            if path.suffix not in {\".json\", \".jsonl\", \".yaml\", \".log\", \".stdout\", \".stderr\", \".txt\", \".gz\"}:\n                continue\n            if any(part in {\"source\", \".git\", \"__pycache__\", \"cache\"} or part.startswith(\"runtime-\") for part in path.relative_to(directory).parts[:-1]):\n                continue\n            if path.stat().st_size > 128 * 1024 * 1024:\n                raise RuntimeError(\"receipt exceeds transfer bound: \" + str(path))\n            if path.name == \"prompts.jsonl\":\n                continue  # Duplicate frozen prompt copies remain on GPFS.\n            files[prefix + \"/\" + str(path.relative_to(directory))] = path\n    receipt_bytes = sum(path.stat().st_size for path in files.values())\n    if receipt_bytes > 2 * 1024 ** 3:\n        raise RuntimeError(\"receipt total exceeds 2 GiB transfer bound\")\n    index = control / \"artifact-index.json\"\n    index.write_text(json.dumps(dict(files={name: dict(bytes=path.stat().st_size,\n        sha256=hashlib.sha256(path.read_bytes()).hexdigest()) for name, path in files.items()}), indent=2) + \"\\n\")\n    files[\"control/artifact-index.json\"] = index\n    archive = io.BytesIO()\n    with tarfile.open(fileobj=archive, mode=\"w:gz\", compresslevel=6) as bundle:\n        for name, path in files.items():\n            bundle.add(path, arcname=name, recursive=False)\n    raw = archive.getvalue()\n    (root / \"receipt-transport.tar.gz\").write_bytes(raw)\n    print(\"DENOVO_CTX8K_RECEIPTS_METADATA\", json.dumps(dict(files=len(files), bytes=sum(p.stat().st_size for p in files.values()),\n        archive_bytes=len(raw), sha256=hashlib.sha256(raw).hexdigest())), flush=True)\n    encoded = base64.b64encode(raw).decode()\n    print(\"DENOVO_CTX8K_RECEIPTS_BEGIN\", flush=True)\n    chunks = [encoded[offset:offset + 1000] for offset in range(0, len(encoded), 1000)]\n    for index, chunk in enumerate(chunks):\n        print(\"DENOVO_CTX8K_RECEIPT_CHUNK\", index, len(chunks), chunk, flush=True)\n        time.sleep(0.002)\n    print(\"DENOVO_CTX8K_RECEIPTS_END\", flush=True)\n\n\ndef reconcile_managed(cli):\n    # Only API observations and the same manifest are retried; never submit again.\n    transient = (\"timed out\", \"TimeoutError\", \"urlopen error\", \"Connection reset\", \"Temporary failure\")\n    for attempt in range(1, 7):\n        try:\n            call([\"python3\", cli, \"reconcile\", str(run), \"--direct\", \"--watch\", \"--poll-interval\", \"20\", \"--execute\"],\n                 \"reconciliation\" if attempt == 1 else \"reconciliation-resumed-\" + str(attempt))\n            return\n        except RuntimeError:\n            label = \"reconciliation\" if attempt == 1 else \"reconciliation-resumed-\" + str(attempt)\n            stderr = (control / (label + \".stderr\")).read_text()\n            if not any(marker in stderr for marker in transient) or attempt == 6:\n                raise\n            manifest = json.loads((run / \"run.json\").read_text())\n            print(\"RECONCILIATION_TRANSPORT_RETRY\", json.dumps(dict(attempt=attempt,\n                uuid=manifest[\"uuid\"], job_id=manifest[\"yicloud\"].get(\"job_id\"))), flush=True)\n            time.sleep(20)\n\n\ntry:\n    prior = json.loads(Path(inputs[\"prior_run\"], \"run.json\").read_text())\n    if prior[\"uuid\"] != inputs[\"prior_uuid\"] or prior[\"yicloud\"].get(\"terminal_phase\") != inputs[\"prior_terminal_phase\"]:\n        raise RuntimeError(\"prior identity/terminal state differs\")\n    print(\"PREVIOUS_RUN_RELEASED\", prior[\"uuid\"], prior[\"yicloud\"][\"terminal_reconciled_at\"], flush=True)\n    source_bundle = unpack_bundle(\"source\")\n    call([\"git\", \"clone\", \"--no-hardlinks\", \"--no-checkout\", inputs[\"source_base\"], str(source)], \"source-clone\")\n    call([\"git\", \"-C\", str(source), \"fetch\", str(source_bundle), inputs[\"source_ref\"]], \"source-fetch\")\n    call([\"git\", \"-C\", str(source), \"checkout\", \"--detach\", inputs[\"source_commit\"]], \"source-checkout\")\n    dirty = subprocess.check_output([\"git\", \"-C\", str(source), \"status\", \"--porcelain=v1\", \"--untracked-files=all\"], text=True)\n    if dirty.strip():\n        raise RuntimeError(\"Optimization snapshot is dirty\")\n    print(\"SOURCE_RECEIPT\", json.dumps(dict(source=str(source), commit=inputs[\"source_commit\"], clean=True,\n        bundle_sha256=inputs[\"source_bundle_sha256\"])), flush=True)\n    skill = Path(inputs['skill_base'])\n    skill_head = subprocess.check_output(['git','-C',str(skill),'rev-parse','HEAD'],text=True).strip()\n    if skill_head != inputs['skill_commit']:\n        raise RuntimeError('verified skill commit differs')\n    print('LOCAL_VERIFIED_SKILL', skill_head, flush=True)\n    (control / \"gpu-payload.json\").write_text(json.dumps(inputs[\"gpu_payload\"], indent=2) + \"\\n\")\n    (control / \"gpu-command.json\").write_text(json.dumps(inputs[\"gpu_command\"], indent=2) + \"\\n\")\n    work_env = dict(env, PYTHONDONTWRITEBYTECODE=\"1\", PYTHONUNBUFFERED=\"1\", HF_HUB_OFFLINE=\"1\", TRANSFORMERS_OFFLINE=\"1\")\n    work_env.update(inputs[\"preflight_environment\"])\n    call([\"python3\", str(source / \"tests/test_runtime/test_hybrid_runtime.py\")], \"cpu-contract-tests\", call_env=work_env)\n    for command in (['--help'], ['train', '--help'], ['eval', '--help']):\n        call(['python3', '-m', 'specforge.nsp.cli', *command], 'nsp-'+'-'.join(command).replace('-', ''), call_env=work_env)\n    patch_check = \"import runpy;from pathlib import Path;m=runpy.run_path(\" + repr(str(source / 'acceptance/hybrid-spark-v41-review-20261113/calibrated-throughput/run_benchmark.py')) + \");p=Path(\" + repr(str(control / 'native-preflight')) + \");p.mkdir();m['private_runtime'](p)\"\n    call(['python3', '-c', patch_check], 'native-patch-preflight', call_env=work_env)\n    cli = str(skill / \"scripts/training_run.py\")\n    call([\"python3\", cli, \"prepare\", \"--workload-kind\", \"training\", \"--repo\", str(source),\n          \"--source-ref\", inputs[\"source_commit\"], \"--runs-root\", str(run.parent), \"--run-name\", run.name,\n          \"--payload-file\", str(control / \"gpu-payload.json\"), \"--command-file\", str(control / \"gpu-command.json\"),\n          \"--label\", \"hybrid-v41-lookahead\", \"--retry-of\", inputs[\"prior_uuid\"]], \"prepare\")\n    plan = json.loads(call([\"python3\", cli, \"submit\", \"--run\", str(run), \"--direct\"], \"gpu-reviewed-plan\"))\n    payload = plan[\"body\"]\n    spec = payload[\"TaskSpecs\"][\"t0\"]\n    if payload[\"QuotaGroup\"] != \"nex_bp\" or payload[\"Priority\"] != \"9\" or \\\n       any(spec[key] != expected for key, expected in ((\"Replicas\", 1), (\"GPU\", \"8\"), (\"CPU\", \"64\"), (\"Memory\", \"640Gi\"))):\n        raise RuntimeError(\"Optimization allocation differs from reviewed topology\")\n    if spec.get(\"NegativeTags\") or any(\"hostname\" in tag for tag in spec.get(\"PositiveTags\", [])):\n        raise RuntimeError(\"unexpected node restriction\")\n    call([\"python3\", cli, \"submit\", \"--run\", str(run), \"--direct\", \"--execute\"], \"submission\")\n    reconcile_managed(cli)\nfinally:\n    (control / \"controller-finished.json\").write_text(json.dumps({\"finished\": True}))\n    collect()\n",
+            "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"
+          ],
+          "CPU": "8",
+          "Memory": "32Gi",
+          "GPU": "0",
+          "CustomResources": {
+            "mellanox.com/mlnx_rdma": "0",
+            "rdma/mlnx_shared": "0"
+          },
+          "Internet": true,
+          "RegionId": "cn-shanghai",
+          "ZoneId": "cn-shanghai-a"
+        }
+      ]
+    },
+    "gpu": {
+      "job_id": "j-1794638562-181944",
+      "phase": "Failed",
+      "replicas": [
+        {
+          "Name": "j-1794638562-181944-cfcd2",
+          "Namespace": "fdj-infra",
+          "JobName": "j-1794638562-181944",
+          "TaskType": "t0",
+          "ReplicaIndex": "0",
+          "Phase": "Failed",
+          "NodeName": "lg-cmc-gpu-1154.host.lg.shzhisuan.com",
+          "PodIP": "10.100.4.180",
+          "EndTime": "2026-11-14T07:07:28Z",
+          "CreationTime": "2026-11-14T06:42:42Z",
+          "Image": "registry.gate.yicloud.com.cn/fdj-infra/nexspec-sglang:v41-c6da252c6837-20261104@sha256:03a08910ead2720094402c9bc36fa896611a60e48b6ffb026f0ca6be3a9fd298",
+          "Command": [
+            "/kubebrain/worker-init",
+            "run",
+            "--enable-pid-monitor",
+            "--metrics-addr=",
+            "--",
+            "env",
+            "RUN_UUID=90845054-e9e5-4972-980a-1e97370fc670",
+            "RUN_DIR=/mnt/work/shom/training_runs/hybrid-v41-lookahead-f94aba5-r8",
+            "WORKSPACE=/mnt/work/shom/hybrid-spark-native-v41-lookahead-nonblocking-20261114-r8/source",
+            "MEGATRON_BRIDGE_RUN_CONFIG_PATH=/mnt/work/shom/training_runs/hybrid-v41-lookahead-f94aba5-r8/config.yaml",
+            "TENSORBOARD_DIR=/mnt/work/shom/training_runs/hybrid-v41-lookahead-f94aba5-r8/tensorboard",
+            "tensorboard_folder=/mnt/work/shom/training_runs/hybrid-v41-lookahead-f94aba5-r8/tensorboard",
+            "CHECKPOINT_DIR=/mnt/work/shom/training_runs/hybrid-v41-lookahead-f94aba5-r8/checkpoints",
+            "PROFILE_DIR=/mnt/work/shom/training_runs/hybrid-v41-lookahead-f94aba5-r8/torch_profile",
+            "PYTHONPYCACHEPREFIX=/tmp/yicloud-training-runs/90845054-e9e5-4972-980a-1e97370fc670/pycache",
+            "bash",
+            "/mnt/work/shom/training_runs/hybrid-v41-lookahead-f94aba5-r8/launch.sh"
+          ],
+          "CPU": "64",
+          "Memory": "640Gi",
+          "GPU": "8",
+          "CustomResources": {
+            "mellanox.com/mlnx_rdma": "0",
+            "rdma/mlnx_shared": "0"
+          },
+          "Internet": false,
+          "RegionId": "cn-shanghai",
+          "ZoneId": "cn-shanghai-a"
+        }
+      ]
+    }
+  },
+  "all_terminal": true,
+  "measurement_state": "one-new-pass-completed-post-pass-analyzer-failed",
+  "formal_requests_completed": 121,
+  "output_tokens": 51219,
+  "archive_files_verified": 275
+}

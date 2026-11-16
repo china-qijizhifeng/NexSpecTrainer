@@ -1,0 +1,33 @@
+{
+  "verified_at": "2026-11-14T01:19:38.753016+00:00",
+  "source_commit": "7327b3ebde1d7b384889061538fd5d497b53c4a8",
+  "managed_uuid": "98a2da44-a69f-4988-b181-e5272a66ef9c",
+  "run_dir": "/mnt/work/shom/training_runs/hybrid-v41-av-fused-perf-7327b3e-r1",
+  "jobs": {
+    "observer": {
+      "job_id": "j-1794609218-557322",
+      "phase": "Succeeded",
+      "replica_phases": [
+        "Succeeded"
+      ]
+    },
+    "control": {
+      "job_id": "j-1794609219-487222",
+      "phase": "Succeeded",
+      "replica_phases": [
+        "Succeeded"
+      ]
+    },
+    "gpu": {
+      "job_id": "j-1794609238-717549",
+      "phase": "Succeeded",
+      "replica_phases": [
+        "Succeeded"
+      ]
+    }
+  },
+  "all_terminal": true,
+  "managed_terminal_reconciled_at": "2026-11-13T23:12:55.252920+00:00",
+  "measurement_state": "completed",
+  "archive_files_verified": 412
+}

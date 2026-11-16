@@ -1,0 +1,42 @@
+{
+  "nsp_statuses": {
+    "count": 42,
+    "states": {
+      "succeeded": 42
+    }
+  },
+  "event_records": {
+    "rank0_cycles": 432,
+    "ranks": 8,
+    "bins": 9,
+    "variants": 3
+  },
+  "actual_widths": {
+    "fixed16": {
+      "16": 144
+    },
+    "candidate8": {
+      "8": 144
+    },
+    "compact": {
+      "6": 129,
+      "16": 15
+    }
+  },
+  "trace_cycles": {
+    "fixed16/trace-bin-08/rank-0.trace.json.gz": {
+      "cycles": 12,
+      "retained": 9
+    },
+    "candidate8/trace-bin-08/rank-0.trace.json.gz": {
+      "cycles": 12,
+      "retained": 9
+    },
+    "compact/trace-bin-08/rank-0.trace.json.gz": {
+      "cycles": 12,
+      "retained": 9
+    }
+  },
+  "report_links": 11,
+  "resource_attempts_all_terminal": 3
+}

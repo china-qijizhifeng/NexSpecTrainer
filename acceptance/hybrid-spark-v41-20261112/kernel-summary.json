@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "passed": true,
+  "run_uuid": "1aeaa3c1-a709-4045-b45f-9e65662e3a2f",
+  "job_id": "j-1794475750-48378",
+  "source_commit": "3c6626db72e6688943457a38043de4102f73a747",
+  "terminal_phase": "Succeeded",
+  "terminal_reconciled_at": "2026-11-12T09:33:13.838922+00:00",
+  "scan_cases": 135,
+  "prefix_dtypes": [
+    "int32",
+    "int64"
+  ],
+  "graph_replays": 12,
+  "selection_cases": 54,
+  "history_write_replays": 4,
+  "native_accept_cases": 516,
+  "native_ring_cases": 51,
+  "native_ring_sizes": [
+    128,
+    1024
+  ],
+  "horizon": {
+    "model_horizon": 5,
+    "verify_capacity": 16,
+    "model_config_only": true,
+    "weights_loaded": false
+  },
+  "scope": "real module kernels; synthetic target logits; no full-model correctness claim"
+}

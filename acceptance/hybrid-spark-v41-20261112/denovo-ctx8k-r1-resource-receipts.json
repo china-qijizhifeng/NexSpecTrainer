@@ -1,0 +1,153 @@
+{
+  "schema_version": 1,
+  "uuid": "dd123141-399a-4d23-a83d-b3f2e6d771d5",
+  "source_commit": "0ec794c0a506db753015a5eb2573232c59da463d",
+  "run_dir": "/mnt/work/shom/training_runs/hybrid-v41-denovo-ctx8k-0ec794c-r1",
+  "managed_reconciliation": {
+    "terminal_phase": "Failed",
+    "terminal_reconciled_at": "2026-11-12T18:17:03.096215+00:00",
+    "final_receipt": {
+      "job_id": "j-1794504694-400635",
+      "job_phase": "Failed",
+      "job_terminal": true,
+      "expected_replicas": 1,
+      "observed_replica_indexes": [
+        "0"
+      ],
+      "replica_phases": [
+        "Failed"
+      ],
+      "replicas_terminal": true,
+      "replicas_absent_after_stop": false,
+      "terminal": true,
+      "run": "/mnt/work/shom/training_runs/hybrid-v41-denovo-ctx8k-0ec794c-r1",
+      "execute": true,
+      "cleanup": {
+        "run": "/mnt/work/shom/training_runs/hybrid-v41-denovo-ctx8k-0ec794c-r1",
+        "workspace": "/mnt/work/shom/hybrid-spark-native-v41-20261113-denovo-ctx8k-r1/source",
+        "workspace_lifecycle": "source-worktree",
+        "exists": true,
+        "cleanup_required": false,
+        "execute": true,
+        "removed": false,
+        "preserved": true
+      }
+    },
+    "manifest": "denovo-ctx8k-r1-artifacts/run/run.json",
+    "stream": "denovo-ctx8k-r1-artifacts/control/reconciliation.stdout"
+  },
+  "resources": [
+    {
+      "kind": "control",
+      "job_id": "j-1794504682-22350",
+      "parent_phase": "Succeeded",
+      "active_replicas": 0,
+      "replicas": [
+        {
+          "Name": "j-1794504682-22350-kn8mv",
+          "ReplicaIndex": "0",
+          "Phase": "Succeeded",
+          "NodeName": "lg-cmc-cpu-0220.host.lg.shzhisuan.com",
+          "EndTime": "2026-11-12T18:17:20Z"
+        }
+      ],
+      "GetJob_receipt": "denovo-ctx8k-r1-control-final-GetJob.json",
+      "ListJobReplicas_receipt": "denovo-ctx8k-r1-control-final-ListJobReplicas.json"
+    },
+    {
+      "kind": "gpu",
+      "job_id": "j-1794504694-400635",
+      "parent_phase": "Failed",
+      "active_replicas": 0,
+      "replicas": [
+        {
+          "Name": "j-1794504694-400635-cfcd2",
+          "ReplicaIndex": "0",
+          "Phase": "Failed",
+          "NodeName": "lg-cmc-gpu-0332.host.lg.shzhisuan.com",
+          "EndTime": "2026-11-12T18:16:47Z"
+        }
+      ],
+      "GetJob_receipt": "denovo-ctx8k-r1-gpu-final-GetJob.json",
+      "ListJobReplicas_receipt": "denovo-ctx8k-r1-gpu-final-ListJobReplicas.json"
+    },
+    {
+      "kind": "observer",
+      "job_id": "j-1794504767-922937",
+      "parent_phase": "Succeeded",
+      "active_replicas": 0,
+      "replicas": [
+        {
+          "Name": "j-1794504767-922937-vflxq",
+          "ReplicaIndex": "0",
+          "Phase": "Succeeded",
+          "NodeName": "lg-cmc-cpu-0157.host.lg.shzhisuan.com",
+          "EndTime": "2026-11-12T18:16:51Z"
+        }
+      ],
+      "GetJob_receipt": "denovo-ctx8k-r1-observer-final-GetJob.json",
+      "ListJobReplicas_receipt": "denovo-ctx8k-r1-observer-final-ListJobReplicas.json"
+    }
+  ],
+  "active_jobs": 0,
+  "active_replicas": 0,
+  "active_gpus": 0,
+  "scope": "Exact ctx8k r1 JobIds only; unrelated jobs untouched",
+  "data_source_transfer_resources": {
+    "total_jobs": 48,
+    "succeeded_jobs": 48,
+    "active_jobs": 0,
+    "verified_content_parts": 48,
+    "detail": "denovo-ctx8k-r1-transfers-verified.json"
+  },
+  "receipts": {
+    "files": 401,
+    "bytes": 264837674,
+    "archive_bytes": 55690391,
+    "sha256": "6049fe3aeb4966a9ae90bdbe8319b13dc730d6d5da7b0021a850fbaf1d8076e7",
+    "archive_file": "denovo-ctx8k-r1-receipts.tar.gz",
+    "artifact_root": "denovo-ctx8k-r1-artifacts",
+    "per_file_sha256_verified": 400,
+    "file_index": "denovo-ctx8k-r1-artifacts/control/artifact-index.json"
+  },
+  "pinned_receipts": {
+    "source": {
+      "source": "/mnt/work/shom/hybrid-spark-native-v41-20261113-denovo-ctx8k-r1/source",
+      "commit": "0ec794c0a506db753015a5eb2573232c59da463d",
+      "clean": true,
+      "bundle_sha256": "5a5bdf6589bc64d3b7f751e0b2a3d5b40739d3816090953967a07bd775b20589"
+    },
+    "skill": {
+      "commit": "1ba7959d6a2b839205781ef9c99255df220e2cf2",
+      "branch": "main",
+      "clean": true,
+      "local_upstream_sync": {
+        "commit": "1ba7959d6a2b839205781ef9c99255df220e2cf2",
+        "branch": "main",
+        "clean": true,
+        "fetched_remote": true
+      }
+    },
+    "inputs": {
+      "directory": "/mnt/work/shom/hybrid-spark-native-v41-20261113-denovo-ctx8k-r1/control/frozen-inputs",
+      "files": {
+        "measured-prompts.jsonl": {
+          "bytes": 24061017,
+          "sha256": "7025eadee5d29e9de4739d87d334038e63467e5e28c8859d1e52beefe823a161"
+        },
+        "inputs.json": {
+          "bytes": 1022819,
+          "sha256": "9fcf2ef16163eba1b9c0c9aa1e644cfdfa5b996757861fb437e4aea6851bf8c8"
+        }
+      },
+      "archive_sha256": "b190cc909abb2b749d85fec688c84160bfe6993d234d706811c2e689caa24ce0"
+    }
+  },
+  "source_receipt_paths": {
+    "manifest": "denovo-ctx8k-r1-artifacts/run/run.json",
+    "controller_log": "denovo-ctx8k-r1-control-combined.log",
+    "source_bundle_verification": "denovo-ctx8k-r1-source-delta-verification.txt",
+    "cpu_preflight": "denovo-ctx8k-r1-artifacts/control/cpu-preflight.stdout",
+    "gpu_inventory": "denovo-ctx8k-r1-artifacts/run/gpu-inventory.json"
+  }
+}

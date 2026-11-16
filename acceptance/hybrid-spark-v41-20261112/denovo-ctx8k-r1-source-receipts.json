@@ -1,0 +1,33 @@
+{
+  "source": {
+    "source": "/mnt/work/shom/hybrid-spark-native-v41-20261113-denovo-ctx8k-r1/source",
+    "commit": "0ec794c0a506db753015a5eb2573232c59da463d",
+    "clean": true,
+    "bundle_sha256": "5a5bdf6589bc64d3b7f751e0b2a3d5b40739d3816090953967a07bd775b20589"
+  },
+  "skill": {
+    "commit": "1ba7959d6a2b839205781ef9c99255df220e2cf2",
+    "branch": "main",
+    "clean": true,
+    "local_upstream_sync": {
+      "commit": "1ba7959d6a2b839205781ef9c99255df220e2cf2",
+      "branch": "main",
+      "clean": true,
+      "fetched_remote": true
+    }
+  },
+  "inputs": {
+    "directory": "/mnt/work/shom/hybrid-spark-native-v41-20261113-denovo-ctx8k-r1/control/frozen-inputs",
+    "files": {
+      "measured-prompts.jsonl": {
+        "bytes": 24061017,
+        "sha256": "7025eadee5d29e9de4739d87d334038e63467e5e28c8859d1e52beefe823a161"
+      },
+      "inputs.json": {
+        "bytes": 1022819,
+        "sha256": "9fcf2ef16163eba1b9c0c9aa1e644cfdfa5b996757861fb437e4aea6851bf8c8"
+      }
+    },
+    "archive_sha256": "b190cc909abb2b749d85fec688c84160bfe6993d234d706811c2e689caa24ce0"
+  }
+}

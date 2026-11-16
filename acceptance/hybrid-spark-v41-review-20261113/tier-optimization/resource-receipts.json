@@ -1,0 +1,40 @@
+{
+  "verified_at": "2026-11-14T01:19:37.910553+00:00",
+  "source_commit": "9791b7dfbe5944119ba163ff850b23df9b6fc140",
+  "managed_uuid": "bc5d6cdf-834f-43de-9007-9507d6dcf089",
+  "run_dir": "/mnt/work/shom/training_runs/hybrid-v41-av-tier-9791b7d-r1",
+  "jobs": {
+    "observer": {
+      "job_id": "j-1794605906-30189",
+      "phase": "Failed",
+      "replica_phases": [
+        "Failed"
+      ]
+    },
+    "control": {
+      "job_id": "j-1794605907-95181",
+      "phase": "Succeeded",
+      "replica_phases": [
+        "Succeeded"
+      ]
+    },
+    "gpu": {
+      "job_id": "j-1794605924-140148",
+      "phase": "Succeeded",
+      "replica_phases": [
+        "Succeeded"
+      ]
+    },
+    "observer-r2": {
+      "job_id": "j-1794606471-899605",
+      "phase": "Succeeded",
+      "replica_phases": [
+        "Succeeded"
+      ]
+    }
+  },
+  "all_terminal": true,
+  "managed_terminal_reconciled_at": "2026-11-13T22:48:26.672341+00:00",
+  "measurement_state": "completed",
+  "archive_files_verified": 786
+}

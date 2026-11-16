@@ -1,0 +1,19 @@
+{
+  "timestamp": 1794513164.064629,
+  "jobs": {
+    "control": {
+      "job_id": "j-1794513094-427147",
+      "phase": "Failed",
+      "replicas": [
+        {
+          "Name": "j-1794513094-427147-74cvr",
+          "ReplicaIndex": "0",
+          "Phase": "Failed",
+          "NodeName": "lg-cmc-cpu-0184.host.lg.shzhisuan.com",
+          "EndTime": "2026-11-12T19:51:43Z"
+        }
+      ]
+    }
+  },
+  "receipts_collected": true
+}

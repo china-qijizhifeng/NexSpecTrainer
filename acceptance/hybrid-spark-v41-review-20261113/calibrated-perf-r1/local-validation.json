@@ -1,0 +1,5 @@
+{
+  "analyzer_aggregation": "passed on real r5 counts",
+  "paired_cluster_bootstrap": "passed controlled 1.1 ratio",
+  "simulation_measurements_published": false
+}

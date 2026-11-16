@@ -1,0 +1,115 @@
+{
+  "verified_at": "2026-11-13T16:32:57.688437+00:00",
+  "source_commit": "2b67c2eb80802c12e07e9b6236b39f59aae45faf",
+  "managed_uuid": "7b88997b-f941-4e0c-acb0-ede2028b2c0a",
+  "run_dir": "/mnt/work/shom/training_runs/hybrid-v41-review-av-2b67c2e-r5",
+  "jobs": {
+    "observer": {
+      "job_id": "j-1794582928-366548",
+      "name": "hybrid-v41-review-av-actual-r5-observer",
+      "phase": "Succeeded",
+      "replica_phases": [
+        "Succeeded"
+      ]
+    },
+    "control": {
+      "job_id": "j-1794582929-425740",
+      "name": "hybrid-v41-review-av-actual-r5-control",
+      "phase": "Succeeded",
+      "replica_phases": [
+        "Succeeded"
+      ]
+    },
+    "gpu": {
+      "job_id": "j-1794583073-801878",
+      "name": "hybrid-v41-review-av-7b88997b-f941-4e0c-acb0-ede2028b2c0a",
+      "phase": "Succeeded",
+      "replica_phases": [
+        "Succeeded"
+      ]
+    },
+    "transport_recovery": {
+      "job_id": "j-1794587047-642844",
+      "name": "hybrid-v41-av-r5-chunk-recovery",
+      "phase": "Succeeded",
+      "replica_phases": [
+        "Succeeded"
+      ]
+    }
+  },
+  "all_terminal": true,
+  "managed_terminal_reconciled_at": "2026-11-13T15:38:14.020909+00:00",
+  "archive": {
+    "files": 415,
+    "bytes": 238386015,
+    "archive_bytes": 50902717,
+    "sha256": "eb3ba25f4ffbac20c8254b904b0ba86552ee8f4c8d3448fa87e42a791db8450c"
+  },
+  "per_file_sha256_verified": 414,
+  "transport_recovery": {
+    "job_id": "j-1794587047-642844",
+    "phase": "Succeeded",
+    "replica_phases": [
+      "Succeeded"
+    ],
+    "repaired_chunk": 1818,
+    "truncated_characters": 5013,
+    "recovered_characters": 12000,
+    "original_archive_sha256_verified": true,
+    "archive": {
+      "files": 415,
+      "bytes": 238386015,
+      "archive_bytes": 50902717,
+      "sha256": "eb3ba25f4ffbac20c8254b904b0ba86552ee8f4c8d3448fa87e42a791db8450c"
+    },
+    "per_file_sha256_verified": 414
+  },
+  "cost_cells": 432,
+  "cost_collection_completed": true,
+  "costs_reused": true,
+  "measured_cost_source_commit": "3d5df4a47b2fc9dbc3eb62602301faea5fa9a0cb",
+  "measured_cost_dir": "/mnt/work/shom/training_runs/hybrid-v41-review-av-3d5df4a-r3/full-model",
+  "native_load_checked": true,
+  "actual_av_completed": true,
+  "actual_av_requests": 9,
+  "actual_av": {
+    "state": "real_acceptance_serving_completed",
+    "simulation": false,
+    "forced_budget": false,
+    "requests": 9,
+    "output_tokens": 4268,
+    "verify_cycles": 1056,
+    "observed_budgets": [
+      5,
+      15
+    ],
+    "observed_graph_tiers": [
+      6,
+      16
+    ],
+    "adaptive_decision_cycles": 1063,
+    "unforced_evidence": "fresh worker/planner None defaults; no force commands in actual phase; native predicted_step_ms/theta exist only on adaptive branch; variable budgets",
+    "prediction_error_vs_host_cadence": {
+      "n": 888,
+      "median_relative_error": 0.01718826434217218,
+      "p95_relative_error": 0.07610605169293705,
+      "max_relative_error": 0.16766416114708138
+    },
+    "prediction_error_scope": "same-budget adjacent steps per request, excluding first8/last2; host cadence is not GPU span",
+    "scope": "native AV integration and cost-prediction evidence on one prefix per context bin; no baseline speedup or numerical differential"
+  },
+  "measured_table_sha256": {
+    "ctx-00000-bs1.json": "5ff7ad2fc02fa1f896956ce9ba095ad19df7e12f990ce494aefb9f211fe8379a",
+    "ctx-08192-bs1.json": "1c17f0a68e896bb0d0f2d92a1513efc1baaf6f687e8f975cd5a2f7589b5a5624",
+    "ctx-16384-bs1.json": "a379d67f39f2d7575bc95ffa8a2ed577a7083a4f546478875d931dcd7bdf9a2f",
+    "ctx-24576-bs1.json": "72d0d637ce62a95dabaaf0ea3068ef4a9537e039c85c393d89fbaf41171cc36c",
+    "ctx-32768-bs1.json": "0b2a06dabb42ea3796ca5869bd20cc45a95744cbfeaa482379e6f93f8cf79fdb",
+    "ctx-40960-bs1.json": "951c47f50ed4154bf5a97644ca7ae17871fb7d2880c2c9bfab17dc6243b87aab",
+    "ctx-49152-bs1.json": "f8b9a50ab444431af116028e84bef382ec52e6abfbdfcc228eef09ddef2f85b9",
+    "ctx-57344-bs1.json": "4276a028010c910f42b3ebd4c756c83accab4324383f8a72f8131431b732a322",
+    "ctx-65536-bs1.json": "0e127cb0b6d6ae11a124240a239e9e045cfe882c420fcf17fca2ac3d6ddcece7",
+    "equal-bin-bs1.json": "1d31c2432200e3d256f481333d6922ab92eb279fd332e591d3323dd0fb06c88c"
+  },
+  "numerical_equivalence_tested": false,
+  "baseline_speedup_measured": false
+}

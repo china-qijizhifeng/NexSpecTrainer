@@ -1,0 +1,6199 @@
+{
+  "dspark": {
+    "requests": 121,
+    "cycles": 12668,
+    "accepted_drafts": 39118,
+    "actual_verified_draft_slots": 63340,
+    "nominal_proposed_drafts": 63340,
+    "nominal_acceptance_rate": 0.6175876223555415,
+    "actual_cap_acceptance_rate": 0.6175876223555415,
+    "accepted_drafts_per_cycle": 3.087938111777708,
+    "decode_committed_tokens": 51590,
+    "decode_committed_tokens_per_cycle": 4.07246605620461,
+    "output_tokens": 51711,
+    "al_output_tokens": 51711,
+    "prefill_only_requests": 0,
+    "prefill_only_output_tokens": 0,
+    "nsp_al": 4.0820176823492265,
+    "wide_cap_cycles": 0,
+    "wide_cap_fraction": 0.0,
+    "wide_graph_cycles": 0,
+    "wide_graph_fraction": 0.0,
+    "wide_graph_with_short_cap": 0,
+    "wide_graph_accepted_at_most_five": 0,
+    "accepted_drafts_beyond_five": 0,
+    "wide_cap_accepted_at_most_five": 0,
+    "accepted_histogram": {
+      "0": 1576,
+      "1": 1844,
+      "2": 1604,
+      "3": 1453,
+      "4": 1248,
+      "5": 4943
+    },
+    "cap_histogram": {
+      "6": 12668
+    },
+    "graph_histogram": {
+      "6": 12668
+    },
+    "candidate_length_histogram": {
+      "5": 12668
+    },
+    "final_cycles_truncated_by_stop_or_budget": 92,
+    "accepted_run_tokens_not_emitted": 196,
+    "prefix_alignment_ctx_minus_dump_prefix": {
+      "1": 12668
+    },
+    "excluded_decisions": [
+      {
+        "request_id": "nsp-e57699e30af04a8f8c7804012df719f3",
+        "forward_ct": 44,
+        "prefix_len": 6823,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-99d15652a9304941b912bf8f01cf8e88",
+        "forward_ct": 64,
+        "prefix_len": 3762,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-6ad9e0af3f6a40b083d3a6039647c502",
+        "forward_ct": 207,
+        "prefix_len": 12803,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-038471e647a144369be36860d25b8db1",
+        "forward_ct": 226,
+        "prefix_len": 10917,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-f3b2e87e61d44d428d1c1693062db169",
+        "forward_ct": 522,
+        "prefix_len": 12799,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-c4eed3d83dff4375812371d858114821",
+        "forward_ct": 616,
+        "prefix_len": 12693,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-e895433c7a9644c59a25f584952b5f2e",
+        "forward_ct": 669,
+        "prefix_len": 13077,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-6506b52d49264657831dbf9868b6671c",
+        "forward_ct": 698,
+        "prefix_len": 11465,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-37b6b4439cc54606a7d26e12e65e5927",
+        "forward_ct": 726,
+        "prefix_len": 12027,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-fca87347a6894510808e47d4cb23bf17",
+        "forward_ct": 748,
+        "prefix_len": 12832,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-1445c783dd3d46d68f6dd21a4583fc5c",
+        "forward_ct": 761,
+        "prefix_len": 20515,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-4e5f6f6421454b799b8fbe1a60c52612",
+        "forward_ct": 880,
+        "prefix_len": 20991,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-c60491e666f244078a14545a14a290b7",
+        "forward_ct": 990,
+        "prefix_len": 20992,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-b8b3ef57eccf4563a715c4613c33b31b",
+        "forward_ct": 1143,
+        "prefix_len": 22617,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-9a18f5f7cf564c03a298116ef7d45f4e",
+        "forward_ct": 1286,
+        "prefix_len": 20994,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-3373901c41c44f738b525504ca3f439d",
+        "forward_ct": 1673,
+        "prefix_len": 20993,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-1377129b5899405080559585a44fd85a",
+        "forward_ct": 1891,
+        "prefix_len": 20909,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-8788d948104f4cc9b1f43d97afc3c00c",
+        "forward_ct": 2012,
+        "prefix_len": 20991,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-59d6f27ff2f74d84a95c5d3f6056bae2",
+        "forward_ct": 2148,
+        "prefix_len": 20991,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-2ebc544409cd4dc2bfc18105c69d586a",
+        "forward_ct": 2198,
+        "prefix_len": 21675,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-138c4b36b9b04d16af9356596832cfcd",
+        "forward_ct": 2480,
+        "prefix_len": 20991,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-0012bd3f3e0045da9cbbdde8106b7981",
+        "forward_ct": 2655,
+        "prefix_len": 29184,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-6998e3966f9641868948b3f91a2e65a8",
+        "forward_ct": 2806,
+        "prefix_len": 29183,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-38125e4062a84f01bfbed8d8772f92a0",
+        "forward_ct": 2969,
+        "prefix_len": 29187,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-4ab100ebfa054b038f5bc4d158bb4650",
+        "forward_ct": 3112,
+        "prefix_len": 29184,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-30ee582ec9c947cfa04fd8f3425793ef",
+        "forward_ct": 3206,
+        "prefix_len": 29590,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-c431fbabf7114a26974784034e33148f",
+        "forward_ct": 3337,
+        "prefix_len": 29186,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-5cbb4a2abb8140cd9f7ad56c639df2f4",
+        "forward_ct": 3471,
+        "prefix_len": 29184,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-0871bf897b0041bda0267e36a2eb704d",
+        "forward_ct": 3611,
+        "prefix_len": 29183,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-fb394e08fdbd4e0cb232a087d8283076",
+        "forward_ct": 3734,
+        "prefix_len": 29184,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-5f121e2a8c6e4a0c986deddc2e6c7915",
+        "forward_ct": 3870,
+        "prefix_len": 29184,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-48e0caacab964abab30d3d5f4355007f",
+        "forward_ct": 4138,
+        "prefix_len": 29186,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-4690a8300cf74c9fa241d77da5dfbab9",
+        "forward_ct": 4249,
+        "prefix_len": 29183,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-2c40e7ffd67941e3b32282073d0b77e4",
+        "forward_ct": 4556,
+        "prefix_len": 29184,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-4148857f1b5644fcb188b7651508bfd6",
+        "forward_ct": 4741,
+        "prefix_len": 36762,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-455a4fdf1b874f859357ef9a5055bcee",
+        "forward_ct": 4778,
+        "prefix_len": 36629,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-d74e9d8706544ad68a7052174ae9e693",
+        "forward_ct": 5070,
+        "prefix_len": 37378,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-4a0bcba344d1416891a22308f3c57b73",
+        "forward_ct": 5197,
+        "prefix_len": 37377,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-d6038b0ec2c14151a6cf30f4403de5c3",
+        "forward_ct": 5324,
+        "prefix_len": 37378,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-c87e6e0a138246378a38478bf11c24c4",
+        "forward_ct": 5456,
+        "prefix_len": 37378,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-8273a861bb2d44a58f386d08ecfdd9f7",
+        "forward_ct": 5550,
+        "prefix_len": 37230,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-9e0f7674440f455c8a3324a7834d2403",
+        "forward_ct": 5701,
+        "prefix_len": 37377,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-f38135bacd2d413f9fc1217d30bb174e",
+        "forward_ct": 5844,
+        "prefix_len": 37376,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-57e6a83874e04eebb0d8b574e28637f7",
+        "forward_ct": 5951,
+        "prefix_len": 37394,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-3ec0db8c8d354a54a2d762a8a9a33700",
+        "forward_ct": 6098,
+        "prefix_len": 37379,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-a51ffc820f8e4543919e7ea12291db91",
+        "forward_ct": 6217,
+        "prefix_len": 37376,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-b31072806ad948058e2a04b61da7ceea",
+        "forward_ct": 6401,
+        "prefix_len": 37376,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-253861fd942e47c0b1d1666c01bb4fb7",
+        "forward_ct": 6529,
+        "prefix_len": 37377,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-b2fbc10c1ab748539619af6d6decc00e",
+        "forward_ct": 6673,
+        "prefix_len": 37375,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-a620d2bc63264ba39ef479f31e9496d7",
+        "forward_ct": 6809,
+        "prefix_len": 45567,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-b9412a6b752446498dd3603b4d124dff",
+        "forward_ct": 6917,
+        "prefix_len": 45568,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-65691ac1bcb141708e7f57b2fea6c72e",
+        "forward_ct": 7079,
+        "prefix_len": 45704,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-2fc11138550447d889a103fe5e0980b5",
+        "forward_ct": 7214,
+        "prefix_len": 45571,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-354ce8e24e5148f9ab77abac6459d200",
+        "forward_ct": 7458,
+        "prefix_len": 45567,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-ecbd222d058042e6ab010c25974eacce",
+        "forward_ct": 7494,
+        "prefix_len": 45144,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-a0a47cc379e9410ca2268d90fb67013f",
+        "forward_ct": 7641,
+        "prefix_len": 45570,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-96aa8948da7f4b53a582df2959aad2cf",
+        "forward_ct": 7668,
+        "prefix_len": 44499,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-06fabc073fab4d29ae8232dd169a2b0f",
+        "forward_ct": 7775,
+        "prefix_len": 45569,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-75ec6ab2688c4878b327c3296d9d52f3",
+        "forward_ct": 7933,
+        "prefix_len": 45569,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-0e12beb31d6e4a3187407034c0246944",
+        "forward_ct": 8082,
+        "prefix_len": 45571,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-f5af4acd5af34ed693a44fef20b8c7f2",
+        "forward_ct": 8340,
+        "prefix_len": 45522,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-78326d6ce5f14857aac08ca1f5fa6cdb",
+        "forward_ct": 8400,
+        "prefix_len": 45332,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-d1bd087a02b64d7c98f9502cf6134fb9",
+        "forward_ct": 8545,
+        "prefix_len": 45567,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-bdad4cc6ae5540819b5bbab34a2c5a96",
+        "forward_ct": 8677,
+        "prefix_len": 53763,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-bf38a87665484d8f935e253560637616",
+        "forward_ct": 8833,
+        "prefix_len": 53760,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-4d1c2aa693fd4f45a74bd5d6e8c0c6ba",
+        "forward_ct": 8967,
+        "prefix_len": 53917,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-db85c714a6864c1c9063e0c721c2129c",
+        "forward_ct": 9122,
+        "prefix_len": 53760,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-3390419f0d8a408e8b794258250e95d8",
+        "forward_ct": 9364,
+        "prefix_len": 53579,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-0e62c360789846fca679a7c041102c3c",
+        "forward_ct": 9394,
+        "prefix_len": 53050,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-6f86c70e6e5545799e9bfd738c922a3f",
+        "forward_ct": 9546,
+        "prefix_len": 53796,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-439b5c5b6735404f81c3d0f0ccd6382d",
+        "forward_ct": 9702,
+        "prefix_len": 53891,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-518c217bf68b497e8d37a1c303c194f2",
+        "forward_ct": 9798,
+        "prefix_len": 53730,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-b8a87595edfc49e7be1074485f67ab27",
+        "forward_ct": 9955,
+        "prefix_len": 53759,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-5d1953edd9394679adf34908c174b8fb",
+        "forward_ct": 10086,
+        "prefix_len": 53759,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-6da69ae4f23c4e4d8db8a405f750feed",
+        "forward_ct": 10139,
+        "prefix_len": 53542,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-5d84bbcf8ea74ef481073e955cabbfb3",
+        "forward_ct": 10393,
+        "prefix_len": 53759,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-cf511f6bf1ae44cf9c4663a87010e4a4",
+        "forward_ct": 10543,
+        "prefix_len": 53759,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-a80b3db1cd4040b3bee0eb19f41c91e6",
+        "forward_ct": 10688,
+        "prefix_len": 61951,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-37a57a4501ec4e4f94f3f92160fa175a",
+        "forward_ct": 10775,
+        "prefix_len": 61847,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-62ae259feb0c420a89a237c1848fc99e",
+        "forward_ct": 11272,
+        "prefix_len": 61953,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-742d19e7942b4c45a963123c6eeaa539",
+        "forward_ct": 11389,
+        "prefix_len": 61955,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-87a5be08437a47b3926a1d5345b93890",
+        "forward_ct": 11559,
+        "prefix_len": 61952,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-7d19cec3490943b1b99f975ff330b0c6",
+        "forward_ct": 11618,
+        "prefix_len": 61649,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-0b0098535eb34250b815045fd6af1455",
+        "forward_ct": 11670,
+        "prefix_len": 61762,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-5c0de310a89f4193bd047c61260a2b8c",
+        "forward_ct": 11716,
+        "prefix_len": 61201,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-0e6a12e71038463a9121a8c5d61ec84f",
+        "forward_ct": 11864,
+        "prefix_len": 61955,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-fc18a1de8b014a33b399a35fcc6207db",
+        "forward_ct": 12005,
+        "prefix_len": 61276,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-4741cdeef0654dfcb0eabf52e8cb62a7",
+        "forward_ct": 12169,
+        "prefix_len": 61954,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-670fafd5367646d189e0bab901179db3",
+        "forward_ct": 12209,
+        "prefix_len": 61575,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-457491208667430aaa684584fbbe1896",
+        "forward_ct": 12363,
+        "prefix_len": 61951,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-eeb7f60370eb47d393fa32a0398cf038",
+        "forward_ct": 12452,
+        "prefix_len": 65928,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-7ed807e7e275424d960a4eb75b6ff3d7",
+        "forward_ct": 12516,
+        "prefix_len": 65747,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-2959d5020bd4490787d868661eaf6d84",
+        "forward_ct": 12633,
+        "prefix_len": 66051,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-d803818222084f508c61e71c85cec668",
+        "forward_ct": 12778,
+        "prefix_len": 66048,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-ffb47355a2c544e68804ca90c907b79a",
+        "forward_ct": 12897,
+        "prefix_len": 66029,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-2b322c2e9e3944d9b1b60fa088973093",
+        "forward_ct": 13120,
+        "prefix_len": 65709,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-e7492d6ea391451a93717232791de55e",
+        "forward_ct": 13344,
+        "prefix_len": 65798,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-a59cacc409ef4056a3dbf048510a376d",
+        "forward_ct": 13444,
+        "prefix_len": 65887,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-c18c3c1edc7c4492ba17d5eba4d578c2",
+        "forward_ct": 13597,
+        "prefix_len": 66048,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-e336219b8f704939ada45d83dd715f9d",
+        "forward_ct": 13670,
+        "prefix_len": 65854,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-ac470c046ab54dd2b376c670ddf0ccf4",
+        "forward_ct": 13912,
+        "prefix_len": 66047,
+        "reason": "uncommitted overlap observation"
+      }
+    ],
+    "excluded_decision_count": 101,
+    "unmeasured_requests_in_dump": 2,
+    "by_source": {
+      "mtp": {
+        "requests": 0,
+        "cycles": 12668,
+        "accepted_drafts": 39118,
+        "actual_verified_draft_slots": 63340,
+        "nominal_proposed_drafts": 63340,
+        "nominal_acceptance_rate": 0.6175876223555415,
+        "actual_cap_acceptance_rate": 0.6175876223555415,
+        "accepted_drafts_per_cycle": 3.087938111777708,
+        "decode_committed_tokens": 51590,
+        "decode_committed_tokens_per_cycle": 4.07246605620461,
+        "output_tokens": null,
+        "al_output_tokens": null,
+        "prefill_only_requests": 0,
+        "prefill_only_output_tokens": 0,
+        "nsp_al": null,
+        "wide_cap_cycles": 0,
+        "wide_cap_fraction": 0.0,
+        "wide_graph_cycles": 0,
+        "wide_graph_fraction": 0.0,
+        "wide_graph_with_short_cap": 0,
+        "wide_graph_accepted_at_most_five": 0,
+        "accepted_drafts_beyond_five": 0,
+        "wide_cap_accepted_at_most_five": 0,
+        "accepted_histogram": {
+          "0": 1576,
+          "1": 1844,
+          "2": 1604,
+          "3": 1453,
+          "4": 1248,
+          "5": 4943
+        },
+        "cap_histogram": {
+          "6": 12668
+        },
+        "graph_histogram": {
+          "6": 12668
+        },
+        "candidate_length_histogram": {
+          "5": 12668
+        },
+        "final_cycles_truncated_by_stop_or_budget": 92,
+        "accepted_run_tokens_not_emitted": 196,
+        "unique_requests": 121,
+        "selected_verified_survival": {
+          "1": {
+            "count": 0,
+            "predicted_survival": null,
+            "observed_survival": null,
+            "brier": null
+          },
+          "5": {
+            "count": 0,
+            "predicted_survival": null,
+            "observed_survival": null,
+            "brier": null
+          },
+          "10": {
+            "count": 0,
+            "predicted_survival": null,
+            "observed_survival": null,
+            "brier": null
+          },
+          "15": {
+            "count": 0,
+            "predicted_survival": null,
+            "observed_survival": null,
+            "brier": null
+          }
+        }
+      }
+    },
+    "by_ctx_bin": {
+      "0-8K": {
+        "requests": 0,
+        "cycles": 42,
+        "accepted_drafts": 179,
+        "actual_verified_draft_slots": 210,
+        "nominal_proposed_drafts": 210,
+        "nominal_acceptance_rate": 0.8523809523809524,
+        "actual_cap_acceptance_rate": 0.8523809523809524,
+        "accepted_drafts_per_cycle": 4.261904761904762,
+        "decode_committed_tokens": 220,
+        "decode_committed_tokens_per_cycle": 5.238095238095238,
+        "output_tokens": null,
+        "al_output_tokens": null,
+        "prefill_only_requests": 0,
+        "prefill_only_output_tokens": 0,
+        "nsp_al": null,
+        "wide_cap_cycles": 0,
+        "wide_cap_fraction": 0.0,
+        "wide_graph_cycles": 0,
+        "wide_graph_fraction": 0.0,
+        "wide_graph_with_short_cap": 0,
+        "wide_graph_accepted_at_most_five": 0,
+        "accepted_drafts_beyond_five": 0,
+        "wide_cap_accepted_at_most_five": 0,
+        "accepted_histogram": {
+          "0": 3,
+          "1": 2,
+          "2": 1,
+          "3": 2,
+          "4": 1,
+          "5": 33
+        },
+        "cap_histogram": {
+          "6": 42
+        },
+        "graph_histogram": {
+          "6": 42
+        },
+        "candidate_length_histogram": {
+          "5": 42
+        },
+        "final_cycles_truncated_by_stop_or_budget": 1,
+        "accepted_run_tokens_not_emitted": 1,
+        "unique_requests": 2,
+        "selected_verified_survival": {
+          "1": {
+            "count": 0,
+            "predicted_survival": null,
+            "observed_survival": null,
+            "brier": null
+          },
+          "5": {
+            "count": 0,
+            "predicted_survival": null,
+            "observed_survival": null,
+            "brier": null
+          },
+          "10": {
+            "count": 0,
+            "predicted_survival": null,
+            "observed_survival": null,
+            "brier": null
+          },
+          "15": {
+            "count": 0,
+            "predicted_survival": null,
+            "observed_survival": null,
+            "brier": null
+          }
+        }
+      },
+      "16-24K": {
+        "requests": 0,
+        "cycles": 1644,
+        "accepted_drafts": 5197,
+        "actual_verified_draft_slots": 8220,
+        "nominal_proposed_drafts": 8220,
+        "nominal_acceptance_rate": 0.6322384428223844,
+        "actual_cap_acceptance_rate": 0.6322384428223844,
+        "accepted_drafts_per_cycle": 3.161192214111922,
+        "decode_committed_tokens": 6817,
+        "decode_committed_tokens_per_cycle": 4.146593673965937,
+        "output_tokens": null,
+        "al_output_tokens": null,
+        "prefill_only_requests": 0,
+        "prefill_only_output_tokens": 0,
+        "nsp_al": null,
+        "wide_cap_cycles": 0,
+        "wide_cap_fraction": 0.0,
+        "wide_graph_cycles": 0,
+        "wide_graph_fraction": 0.0,
+        "wide_graph_with_short_cap": 0,
+        "wide_graph_accepted_at_most_five": 0,
+        "accepted_drafts_beyond_five": 0,
+        "wide_cap_accepted_at_most_five": 0,
+        "accepted_histogram": {
+          "0": 188,
+          "1": 220,
+          "2": 223,
+          "3": 186,
+          "4": 162,
+          "5": 665
+        },
+        "cap_histogram": {
+          "6": 1644
+        },
+        "graph_histogram": {
+          "6": 1644
+        },
+        "candidate_length_histogram": {
+          "5": 1644
+        },
+        "final_cycles_truncated_by_stop_or_budget": 10,
+        "accepted_run_tokens_not_emitted": 24,
+        "unique_requests": 15,
+        "selected_verified_survival": {
+          "1": {
+            "count": 0,
+            "predicted_survival": null,
+            "observed_survival": null,
+            "brier": null
+          },
+          "5": {
+            "count": 0,
+            "predicted_survival": null,
+            "observed_survival": null,
+            "brier": null
+          },
+          "10": {
+            "count": 0,
+            "predicted_survival": null,
+            "observed_survival": null,
+            "brier": null
+          },
+          "15": {
+            "count": 0,
+            "predicted_survival": null,
+            "observed_survival": null,
+            "brier": null
+          }
+        }
+      },
+      "24-32K": {
+        "requests": 0,
+        "cycles": 2105,
+        "accepted_drafts": 5926,
+        "actual_verified_draft_slots": 10525,
+        "nominal_proposed_drafts": 10525,
+        "nominal_acceptance_rate": 0.5630403800475059,
+        "actual_cap_acceptance_rate": 0.5630403800475059,
+        "accepted_drafts_per_cycle": 2.8152019002375295,
+        "decode_committed_tokens": 8011,
+        "decode_committed_tokens_per_cycle": 3.805700712589074,
+        "output_tokens": null,
+        "al_output_tokens": null,
+        "prefill_only_requests": 0,
+        "prefill_only_output_tokens": 0,
+        "nsp_al": null,
+        "wide_cap_cycles": 0,
+        "wide_cap_fraction": 0.0,
+        "wide_graph_cycles": 0,
+        "wide_graph_fraction": 0.0,
+        "wide_graph_with_short_cap": 0,
+        "wide_graph_accepted_at_most_five": 0,
+        "accepted_drafts_beyond_five": 0,
+        "wide_cap_accepted_at_most_five": 0,
+        "accepted_histogram": {
+          "0": 310,
+          "1": 350,
+          "2": 299,
+          "3": 272,
+          "4": 208,
+          "5": 666
+        },
+        "cap_histogram": {
+          "6": 2105
+        },
+        "graph_histogram": {
+          "6": 2105
+        },
+        "candidate_length_histogram": {
+          "5": 2105
+        },
+        "final_cycles_truncated_by_stop_or_budget": 11,
+        "accepted_run_tokens_not_emitted": 20,
+        "unique_requests": 16,
+        "selected_verified_survival": {
+          "1": {
+            "count": 0,
+            "predicted_survival": null,
+            "observed_survival": null,
+            "brier": null
+          },
+          "5": {
+            "count": 0,
+            "predicted_survival": null,
+            "observed_survival": null,
+            "brier": null
+          },
+          "10": {
+            "count": 0,
+            "predicted_survival": null,
+            "observed_survival": null,
+            "brier": null
+          },
+          "15": {
+            "count": 0,
+            "predicted_survival": null,
+            "observed_survival": null,
+            "brier": null
+          }
+        }
+      },
+      "32-40K": {
+        "requests": 0,
+        "cycles": 1801,
+        "accepted_drafts": 5431,
+        "actual_verified_draft_slots": 9005,
+        "nominal_proposed_drafts": 9005,
+        "nominal_acceptance_rate": 0.6031093836757357,
+        "actual_cap_acceptance_rate": 0.6031093836757357,
+        "accepted_drafts_per_cycle": 3.0155469183786785,
+        "decode_committed_tokens": 7203,
+        "decode_committed_tokens_per_cycle": 3.999444752915047,
+        "output_tokens": null,
+        "al_output_tokens": null,
+        "prefill_only_requests": 0,
+        "prefill_only_output_tokens": 0,
+        "nsp_al": null,
+        "wide_cap_cycles": 0,
+        "wide_cap_fraction": 0.0,
+        "wide_graph_cycles": 0,
+        "wide_graph_fraction": 0.0,
+        "wide_graph_with_short_cap": 0,
+        "wide_graph_accepted_at_most_five": 0,
+        "accepted_drafts_beyond_five": 0,
+        "wide_cap_accepted_at_most_five": 0,
+        "accepted_histogram": {
+          "0": 247,
+          "1": 261,
+          "2": 242,
+          "3": 193,
+          "4": 183,
+          "5": 675
+        },
+        "cap_histogram": {
+          "6": 1801
+        },
+        "graph_histogram": {
+          "6": 1801
+        },
+        "candidate_length_histogram": {
+          "5": 1801
+        },
+        "final_cycles_truncated_by_stop_or_budget": 14,
+        "accepted_run_tokens_not_emitted": 29,
+        "unique_requests": 16,
+        "selected_verified_survival": {
+          "1": {
+            "count": 0,
+            "predicted_survival": null,
+            "observed_survival": null,
+            "brier": null
+          },
+          "5": {
+            "count": 0,
+            "predicted_survival": null,
+            "observed_survival": null,
+            "brier": null
+          },
+          "10": {
+            "count": 0,
+            "predicted_survival": null,
+            "observed_survival": null,
+            "brier": null
+          },
+          "15": {
+            "count": 0,
+            "predicted_survival": null,
+            "observed_survival": null,
+            "brier": null
+          }
+        }
+      },
+      "40-48K": {
+        "requests": 0,
+        "cycles": 1680,
+        "accepted_drafts": 5398,
+        "actual_verified_draft_slots": 8400,
+        "nominal_proposed_drafts": 8400,
+        "nominal_acceptance_rate": 0.6426190476190476,
+        "actual_cap_acceptance_rate": 0.6426190476190476,
+        "accepted_drafts_per_cycle": 3.2130952380952382,
+        "decode_committed_tokens": 7049,
+        "decode_committed_tokens_per_cycle": 4.195833333333334,
+        "output_tokens": null,
+        "al_output_tokens": null,
+        "prefill_only_requests": 0,
+        "prefill_only_output_tokens": 0,
+        "nsp_al": null,
+        "wide_cap_cycles": 0,
+        "wide_cap_fraction": 0.0,
+        "wide_graph_cycles": 0,
+        "wide_graph_fraction": 0.0,
+        "wide_graph_with_short_cap": 0,
+        "wide_graph_accepted_at_most_five": 0,
+        "accepted_drafts_beyond_five": 0,
+        "wide_cap_accepted_at_most_five": 0,
+        "accepted_histogram": {
+          "0": 190,
+          "1": 224,
+          "2": 202,
+          "3": 197,
+          "4": 156,
+          "5": 711
+        },
+        "cap_histogram": {
+          "6": 1680
+        },
+        "graph_histogram": {
+          "6": 1680
+        },
+        "candidate_length_histogram": {
+          "5": 1680
+        },
+        "final_cycles_truncated_by_stop_or_budget": 12,
+        "accepted_run_tokens_not_emitted": 29,
+        "unique_requests": 16,
+        "selected_verified_survival": {
+          "1": {
+            "count": 0,
+            "predicted_survival": null,
+            "observed_survival": null,
+            "brier": null
+          },
+          "5": {
+            "count": 0,
+            "predicted_survival": null,
+            "observed_survival": null,
+            "brier": null
+          },
+          "10": {
+            "count": 0,
+            "predicted_survival": null,
+            "observed_survival": null,
+            "brier": null
+          },
+          "15": {
+            "count": 0,
+            "predicted_survival": null,
+            "observed_survival": null,
+            "brier": null
+          }
+        }
+      },
+      "48-56K": {
+        "requests": 0,
+        "cycles": 1771,
+        "accepted_drafts": 5505,
+        "actual_verified_draft_slots": 8855,
+        "nominal_proposed_drafts": 8855,
+        "nominal_acceptance_rate": 0.6216826651609261,
+        "actual_cap_acceptance_rate": 0.6216826651609261,
+        "accepted_drafts_per_cycle": 3.10841332580463,
+        "decode_committed_tokens": 7252,
+        "decode_committed_tokens_per_cycle": 4.094861660079052,
+        "output_tokens": null,
+        "al_output_tokens": null,
+        "prefill_only_requests": 0,
+        "prefill_only_output_tokens": 0,
+        "nsp_al": null,
+        "wide_cap_cycles": 0,
+        "wide_cap_fraction": 0.0,
+        "wide_graph_cycles": 0,
+        "wide_graph_fraction": 0.0,
+        "wide_graph_with_short_cap": 0,
+        "wide_graph_accepted_at_most_five": 0,
+        "accepted_drafts_beyond_five": 0,
+        "wide_cap_accepted_at_most_five": 0,
+        "accepted_histogram": {
+          "0": 216,
+          "1": 268,
+          "2": 215,
+          "3": 184,
+          "4": 185,
+          "5": 703
+        },
+        "cap_histogram": {
+          "6": 1771
+        },
+        "graph_histogram": {
+          "6": 1771
+        },
+        "candidate_length_histogram": {
+          "5": 1771
+        },
+        "final_cycles_truncated_by_stop_or_budget": 11,
+        "accepted_run_tokens_not_emitted": 24,
+        "unique_requests": 16,
+        "selected_verified_survival": {
+          "1": {
+            "count": 0,
+            "predicted_survival": null,
+            "observed_survival": null,
+            "brier": null
+          },
+          "5": {
+            "count": 0,
+            "predicted_survival": null,
+            "observed_survival": null,
+            "brier": null
+          },
+          "10": {
+            "count": 0,
+            "predicted_survival": null,
+            "observed_survival": null,
+            "brier": null
+          },
+          "15": {
+            "count": 0,
+            "predicted_survival": null,
+            "observed_survival": null,
+            "brier": null
+          }
+        }
+      },
+      "56-64K": {
+        "requests": 0,
+        "cycles": 1565,
+        "accepted_drafts": 5073,
+        "actual_verified_draft_slots": 7825,
+        "nominal_proposed_drafts": 7825,
+        "nominal_acceptance_rate": 0.6483067092651758,
+        "actual_cap_acceptance_rate": 0.6483067092651758,
+        "accepted_drafts_per_cycle": 3.2415335463258788,
+        "decode_committed_tokens": 6603,
+        "decode_committed_tokens_per_cycle": 4.219169329073482,
+        "output_tokens": null,
+        "al_output_tokens": null,
+        "prefill_only_requests": 0,
+        "prefill_only_output_tokens": 0,
+        "nsp_al": null,
+        "wide_cap_cycles": 0,
+        "wide_cap_fraction": 0.0,
+        "wide_graph_cycles": 0,
+        "wide_graph_fraction": 0.0,
+        "wide_graph_with_short_cap": 0,
+        "wide_graph_accepted_at_most_five": 0,
+        "accepted_drafts_beyond_five": 0,
+        "wide_cap_accepted_at_most_five": 0,
+        "accepted_histogram": {
+          "0": 171,
+          "1": 205,
+          "2": 184,
+          "3": 184,
+          "4": 157,
+          "5": 664
+        },
+        "cap_histogram": {
+          "6": 1565
+        },
+        "graph_histogram": {
+          "6": 1565
+        },
+        "candidate_length_histogram": {
+          "5": 1565
+        },
+        "final_cycles_truncated_by_stop_or_budget": 13,
+        "accepted_run_tokens_not_emitted": 35,
+        "unique_requests": 16,
+        "selected_verified_survival": {
+          "1": {
+            "count": 0,
+            "predicted_survival": null,
+            "observed_survival": null,
+            "brier": null
+          },
+          "5": {
+            "count": 0,
+            "predicted_survival": null,
+            "observed_survival": null,
+            "brier": null
+          },
+          "10": {
+            "count": 0,
+            "predicted_survival": null,
+            "observed_survival": null,
+            "brier": null
+          },
+          "15": {
+            "count": 0,
+            "predicted_survival": null,
+            "observed_survival": null,
+            "brier": null
+          }
+        }
+      },
+      "64-72K": {
+        "requests": 0,
+        "cycles": 1414,
+        "accepted_drafts": 4511,
+        "actual_verified_draft_slots": 7070,
+        "nominal_proposed_drafts": 7070,
+        "nominal_acceptance_rate": 0.638048090523338,
+        "actual_cap_acceptance_rate": 0.638048090523338,
+        "accepted_drafts_per_cycle": 3.19024045261669,
+        "decode_committed_tokens": 5902,
+        "decode_committed_tokens_per_cycle": 4.173974540311174,
+        "output_tokens": null,
+        "al_output_tokens": null,
+        "prefill_only_requests": 0,
+        "prefill_only_output_tokens": 0,
+        "nsp_al": null,
+        "wide_cap_cycles": 0,
+        "wide_cap_fraction": 0.0,
+        "wide_graph_cycles": 0,
+        "wide_graph_fraction": 0.0,
+        "wide_graph_with_short_cap": 0,
+        "wide_graph_accepted_at_most_five": 0,
+        "accepted_drafts_beyond_five": 0,
+        "wide_cap_accepted_at_most_five": 0,
+        "accepted_histogram": {
+          "0": 158,
+          "1": 203,
+          "2": 170,
+          "3": 154,
+          "4": 139,
+          "5": 590
+        },
+        "cap_histogram": {
+          "6": 1414
+        },
+        "graph_histogram": {
+          "6": 1414
+        },
+        "candidate_length_histogram": {
+          "5": 1414
+        },
+        "final_cycles_truncated_by_stop_or_budget": 12,
+        "accepted_run_tokens_not_emitted": 23,
+        "unique_requests": 15,
+        "selected_verified_survival": {
+          "1": {
+            "count": 0,
+            "predicted_survival": null,
+            "observed_survival": null,
+            "brier": null
+          },
+          "5": {
+            "count": 0,
+            "predicted_survival": null,
+            "observed_survival": null,
+            "brier": null
+          },
+          "10": {
+            "count": 0,
+            "predicted_survival": null,
+            "observed_survival": null,
+            "brier": null
+          },
+          "15": {
+            "count": 0,
+            "predicted_survival": null,
+            "observed_survival": null,
+            "brier": null
+          }
+        }
+      },
+      "8-16K": {
+        "requests": 0,
+        "cycles": 646,
+        "accepted_drafts": 1898,
+        "actual_verified_draft_slots": 3230,
+        "nominal_proposed_drafts": 3230,
+        "nominal_acceptance_rate": 0.5876160990712074,
+        "actual_cap_acceptance_rate": 0.5876160990712074,
+        "accepted_drafts_per_cycle": 2.9380804953560373,
+        "decode_committed_tokens": 2533,
+        "decode_committed_tokens_per_cycle": 3.9210526315789473,
+        "output_tokens": null,
+        "al_output_tokens": null,
+        "prefill_only_requests": 0,
+        "prefill_only_output_tokens": 0,
+        "nsp_al": null,
+        "wide_cap_cycles": 0,
+        "wide_cap_fraction": 0.0,
+        "wide_graph_cycles": 0,
+        "wide_graph_fraction": 0.0,
+        "wide_graph_with_short_cap": 0,
+        "wide_graph_accepted_at_most_five": 0,
+        "accepted_drafts_beyond_five": 0,
+        "wide_cap_accepted_at_most_five": 0,
+        "accepted_histogram": {
+          "0": 93,
+          "1": 111,
+          "2": 68,
+          "3": 81,
+          "4": 57,
+          "5": 236
+        },
+        "cap_histogram": {
+          "6": 646
+        },
+        "graph_histogram": {
+          "6": 646
+        },
+        "candidate_length_histogram": {
+          "5": 646
+        },
+        "final_cycles_truncated_by_stop_or_budget": 8,
+        "accepted_run_tokens_not_emitted": 11,
+        "unique_requests": 9,
+        "selected_verified_survival": {
+          "1": {
+            "count": 0,
+            "predicted_survival": null,
+            "observed_survival": null,
+            "brier": null
+          },
+          "5": {
+            "count": 0,
+            "predicted_survival": null,
+            "observed_survival": null,
+            "brier": null
+          },
+          "10": {
+            "count": 0,
+            "predicted_survival": null,
+            "observed_survival": null,
+            "brier": null
+          },
+          "15": {
+            "count": 0,
+            "predicted_survival": null,
+            "observed_survival": null,
+            "brier": null
+          }
+        }
+      }
+    },
+    "by_instance": {
+      "almarklein__timetagger_cli__a30c76cf20cc": {
+        "requests": 0,
+        "cycles": 645,
+        "accepted_drafts": 2123,
+        "actual_verified_draft_slots": 3225,
+        "nominal_proposed_drafts": 3225,
+        "nominal_acceptance_rate": 0.6582945736434108,
+        "actual_cap_acceptance_rate": 0.6582945736434108,
+        "accepted_drafts_per_cycle": 3.2914728682170544,
+        "decode_committed_tokens": 2754,
+        "decode_committed_tokens_per_cycle": 4.269767441860465,
+        "output_tokens": null,
+        "al_output_tokens": null,
+        "prefill_only_requests": 0,
+        "prefill_only_output_tokens": 0,
+        "nsp_al": null,
+        "wide_cap_cycles": 0,
+        "wide_cap_fraction": 0.0,
+        "wide_graph_cycles": 0,
+        "wide_graph_fraction": 0.0,
+        "wide_graph_with_short_cap": 0,
+        "wide_graph_accepted_at_most_five": 0,
+        "accepted_drafts_beyond_five": 0,
+        "wide_cap_accepted_at_most_five": 0,
+        "accepted_histogram": {
+          "0": 81,
+          "1": 79,
+          "2": 59,
+          "3": 67,
+          "4": 70,
+          "5": 289
+        },
+        "cap_histogram": {
+          "6": 645
+        },
+        "graph_histogram": {
+          "6": 645
+        },
+        "candidate_length_histogram": {
+          "5": 645
+        },
+        "final_cycles_truncated_by_stop_or_budget": 6,
+        "accepted_run_tokens_not_emitted": 14,
+        "unique_requests": 7,
+        "selected_verified_survival": {
+          "1": {
+            "count": 0,
+            "predicted_survival": null,
+            "observed_survival": null,
+            "brier": null
+          },
+          "5": {
+            "count": 0,
+            "predicted_survival": null,
+            "observed_survival": null,
+            "brier": null
+          },
+          "10": {
+            "count": 0,
+            "predicted_survival": null,
+            "observed_survival": null,
+            "brier": null
+          },
+          "15": {
+            "count": 0,
+            "predicted_survival": null,
+            "observed_survival": null,
+            "brier": null
+          }
+        }
+      },
+      "dfurtado__dataclass-csv__b6e2c8de2645": {
+        "requests": 0,
+        "cycles": 777,
+        "accepted_drafts": 2613,
+        "actual_verified_draft_slots": 3885,
+        "nominal_proposed_drafts": 3885,
+        "nominal_acceptance_rate": 0.6725868725868726,
+        "actual_cap_acceptance_rate": 0.6725868725868726,
+        "accepted_drafts_per_cycle": 3.362934362934363,
+        "decode_committed_tokens": 3382,
+        "decode_committed_tokens_per_cycle": 4.352638352638353,
+        "output_tokens": null,
+        "al_output_tokens": null,
+        "prefill_only_requests": 0,
+        "prefill_only_output_tokens": 0,
+        "nsp_al": null,
+        "wide_cap_cycles": 0,
+        "wide_cap_fraction": 0.0,
+        "wide_graph_cycles": 0,
+        "wide_graph_fraction": 0.0,
+        "wide_graph_with_short_cap": 0,
+        "wide_graph_accepted_at_most_five": 0,
+        "accepted_drafts_beyond_five": 0,
+        "wide_cap_accepted_at_most_five": 0,
+        "accepted_histogram": {
+          "0": 81,
+          "1": 91,
+          "2": 93,
+          "3": 76,
+          "4": 72,
+          "5": 364
+        },
+        "cap_histogram": {
+          "6": 777
+        },
+        "graph_histogram": {
+          "6": 777
+        },
+        "candidate_length_histogram": {
+          "5": 777
+        },
+        "final_cycles_truncated_by_stop_or_budget": 5,
+        "accepted_run_tokens_not_emitted": 8,
+        "unique_requests": 9,
+        "selected_verified_survival": {
+          "1": {
+            "count": 0,
+            "predicted_survival": null,
+            "observed_survival": null,
+            "brier": null
+          },
+          "5": {
+            "count": 0,
+            "predicted_survival": null,
+            "observed_survival": null,
+            "brier": null
+          },
+          "10": {
+            "count": 0,
+            "predicted_survival": null,
+            "observed_survival": null,
+            "brier": null
+          },
+          "15": {
+            "count": 0,
+            "predicted_survival": null,
+            "observed_survival": null,
+            "brier": null
+          }
+        }
+      },
+      "esss__conda-devenv__9a8b5c8e26b9": {
+        "requests": 0,
+        "cycles": 716,
+        "accepted_drafts": 2368,
+        "actual_verified_draft_slots": 3580,
+        "nominal_proposed_drafts": 3580,
+        "nominal_acceptance_rate": 0.6614525139664804,
+        "actual_cap_acceptance_rate": 0.6614525139664804,
+        "accepted_drafts_per_cycle": 3.3072625698324023,
+        "decode_committed_tokens": 3066,
+        "decode_committed_tokens_per_cycle": 4.282122905027933,
+        "output_tokens": null,
+        "al_output_tokens": null,
+        "prefill_only_requests": 0,
+        "prefill_only_output_tokens": 0,
+        "nsp_al": null,
+        "wide_cap_cycles": 0,
+        "wide_cap_fraction": 0.0,
+        "wide_graph_cycles": 0,
+        "wide_graph_fraction": 0.0,
+        "wide_graph_with_short_cap": 0,
+        "wide_graph_accepted_at_most_five": 0,
+        "accepted_drafts_beyond_five": 0,
+        "wide_cap_accepted_at_most_five": 0,
+        "accepted_histogram": {
+          "0": 84,
+          "1": 89,
+          "2": 80,
+          "3": 62,
+          "4": 72,
+          "5": 329
+        },
+        "cap_histogram": {
+          "6": 716
+        },
+        "graph_histogram": {
+          "6": 716
+        },
+        "candidate_length_histogram": {
+          "5": 716
+        },
+        "final_cycles_truncated_by_stop_or_budget": 6,
+        "accepted_run_tokens_not_emitted": 18,
+        "unique_requests": 6,
+        "selected_verified_survival": {
+          "1": {
+            "count": 0,
+            "predicted_survival": null,
+            "observed_survival": null,
+            "brier": null
+          },
+          "5": {
+            "count": 0,
+            "predicted_survival": null,
+            "observed_survival": null,
+            "brier": null
+          },
+          "10": {
+            "count": 0,
+            "predicted_survival": null,
+            "observed_survival": null,
+            "brier": null
+          },
+          "15": {
+            "count": 0,
+            "predicted_survival": null,
+            "observed_survival": null,
+            "brier": null
+          }
+        }
+      },
+      "gunthercox__mathparse__60b1179ca976": {
+        "requests": 0,
+        "cycles": 922,
+        "accepted_drafts": 2749,
+        "actual_verified_draft_slots": 4610,
+        "nominal_proposed_drafts": 4610,
+        "nominal_acceptance_rate": 0.5963123644251627,
+        "actual_cap_acceptance_rate": 0.5963123644251627,
+        "accepted_drafts_per_cycle": 2.9815618221258133,
+        "decode_committed_tokens": 3662,
+        "decode_committed_tokens_per_cycle": 3.9718004338394794,
+        "output_tokens": null,
+        "al_output_tokens": null,
+        "prefill_only_requests": 0,
+        "prefill_only_output_tokens": 0,
+        "nsp_al": null,
+        "wide_cap_cycles": 0,
+        "wide_cap_fraction": 0.0,
+        "wide_graph_cycles": 0,
+        "wide_graph_fraction": 0.0,
+        "wide_graph_with_short_cap": 0,
+        "wide_graph_accepted_at_most_five": 0,
+        "accepted_drafts_beyond_five": 0,
+        "wide_cap_accepted_at_most_five": 0,
+        "accepted_histogram": {
+          "0": 105,
+          "1": 152,
+          "2": 136,
+          "3": 112,
+          "4": 96,
+          "5": 321
+        },
+        "cap_histogram": {
+          "6": 922
+        },
+        "graph_histogram": {
+          "6": 922
+        },
+        "candidate_length_histogram": {
+          "5": 922
+        },
+        "final_cycles_truncated_by_stop_or_budget": 3,
+        "accepted_run_tokens_not_emitted": 9,
+        "unique_requests": 8,
+        "selected_verified_survival": {
+          "1": {
+            "count": 0,
+            "predicted_survival": null,
+            "observed_survival": null,
+            "brier": null
+          },
+          "5": {
+            "count": 0,
+            "predicted_survival": null,
+            "observed_survival": null,
+            "brier": null
+          },
+          "10": {
+            "count": 0,
+            "predicted_survival": null,
+            "observed_survival": null,
+            "brier": null
+          },
+          "15": {
+            "count": 0,
+            "predicted_survival": null,
+            "observed_survival": null,
+            "brier": null
+          }
+        }
+      },
+      "h0rv__d2-python__3de79785d761": {
+        "requests": 0,
+        "cycles": 668,
+        "accepted_drafts": 2113,
+        "actual_verified_draft_slots": 3340,
+        "nominal_proposed_drafts": 3340,
+        "nominal_acceptance_rate": 0.6326347305389222,
+        "actual_cap_acceptance_rate": 0.6326347305389222,
+        "accepted_drafts_per_cycle": 3.163173652694611,
+        "decode_committed_tokens": 2769,
+        "decode_committed_tokens_per_cycle": 4.145209580838324,
+        "output_tokens": null,
+        "al_output_tokens": null,
+        "prefill_only_requests": 0,
+        "prefill_only_output_tokens": 0,
+        "nsp_al": null,
+        "wide_cap_cycles": 0,
+        "wide_cap_fraction": 0.0,
+        "wide_graph_cycles": 0,
+        "wide_graph_fraction": 0.0,
+        "wide_graph_with_short_cap": 0,
+        "wide_graph_accepted_at_most_five": 0,
+        "accepted_drafts_beyond_five": 0,
+        "wide_cap_accepted_at_most_five": 0,
+        "accepted_histogram": {
+          "0": 71,
+          "1": 100,
+          "2": 90,
+          "3": 65,
+          "4": 72,
+          "5": 270
+        },
+        "cap_histogram": {
+          "6": 668
+        },
+        "graph_histogram": {
+          "6": 668
+        },
+        "candidate_length_histogram": {
+          "5": 668
+        },
+        "final_cycles_truncated_by_stop_or_budget": 7,
+        "accepted_run_tokens_not_emitted": 12,
+        "unique_requests": 8,
+        "selected_verified_survival": {
+          "1": {
+            "count": 0,
+            "predicted_survival": null,
+            "observed_survival": null,
+            "brier": null
+          },
+          "5": {
+            "count": 0,
+            "predicted_survival": null,
+            "observed_survival": null,
+            "brier": null
+          },
+          "10": {
+            "count": 0,
+            "predicted_survival": null,
+            "observed_survival": null,
+            "brier": null
+          },
+          "15": {
+            "count": 0,
+            "predicted_survival": null,
+            "observed_survival": null,
+            "brier": null
+          }
+        }
+      },
+      "jpadilla__django-rest-framework-xml__da33b6bd54e8": {
+        "requests": 0,
+        "cycles": 804,
+        "accepted_drafts": 2592,
+        "actual_verified_draft_slots": 4020,
+        "nominal_proposed_drafts": 4020,
+        "nominal_acceptance_rate": 0.6447761194029851,
+        "actual_cap_acceptance_rate": 0.6447761194029851,
+        "accepted_drafts_per_cycle": 3.2238805970149254,
+        "decode_committed_tokens": 3390,
+        "decode_committed_tokens_per_cycle": 4.2164179104477615,
+        "output_tokens": null,
+        "al_output_tokens": null,
+        "prefill_only_requests": 0,
+        "prefill_only_output_tokens": 0,
+        "nsp_al": null,
+        "wide_cap_cycles": 0,
+        "wide_cap_fraction": 0.0,
+        "wide_graph_cycles": 0,
+        "wide_graph_fraction": 0.0,
+        "wide_graph_with_short_cap": 0,
+        "wide_graph_accepted_at_most_five": 0,
+        "accepted_drafts_beyond_five": 0,
+        "wide_cap_accepted_at_most_five": 0,
+        "accepted_histogram": {
+          "0": 85,
+          "1": 119,
+          "2": 91,
+          "3": 82,
+          "4": 90,
+          "5": 337
+        },
+        "cap_histogram": {
+          "6": 804
+        },
+        "graph_histogram": {
+          "6": 804
+        },
+        "candidate_length_histogram": {
+          "5": 804
+        },
+        "final_cycles_truncated_by_stop_or_budget": 5,
+        "accepted_run_tokens_not_emitted": 6,
+        "unique_requests": 8,
+        "selected_verified_survival": {
+          "1": {
+            "count": 0,
+            "predicted_survival": null,
+            "observed_survival": null,
+            "brier": null
+          },
+          "5": {
+            "count": 0,
+            "predicted_survival": null,
+            "observed_survival": null,
+            "brier": null
+          },
+          "10": {
+            "count": 0,
+            "predicted_survival": null,
+            "observed_survival": null,
+            "brier": null
+          },
+          "15": {
+            "count": 0,
+            "predicted_survival": null,
+            "observed_survival": null,
+            "brier": null
+          }
+        }
+      },
+      "manrajgrover__halo__b76fa94abae4": {
+        "requests": 0,
+        "cycles": 848,
+        "accepted_drafts": 2449,
+        "actual_verified_draft_slots": 4240,
+        "nominal_proposed_drafts": 4240,
+        "nominal_acceptance_rate": 0.5775943396226415,
+        "actual_cap_acceptance_rate": 0.5775943396226415,
+        "accepted_drafts_per_cycle": 2.8879716981132075,
+        "decode_committed_tokens": 3277,
+        "decode_committed_tokens_per_cycle": 3.86438679245283,
+        "output_tokens": null,
+        "al_output_tokens": null,
+        "prefill_only_requests": 0,
+        "prefill_only_output_tokens": 0,
+        "nsp_al": null,
+        "wide_cap_cycles": 0,
+        "wide_cap_fraction": 0.0,
+        "wide_graph_cycles": 0,
+        "wide_graph_fraction": 0.0,
+        "wide_graph_with_short_cap": 0,
+        "wide_graph_accepted_at_most_five": 0,
+        "accepted_drafts_beyond_five": 0,
+        "wide_cap_accepted_at_most_five": 0,
+        "accepted_histogram": {
+          "0": 119,
+          "1": 152,
+          "2": 107,
+          "3": 93,
+          "4": 81,
+          "5": 296
+        },
+        "cap_histogram": {
+          "6": 848
+        },
+        "graph_histogram": {
+          "6": 848
+        },
+        "candidate_length_histogram": {
+          "5": 848
+        },
+        "final_cycles_truncated_by_stop_or_budget": 6,
+        "accepted_run_tokens_not_emitted": 20,
+        "unique_requests": 7,
+        "selected_verified_survival": {
+          "1": {
+            "count": 0,
+            "predicted_survival": null,
+            "observed_survival": null,
+            "brier": null
+          },
+          "5": {
+            "count": 0,
+            "predicted_survival": null,
+            "observed_survival": null,
+            "brier": null
+          },
+          "10": {
+            "count": 0,
+            "predicted_survival": null,
+            "observed_survival": null,
+            "brier": null
+          },
+          "15": {
+            "count": 0,
+            "predicted_survival": null,
+            "observed_survival": null,
+            "brier": null
+          }
+        }
+      },
+      "mattupstate__flask-principal__f46b75e42d9f": {
+        "requests": 0,
+        "cycles": 606,
+        "accepted_drafts": 1950,
+        "actual_verified_draft_slots": 3030,
+        "nominal_proposed_drafts": 3030,
+        "nominal_acceptance_rate": 0.6435643564356436,
+        "actual_cap_acceptance_rate": 0.6435643564356436,
+        "accepted_drafts_per_cycle": 3.217821782178218,
+        "decode_committed_tokens": 2551,
+        "decode_committed_tokens_per_cycle": 4.20957095709571,
+        "output_tokens": null,
+        "al_output_tokens": null,
+        "prefill_only_requests": 0,
+        "prefill_only_output_tokens": 0,
+        "nsp_al": null,
+        "wide_cap_cycles": 0,
+        "wide_cap_fraction": 0.0,
+        "wide_graph_cycles": 0,
+        "wide_graph_fraction": 0.0,
+        "wide_graph_with_short_cap": 0,
+        "wide_graph_accepted_at_most_five": 0,
+        "accepted_drafts_beyond_five": 0,
+        "wide_cap_accepted_at_most_five": 0,
+        "accepted_histogram": {
+          "0": 67,
+          "1": 82,
+          "2": 73,
+          "3": 75,
+          "4": 48,
+          "5": 261
+        },
+        "cap_histogram": {
+          "6": 606
+        },
+        "graph_histogram": {
+          "6": 606
+        },
+        "candidate_length_histogram": {
+          "5": 606
+        },
+        "final_cycles_truncated_by_stop_or_budget": 5,
+        "accepted_run_tokens_not_emitted": 5,
+        "unique_requests": 7,
+        "selected_verified_survival": {
+          "1": {
+            "count": 0,
+            "predicted_survival": null,
+            "observed_survival": null,
+            "brier": null
+          },
+          "5": {
+            "count": 0,
+            "predicted_survival": null,
+            "observed_survival": null,
+            "brier": null
+          },
+          "10": {
+            "count": 0,
+            "predicted_survival": null,
+            "observed_survival": null,
+            "brier": null
+          },
+          "15": {
+            "count": 0,
+            "predicted_survival": null,
+            "observed_survival": null,
+            "brier": null
+          }
+        }
+      },
+      "mkaz__termgraph__8ed81e21ce07": {
+        "requests": 0,
+        "cycles": 775,
+        "accepted_drafts": 2625,
+        "actual_verified_draft_slots": 3875,
+        "nominal_proposed_drafts": 3875,
+        "nominal_acceptance_rate": 0.6774193548387096,
+        "actual_cap_acceptance_rate": 0.6774193548387096,
+        "accepted_drafts_per_cycle": 3.3870967741935485,
+        "decode_committed_tokens": 3387,
+        "decode_committed_tokens_per_cycle": 4.370322580645161,
+        "output_tokens": null,
+        "al_output_tokens": null,
+        "prefill_only_requests": 0,
+        "prefill_only_output_tokens": 0,
+        "nsp_al": null,
+        "wide_cap_cycles": 0,
+        "wide_cap_fraction": 0.0,
+        "wide_graph_cycles": 0,
+        "wide_graph_fraction": 0.0,
+        "wide_graph_with_short_cap": 0,
+        "wide_graph_accepted_at_most_five": 0,
+        "accepted_drafts_beyond_five": 0,
+        "wide_cap_accepted_at_most_five": 0,
+        "accepted_histogram": {
+          "0": 81,
+          "1": 96,
+          "2": 78,
+          "3": 78,
+          "4": 71,
+          "5": 371
+        },
+        "cap_histogram": {
+          "6": 775
+        },
+        "graph_histogram": {
+          "6": 775
+        },
+        "candidate_length_histogram": {
+          "5": 775
+        },
+        "final_cycles_truncated_by_stop_or_budget": 6,
+        "accepted_run_tokens_not_emitted": 13,
+        "unique_requests": 7,
+        "selected_verified_survival": {
+          "1": {
+            "count": 0,
+            "predicted_survival": null,
+            "observed_survival": null,
+            "brier": null
+          },
+          "5": {
+            "count": 0,
+            "predicted_survival": null,
+            "observed_survival": null,
+            "brier": null
+          },
+          "10": {
+            "count": 0,
+            "predicted_survival": null,
+            "observed_survival": null,
+            "brier": null
+          },
+          "15": {
+            "count": 0,
+            "predicted_survival": null,
+            "observed_survival": null,
+            "brier": null
+          }
+        }
+      },
+      "mpytools__mplotutils__c64fe3d766b3": {
+        "requests": 0,
+        "cycles": 719,
+        "accepted_drafts": 2127,
+        "actual_verified_draft_slots": 3595,
+        "nominal_proposed_drafts": 3595,
+        "nominal_acceptance_rate": 0.5916550764951322,
+        "actual_cap_acceptance_rate": 0.5916550764951322,
+        "accepted_drafts_per_cycle": 2.9582753824756605,
+        "decode_committed_tokens": 2838,
+        "decode_committed_tokens_per_cycle": 3.9471488178025034,
+        "output_tokens": null,
+        "al_output_tokens": null,
+        "prefill_only_requests": 0,
+        "prefill_only_output_tokens": 0,
+        "nsp_al": null,
+        "wide_cap_cycles": 0,
+        "wide_cap_fraction": 0.0,
+        "wide_graph_cycles": 0,
+        "wide_graph_fraction": 0.0,
+        "wide_graph_with_short_cap": 0,
+        "wide_graph_accepted_at_most_five": 0,
+        "accepted_drafts_beyond_five": 0,
+        "wide_cap_accepted_at_most_five": 0,
+        "accepted_histogram": {
+          "0": 88,
+          "1": 120,
+          "2": 94,
+          "3": 92,
+          "4": 82,
+          "5": 243
+        },
+        "cap_histogram": {
+          "6": 719
+        },
+        "graph_histogram": {
+          "6": 719
+        },
+        "candidate_length_histogram": {
+          "5": 719
+        },
+        "final_cycles_truncated_by_stop_or_budget": 5,
+        "accepted_run_tokens_not_emitted": 8,
+        "unique_requests": 7,
+        "selected_verified_survival": {
+          "1": {
+            "count": 0,
+            "predicted_survival": null,
+            "observed_survival": null,
+            "brier": null
+          },
+          "5": {
+            "count": 0,
+            "predicted_survival": null,
+            "observed_survival": null,
+            "brier": null
+          },
+          "10": {
+            "count": 0,
+            "predicted_survival": null,
+            "observed_survival": null,
+            "brier": null
+          },
+          "15": {
+            "count": 0,
+            "predicted_survival": null,
+            "observed_survival": null,
+            "brier": null
+          }
+        }
+      },
+      "openwisp__netdiff__10f8f162da5c": {
+        "requests": 0,
+        "cycles": 834,
+        "accepted_drafts": 2598,
+        "actual_verified_draft_slots": 4170,
+        "nominal_proposed_drafts": 4170,
+        "nominal_acceptance_rate": 0.6230215827338129,
+        "actual_cap_acceptance_rate": 0.6230215827338129,
+        "accepted_drafts_per_cycle": 3.115107913669065,
+        "decode_committed_tokens": 3412,
+        "decode_committed_tokens_per_cycle": 4.091127098321343,
+        "output_tokens": null,
+        "al_output_tokens": null,
+        "prefill_only_requests": 0,
+        "prefill_only_output_tokens": 0,
+        "nsp_al": null,
+        "wide_cap_cycles": 0,
+        "wide_cap_fraction": 0.0,
+        "wide_graph_cycles": 0,
+        "wide_graph_fraction": 0.0,
+        "wide_graph_with_short_cap": 0,
+        "wide_graph_accepted_at_most_five": 0,
+        "accepted_drafts_beyond_five": 0,
+        "wide_cap_accepted_at_most_five": 0,
+        "accepted_histogram": {
+          "0": 87,
+          "1": 117,
+          "2": 125,
+          "3": 107,
+          "4": 80,
+          "5": 318
+        },
+        "cap_histogram": {
+          "6": 834
+        },
+        "graph_histogram": {
+          "6": 834
+        },
+        "candidate_length_histogram": {
+          "5": 834
+        },
+        "final_cycles_truncated_by_stop_or_budget": 7,
+        "accepted_run_tokens_not_emitted": 20,
+        "unique_requests": 7,
+        "selected_verified_survival": {
+          "1": {
+            "count": 0,
+            "predicted_survival": null,
+            "observed_survival": null,
+            "brier": null
+          },
+          "5": {
+            "count": 0,
+            "predicted_survival": null,
+            "observed_survival": null,
+            "brier": null
+          },
+          "10": {
+            "count": 0,
+            "predicted_survival": null,
+            "observed_survival": null,
+            "brier": null
+          },
+          "15": {
+            "count": 0,
+            "predicted_survival": null,
+            "observed_survival": null,
+            "brier": null
+          }
+        }
+      },
+      "pallets-eco__flask-principal__f46b75e42d9f": {
+        "requests": 0,
+        "cycles": 974,
+        "accepted_drafts": 2607,
+        "actual_verified_draft_slots": 4870,
+        "nominal_proposed_drafts": 4870,
+        "nominal_acceptance_rate": 0.5353182751540041,
+        "actual_cap_acceptance_rate": 0.5353182751540041,
+        "accepted_drafts_per_cycle": 2.6765913757700206,
+        "decode_committed_tokens": 3570,
+        "decode_committed_tokens_per_cycle": 3.6652977412731005,
+        "output_tokens": null,
+        "al_output_tokens": null,
+        "prefill_only_requests": 0,
+        "prefill_only_output_tokens": 0,
+        "nsp_al": null,
+        "wide_cap_cycles": 0,
+        "wide_cap_fraction": 0.0,
+        "wide_graph_cycles": 0,
+        "wide_graph_fraction": 0.0,
+        "wide_graph_with_short_cap": 0,
+        "wide_graph_accepted_at_most_five": 0,
+        "accepted_drafts_beyond_five": 0,
+        "wide_cap_accepted_at_most_five": 0,
+        "accepted_histogram": {
+          "0": 168,
+          "1": 154,
+          "2": 149,
+          "3": 135,
+          "4": 90,
+          "5": 278
+        },
+        "cap_histogram": {
+          "6": 974
+        },
+        "graph_histogram": {
+          "6": 974
+        },
+        "candidate_length_histogram": {
+          "5": 974
+        },
+        "final_cycles_truncated_by_stop_or_budget": 7,
+        "accepted_run_tokens_not_emitted": 11,
+        "unique_requests": 8,
+        "selected_verified_survival": {
+          "1": {
+            "count": 0,
+            "predicted_survival": null,
+            "observed_survival": null,
+            "brier": null
+          },
+          "5": {
+            "count": 0,
+            "predicted_survival": null,
+            "observed_survival": null,
+            "brier": null
+          },
+          "10": {
+            "count": 0,
+            "predicted_survival": null,
+            "observed_survival": null,
+            "brier": null
+          },
+          "15": {
+            "count": 0,
+            "predicted_survival": null,
+            "observed_survival": null,
+            "brier": null
+          }
+        }
+      },
+      "podhmo__alchemyjsonschema__239822ad0685": {
+        "requests": 0,
+        "cycles": 898,
+        "accepted_drafts": 2695,
+        "actual_verified_draft_slots": 4490,
+        "nominal_proposed_drafts": 4490,
+        "nominal_acceptance_rate": 0.6002227171492205,
+        "actual_cap_acceptance_rate": 0.6002227171492205,
+        "accepted_drafts_per_cycle": 3.0011135857461024,
+        "decode_committed_tokens": 3577,
+        "decode_committed_tokens_per_cycle": 3.983296213808463,
+        "output_tokens": null,
+        "al_output_tokens": null,
+        "prefill_only_requests": 0,
+        "prefill_only_output_tokens": 0,
+        "nsp_al": null,
+        "wide_cap_cycles": 0,
+        "wide_cap_fraction": 0.0,
+        "wide_graph_cycles": 0,
+        "wide_graph_fraction": 0.0,
+        "wide_graph_with_short_cap": 0,
+        "wide_graph_accepted_at_most_five": 0,
+        "accepted_drafts_beyond_five": 0,
+        "wide_cap_accepted_at_most_five": 0,
+        "accepted_histogram": {
+          "0": 126,
+          "1": 134,
+          "2": 108,
+          "3": 105,
+          "4": 95,
+          "5": 330
+        },
+        "cap_histogram": {
+          "6": 898
+        },
+        "graph_histogram": {
+          "6": 898
+        },
+        "candidate_length_histogram": {
+          "5": 898
+        },
+        "final_cycles_truncated_by_stop_or_budget": 5,
+        "accepted_run_tokens_not_emitted": 16,
+        "unique_requests": 7,
+        "selected_verified_survival": {
+          "1": {
+            "count": 0,
+            "predicted_survival": null,
+            "observed_survival": null,
+            "brier": null
+          },
+          "5": {
+            "count": 0,
+            "predicted_survival": null,
+            "observed_survival": null,
+            "brier": null
+          },
+          "10": {
+            "count": 0,
+            "predicted_survival": null,
+            "observed_survival": null,
+            "brier": null
+          },
+          "15": {
+            "count": 0,
+            "predicted_survival": null,
+            "observed_survival": null,
+            "brier": null
+          }
+        }
+      },
+      "vega__altair_tiles__56317a2bda07": {
+        "requests": 0,
+        "cycles": 776,
+        "accepted_drafts": 2316,
+        "actual_verified_draft_slots": 3880,
+        "nominal_proposed_drafts": 3880,
+        "nominal_acceptance_rate": 0.5969072164948453,
+        "actual_cap_acceptance_rate": 0.5969072164948453,
+        "accepted_drafts_per_cycle": 2.984536082474227,
+        "decode_committed_tokens": 3080,
+        "decode_committed_tokens_per_cycle": 3.9690721649484537,
+        "output_tokens": null,
+        "al_output_tokens": null,
+        "prefill_only_requests": 0,
+        "prefill_only_output_tokens": 0,
+        "nsp_al": null,
+        "wide_cap_cycles": 0,
+        "wide_cap_fraction": 0.0,
+        "wide_graph_cycles": 0,
+        "wide_graph_fraction": 0.0,
+        "wide_graph_with_short_cap": 0,
+        "wide_graph_accepted_at_most_five": 0,
+        "accepted_drafts_beyond_five": 0,
+        "wide_cap_accepted_at_most_five": 0,
+        "accepted_histogram": {
+          "0": 109,
+          "1": 113,
+          "2": 91,
+          "3": 116,
+          "4": 62,
+          "5": 285
+        },
+        "cap_histogram": {
+          "6": 776
+        },
+        "graph_histogram": {
+          "6": 776
+        },
+        "candidate_length_histogram": {
+          "5": 776
+        },
+        "final_cycles_truncated_by_stop_or_budget": 6,
+        "accepted_run_tokens_not_emitted": 12,
+        "unique_requests": 8,
+        "selected_verified_survival": {
+          "1": {
+            "count": 0,
+            "predicted_survival": null,
+            "observed_survival": null,
+            "brier": null
+          },
+          "5": {
+            "count": 0,
+            "predicted_survival": null,
+            "observed_survival": null,
+            "brier": null
+          },
+          "10": {
+            "count": 0,
+            "predicted_survival": null,
+            "observed_survival": null,
+            "brier": null
+          },
+          "15": {
+            "count": 0,
+            "predicted_survival": null,
+            "observed_survival": null,
+            "brier": null
+          }
+        }
+      },
+      "wearespindle__django-ranged-fileresponse__8f1fcd29b321": {
+        "requests": 0,
+        "cycles": 803,
+        "accepted_drafts": 2708,
+        "actual_verified_draft_slots": 4015,
+        "nominal_proposed_drafts": 4015,
+        "nominal_acceptance_rate": 0.6744707347447073,
+        "actual_cap_acceptance_rate": 0.6744707347447073,
+        "accepted_drafts_per_cycle": 3.372353673723537,
+        "decode_committed_tokens": 3499,
+        "decode_committed_tokens_per_cycle": 4.357409713574097,
+        "output_tokens": null,
+        "al_output_tokens": null,
+        "prefill_only_requests": 0,
+        "prefill_only_output_tokens": 0,
+        "nsp_al": null,
+        "wide_cap_cycles": 0,
+        "wide_cap_fraction": 0.0,
+        "wide_graph_cycles": 0,
+        "wide_graph_fraction": 0.0,
+        "wide_graph_with_short_cap": 0,
+        "wide_graph_accepted_at_most_five": 0,
+        "accepted_drafts_beyond_five": 0,
+        "wide_cap_accepted_at_most_five": 0,
+        "accepted_histogram": {
+          "0": 80,
+          "1": 87,
+          "2": 100,
+          "3": 88,
+          "4": 83,
+          "5": 365
+        },
+        "cap_histogram": {
+          "6": 803
+        },
+        "graph_histogram": {
+          "6": 803
+        },
+        "candidate_length_histogram": {
+          "5": 803
+        },
+        "final_cycles_truncated_by_stop_or_budget": 7,
+        "accepted_run_tokens_not_emitted": 12,
+        "unique_requests": 9,
+        "selected_verified_survival": {
+          "1": {
+            "count": 0,
+            "predicted_survival": null,
+            "observed_survival": null,
+            "brier": null
+          },
+          "5": {
+            "count": 0,
+            "predicted_survival": null,
+            "observed_survival": null,
+            "brier": null
+          },
+          "10": {
+            "count": 0,
+            "predicted_survival": null,
+            "observed_survival": null,
+            "brier": null
+          },
+          "15": {
+            "count": 0,
+            "predicted_survival": null,
+            "observed_survival": null,
+            "brier": null
+          }
+        }
+      },
+      "yutanagano__sceptr__8c1fa02ec4f9": {
+        "requests": 0,
+        "cycles": 903,
+        "accepted_drafts": 2485,
+        "actual_verified_draft_slots": 4515,
+        "nominal_proposed_drafts": 4515,
+        "nominal_acceptance_rate": 0.5503875968992248,
+        "actual_cap_acceptance_rate": 0.5503875968992248,
+        "accepted_drafts_per_cycle": 2.751937984496124,
+        "decode_committed_tokens": 3376,
+        "decode_committed_tokens_per_cycle": 3.7386489479512734,
+        "output_tokens": null,
+        "al_output_tokens": null,
+        "prefill_only_requests": 0,
+        "prefill_only_output_tokens": 0,
+        "nsp_al": null,
+        "wide_cap_cycles": 0,
+        "wide_cap_fraction": 0.0,
+        "wide_graph_cycles": 0,
+        "wide_graph_fraction": 0.0,
+        "wide_graph_with_short_cap": 0,
+        "wide_graph_accepted_at_most_five": 0,
+        "accepted_drafts_beyond_five": 0,
+        "wide_cap_accepted_at_most_five": 0,
+        "accepted_histogram": {
+          "0": 144,
+          "1": 159,
+          "2": 130,
+          "3": 100,
+          "4": 84,
+          "5": 286
+        },
+        "cap_histogram": {
+          "6": 903
+        },
+        "graph_histogram": {
+          "6": 903
+        },
+        "candidate_length_histogram": {
+          "5": 903
+        },
+        "final_cycles_truncated_by_stop_or_budget": 6,
+        "accepted_run_tokens_not_emitted": 12,
+        "unique_requests": 8,
+        "selected_verified_survival": {
+          "1": {
+            "count": 0,
+            "predicted_survival": null,
+            "observed_survival": null,
+            "brier": null
+          },
+          "5": {
+            "count": 0,
+            "predicted_survival": null,
+            "observed_survival": null,
+            "brier": null
+          },
+          "10": {
+            "count": 0,
+            "predicted_survival": null,
+            "observed_survival": null,
+            "brier": null
+          },
+          "15": {
+            "count": 0,
+            "predicted_survival": null,
+            "observed_survival": null,
+            "brier": null
+          }
+        }
+      }
+    },
+    "selected_verified_survival": {
+      "1": {
+        "count": 0,
+        "predicted_survival": null,
+        "observed_survival": null,
+        "brier": null
+      },
+      "5": {
+        "count": 0,
+        "predicted_survival": null,
+        "observed_survival": null,
+        "brier": null
+      },
+      "10": {
+        "count": 0,
+        "predicted_survival": null,
+        "observed_survival": null,
+        "brier": null
+      },
+      "15": {
+        "count": 0,
+        "predicted_survival": null,
+        "observed_survival": null,
+        "brier": null
+      }
+    }
+  },
+  "hybrid": {
+    "requests": 121,
+    "cycles": 11903,
+    "accepted_drafts": 39743,
+    "actual_verified_draft_slots": 66010,
+    "nominal_proposed_drafts": 178545,
+    "nominal_acceptance_rate": 0.22259374387409336,
+    "actual_cap_acceptance_rate": 0.6020754431146796,
+    "accepted_drafts_per_cycle": 3.3389061581114006,
+    "decode_committed_tokens": 51396,
+    "decode_committed_tokens_per_cycle": 4.317903049651348,
+    "output_tokens": 51517,
+    "al_output_tokens": 51517,
+    "prefill_only_requests": 0,
+    "prefill_only_output_tokens": 0,
+    "nsp_al": 4.3280685541460135,
+    "wide_cap_cycles": 653,
+    "wide_cap_fraction": 0.05486011929765605,
+    "wide_graph_cycles": 2456,
+    "wide_graph_fraction": 0.2063345375115517,
+    "wide_graph_with_short_cap": 1803,
+    "wide_graph_accepted_at_most_five": 1913,
+    "accepted_drafts_beyond_five": 3777,
+    "wide_cap_accepted_at_most_five": 110,
+    "accepted_histogram": {
+      "0": 1550,
+      "1": 1740,
+      "2": 1600,
+      "3": 1408,
+      "4": 1223,
+      "5": 3839,
+      "6": 51,
+      "7": 47,
+      "8": 36,
+      "9": 40,
+      "10": 26,
+      "11": 28,
+      "12": 10,
+      "13": 19,
+      "14": 16,
+      "15": 270
+    },
+    "cap_histogram": {
+      "6": 11250,
+      "8": 1,
+      "13": 5,
+      "14": 6,
+      "16": 641
+    },
+    "graph_histogram": {
+      "6": 9447,
+      "16": 2456
+    },
+    "candidate_length_histogram": {
+      "5": 11250,
+      "7": 1,
+      "12": 5,
+      "13": 6,
+      "15": 641
+    },
+    "final_cycles_truncated_by_stop_or_budget": 99,
+    "accepted_run_tokens_not_emitted": 250,
+    "prefix_alignment_ctx_minus_dump_prefix": {
+      "1": 11903
+    },
+    "excluded_decisions": [
+      {
+        "request_id": "nsp-90cdc9341eb64b59b343bac8c8aeabaf",
+        "forward_ct": 55,
+        "prefix_len": 6878,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-90ec1183f6f74f38820d004132e894bd",
+        "forward_ct": 74,
+        "prefix_len": 3767,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-b94201574450435eafbac47a7d9177b3",
+        "forward_ct": 259,
+        "prefix_len": 10917,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-4daa380dc1614a669c32b434daa52c48",
+        "forward_ct": 280,
+        "prefix_len": 13106,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-4510b5aad2bc436fa01c2bf1fa074980",
+        "forward_ct": 417,
+        "prefix_len": 12807,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-bdd32e742c084fbab2662d645482b548",
+        "forward_ct": 509,
+        "prefix_len": 12746,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-1655d046b7994f56b802eb633ba28125",
+        "forward_ct": 555,
+        "prefix_len": 13049,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-55a8e5d3359b469e89c3f113cb4cb766",
+        "forward_ct": 581,
+        "prefix_len": 11465,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-c3c9d003b95e4f569b8f1915e28901ec",
+        "forward_ct": 605,
+        "prefix_len": 12027,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-cdce4edca8ce40088364a91a06bf75d5",
+        "forward_ct": 624,
+        "prefix_len": 12832,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-4b0139c3f53142acb9105c4ed61c2c05",
+        "forward_ct": 637,
+        "prefix_len": 20515,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-a23a6c348dcb4a3cb328ba7c2451abd2",
+        "forward_ct": 751,
+        "prefix_len": 20991,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-1701f51aaacc4e4a9c76b5127907f18d",
+        "forward_ct": 859,
+        "prefix_len": 20994,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-95b53bde2b3447aaa0b4c8e0bbee5511",
+        "forward_ct": 1112,
+        "prefix_len": 20991,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-15eff13e62644138a52e9d2ec280274b",
+        "forward_ct": 1231,
+        "prefix_len": 20995,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-1978e154b3074dc2a3c6bee9495e3085",
+        "forward_ct": 1465,
+        "prefix_len": 20994,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-3b49817ec61e453a8b8878287e2deb84",
+        "forward_ct": 1581,
+        "prefix_len": 20994,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-2de3798a7dad47c9bf862bd2303dc205",
+        "forward_ct": 1673,
+        "prefix_len": 20976,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-12137b081a1f4401af888a8de0020e4c",
+        "forward_ct": 1794,
+        "prefix_len": 20991,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-2fbb8c8463ab41db95ce3b9ad50f25f0",
+        "forward_ct": 1971,
+        "prefix_len": 21674,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-fa260d2b814246efbc4ecb1eddfd87aa",
+        "forward_ct": 2387,
+        "prefix_len": 29183,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-f45de87a691c4e4c8d126738ba702757",
+        "forward_ct": 2679,
+        "prefix_len": 29187,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-947e14ffb5d44dc28e619ac7a1c4518d",
+        "forward_ct": 2814,
+        "prefix_len": 29185,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-32cc9883bb4f4f7297b5fe7114421e0d",
+        "forward_ct": 2901,
+        "prefix_len": 29630,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-c6999ccb6bea422ea904e535b0136454",
+        "forward_ct": 3025,
+        "prefix_len": 29184,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-7799ca2c928d44e7ae664d54defd7e8e",
+        "forward_ct": 3154,
+        "prefix_len": 29186,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-d347858b41774546bed03762f0222d05",
+        "forward_ct": 3293,
+        "prefix_len": 29186,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-69d8863dffbf4132abcf461be53d6d5c",
+        "forward_ct": 3410,
+        "prefix_len": 29192,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-d486dcbf5fb746a3bd7aebbb57f81d5e",
+        "forward_ct": 3529,
+        "prefix_len": 29184,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-036128c913c74759a28ecc5efaa28486",
+        "forward_ct": 3677,
+        "prefix_len": 29186,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-9c7793de371241bca637b11bcefb5ffd",
+        "forward_ct": 3913,
+        "prefix_len": 29185,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-984b00e118c741b19718802b965fa98b",
+        "forward_ct": 4044,
+        "prefix_len": 29183,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-9fdb241342634d1f98ffdf882d7817b9",
+        "forward_ct": 4346,
+        "prefix_len": 29185,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-e5d471db1c18484ebce56384a455148e",
+        "forward_ct": 4371,
+        "prefix_len": 36761,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-86b4b5ecdb924c97b188e02754aa83b9",
+        "forward_ct": 4402,
+        "prefix_len": 36629,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-f1218ae538684aa2acd212c8d597f3c1",
+        "forward_ct": 4566,
+        "prefix_len": 37375,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-1f681c0ac6554fdf9cb6e454c80bf2b4",
+        "forward_ct": 4698,
+        "prefix_len": 37377,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-bec28e061f0245d0b1418063e7ec6965",
+        "forward_ct": 4964,
+        "prefix_len": 37375,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-9f26ce6224364137bd1a416eacb9177d",
+        "forward_ct": 5093,
+        "prefix_len": 37383,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-6afb0e2f14bf40c18a95bfd536ea7359",
+        "forward_ct": 5157,
+        "prefix_len": 37153,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-acf7ac6c78c84716a35e482a6718c89c",
+        "forward_ct": 5294,
+        "prefix_len": 37376,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-1a1478d101944b9d84a66584741b2ddc",
+        "forward_ct": 5514,
+        "prefix_len": 37402,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-3312b23f3a39435d9ded1dfc360f01d8",
+        "forward_ct": 5644,
+        "prefix_len": 37375,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-c86f5abd3e3a4c68a9c4cb16e0b2f193",
+        "forward_ct": 5742,
+        "prefix_len": 37378,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-0a3e30bb4da84c67abe9cf548760192c",
+        "forward_ct": 6006,
+        "prefix_len": 37378,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-03ed265440d94af0a7a274878f4ba339",
+        "forward_ct": 6165,
+        "prefix_len": 37375,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-451ec225d9a24309a77e8204afc977b2",
+        "forward_ct": 6394,
+        "prefix_len": 45568,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-5c315de30720442ca359306af31c6d9d",
+        "forward_ct": 6549,
+        "prefix_len": 45702,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-faaad7f820924e968801d4e0c37d99e5",
+        "forward_ct": 6676,
+        "prefix_len": 45571,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-d725d585d7d14d9580286fc7db748ce7",
+        "forward_ct": 6803,
+        "prefix_len": 45569,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-9c16943d5f7544bcb282340f804e05f3",
+        "forward_ct": 6955,
+        "prefix_len": 45568,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-7c318913b131442ea73020448b0417a3",
+        "forward_ct": 6986,
+        "prefix_len": 45143,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-820c061eaf0c4565b3d9060066a21da8",
+        "forward_ct": 7123,
+        "prefix_len": 45570,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-312208d1659747f6b2fec96436f61067",
+        "forward_ct": 7153,
+        "prefix_len": 44556,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-05eb2d4673f6497592e8fe1e0dec039b",
+        "forward_ct": 7252,
+        "prefix_len": 45569,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-befb3344dd61452e939cfe608695c8fc",
+        "forward_ct": 7414,
+        "prefix_len": 45568,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-614429ce4c344d75b784dc5b5c46c033",
+        "forward_ct": 7811,
+        "prefix_len": 45513,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-0f5c6f3f2a3a41438e61e4b7bad433f0",
+        "forward_ct": 7858,
+        "prefix_len": 45323,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-449e8f3575d5489c98f7a5d65e389e28",
+        "forward_ct": 8125,
+        "prefix_len": 53759,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-7edeea219cc04c3a909039e06e94b7a5",
+        "forward_ct": 8392,
+        "prefix_len": 53910,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-5876ba1108cd4c099d98907d7be67f1c",
+        "forward_ct": 8533,
+        "prefix_len": 53760,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-8b74b6a554c44b13bdecc8918fdc05e9",
+        "forward_ct": 8681,
+        "prefix_len": 53759,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-5bee65b735a84484ab7d792b84e689bc",
+        "forward_ct": 8769,
+        "prefix_len": 53760,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-192214fff0c24462b819784cb6f6f21a",
+        "forward_ct": 8795,
+        "prefix_len": 53051,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-73376127f49d4967b6f3b596b8d616b2",
+        "forward_ct": 8885,
+        "prefix_len": 53594,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-46dc26da0bba4b539aba353074d70346",
+        "forward_ct": 9098,
+        "prefix_len": 53647,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-6abd09e4251b4389a20587f6760a6394",
+        "forward_ct": 9249,
+        "prefix_len": 53762,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-d772d7f741f24e0d816470086dca49a9",
+        "forward_ct": 9371,
+        "prefix_len": 53759,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-0b152d1d3ac64bbebd61830c9e474b73",
+        "forward_ct": 9410,
+        "prefix_len": 53542,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-dab5500317914b98990a4c12b033e22c",
+        "forward_ct": 9534,
+        "prefix_len": 54300,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-0999f8455e2b4b1db30a99ea096a07d9",
+        "forward_ct": 9655,
+        "prefix_len": 53760,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-0c2d8fd396a74124a04bebd438895eaa",
+        "forward_ct": 9810,
+        "prefix_len": 53761,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-12eb7620c9ad4cbf84d7d6108a3898f6",
+        "forward_ct": 9973,
+        "prefix_len": 61955,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-5d21f423c35c452191689ed7c1498c82",
+        "forward_ct": 10141,
+        "prefix_len": 62057,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-45dc9d3d619e4f74ad4b5ca018f7e8de",
+        "forward_ct": 10454,
+        "prefix_len": 61951,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-71ab298e2d4e4003a2d8eef51751f2da",
+        "forward_ct": 10854,
+        "prefix_len": 61954,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-064ba0a187e74a6b9078e16a3d0bb53b",
+        "forward_ct": 10920,
+        "prefix_len": 61747,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-b74c975594a64d5db1b9dd71c2b36b6c",
+        "forward_ct": 10970,
+        "prefix_len": 61763,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-5e1bb46fda3042be80f819b47c5c537b",
+        "forward_ct": 11004,
+        "prefix_len": 61163,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-315770458d414666af5ce6ce701496a5",
+        "forward_ct": 11136,
+        "prefix_len": 61953,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-49e10a8a54334f9cbbe5f9a671049367",
+        "forward_ct": 11298,
+        "prefix_len": 61275,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-36dbe6e8c8434371a2363e560776c5bb",
+        "forward_ct": 11466,
+        "prefix_len": 61953,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-e35b2136938a42629ded18989522858c",
+        "forward_ct": 11504,
+        "prefix_len": 61575,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-2b0f11c960c34244a79f42967f18e9c0",
+        "forward_ct": 11616,
+        "prefix_len": 61814,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-4bfdd05f003f4995a14bca48acc02a6f",
+        "forward_ct": 11689,
+        "prefix_len": 65928,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-d7bae7ce054f46bdb50bd0acb3b5d77a",
+        "forward_ct": 11752,
+        "prefix_len": 65760,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-92c38cae42e84ec3988c1727b5445f86",
+        "forward_ct": 11860,
+        "prefix_len": 66047,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-24847b15bc89412b8bb946baf62dd4df",
+        "forward_ct": 12141,
+        "prefix_len": 66049,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-97e18b84b1da4b848e760493c293395e",
+        "forward_ct": 12352,
+        "prefix_len": 65712,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-06ffe6aed6da421d90ba91baf854aa19",
+        "forward_ct": 12589,
+        "prefix_len": 65804,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-c9a5939a3f664d45902c110d69b706c9",
+        "forward_ct": 12681,
+        "prefix_len": 65825,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-b11d1a65a62c475fba64c0e4e56b218e",
+        "forward_ct": 12833,
+        "prefix_len": 66047,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-68a7c4d6be0b4adf814e886b37c615f8",
+        "forward_ct": 12882,
+        "prefix_len": 65855,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-8979005f54f3477cae092ce34f2d4ea7",
+        "forward_ct": 13059,
+        "prefix_len": 66047,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-fa7f0f9d76c04ca196a87cdeeb25e360",
+        "forward_ct": 13142,
+        "prefix_len": 66133,
+        "reason": "uncommitted overlap observation"
+      },
+      {
+        "request_id": "nsp-1d689c439b304648bba009c2b0f1e79e",
+        "forward_ct": 13259,
+        "prefix_len": 66051,
+        "reason": "uncommitted overlap observation"
+      }
+    ],
+    "excluded_decision_count": 96,
+    "unmeasured_requests_in_dump": 2,
+    "by_source": {
+      "extension": {
+        "requests": 0,
+        "cycles": 653,
+        "accepted_drafts": 6981,
+        "actual_verified_draft_slots": 9760,
+        "nominal_proposed_drafts": 9795,
+        "nominal_acceptance_rate": 0.7127105666156203,
+        "actual_cap_acceptance_rate": 0.715266393442623,
+        "accepted_drafts_per_cycle": 10.690658499234303,
+        "decode_committed_tokens": 7544,
+        "decode_committed_tokens_per_cycle": 11.552833078101072,
+        "output_tokens": null,
+        "al_output_tokens": null,
+        "prefill_only_requests": 0,
+        "prefill_only_output_tokens": 0,
+        "nsp_al": null,
+        "wide_cap_cycles": 653,
+        "wide_cap_fraction": 1.0,
+        "wide_graph_cycles": 653,
+        "wide_graph_fraction": 1.0,
+        "wide_graph_with_short_cap": 0,
+        "wide_graph_accepted_at_most_five": 110,
+        "accepted_drafts_beyond_five": 3777,
+        "wide_cap_accepted_at_most_five": 110,
+        "accepted_histogram": {
+          "0": 3,
+          "1": 5,
+          "2": 4,
+          "3": 3,
+          "4": 8,
+          "5": 87,
+          "6": 51,
+          "7": 47,
+          "8": 36,
+          "9": 40,
+          "10": 26,
+          "11": 28,
+          "12": 10,
+          "13": 19,
+          "14": 16,
+          "15": 270
+        },
+        "cap_histogram": {
+          "8": 1,
+          "13": 5,
+          "14": 6,
+          "16": 641
+        },
+        "graph_histogram": {
+          "16": 653
+        },
+        "candidate_length_histogram": {
+          "7": 1,
+          "12": 5,
+          "13": 6,
+          "15": 641
+        },
+        "final_cycles_truncated_by_stop_or_budget": 33,
+        "accepted_run_tokens_not_emitted": 90,
+        "unique_requests": 114,
+        "selected_verified_survival": {
+          "1": {
+            "count": 653,
+            "predicted_survival": 0.9952335375191425,
+            "observed_survival": 0.9954058192955589,
+            "brier": 0.004533234594180704
+          },
+          "5": {
+            "count": 653,
+            "predicted_survival": 0.925856202143951,
+            "observed_survival": 0.9647779479326187,
+            "brier": 0.04542288316998468
+          },
+          "10": {
+            "count": 652,
+            "predicted_survival": 0.6992111963190184,
+            "observed_survival": 0.5659509202453987,
+            "brier": 0.30948052151840494
+          },
+          "15": {
+            "count": 641,
+            "predicted_survival": 0.6404028081123245,
+            "observed_survival": 0.42121684867394693,
+            "brier": 0.38448412262090487
+          }
+        }
+      },
+      "mtp": {
+        "requests": 0,
+        "cycles": 11250,
+        "accepted_drafts": 32762,
+        "actual_verified_draft_slots": 56250,
+        "nominal_proposed_drafts": 168750,
+        "nominal_acceptance_rate": 0.1941451851851852,
+        "actual_cap_acceptance_rate": 0.5824355555555556,
+        "accepted_drafts_per_cycle": 2.912177777777778,
+        "decode_committed_tokens": 43852,
+        "decode_committed_tokens_per_cycle": 3.8979555555555554,
+        "output_tokens": null,
+        "al_output_tokens": null,
+        "prefill_only_requests": 0,
+        "prefill_only_output_tokens": 0,
+        "nsp_al": null,
+        "wide_cap_cycles": 0,
+        "wide_cap_fraction": 0.0,
+        "wide_graph_cycles": 1803,
+        "wide_graph_fraction": 0.16026666666666667,
+        "wide_graph_with_short_cap": 1803,
+        "wide_graph_accepted_at_most_five": 1803,
+        "accepted_drafts_beyond_five": 0,
+        "wide_cap_accepted_at_most_five": 0,
+        "accepted_histogram": {
+          "0": 1547,
+          "1": 1735,
+          "2": 1596,
+          "3": 1405,
+          "4": 1215,
+          "5": 3752
+        },
+        "cap_histogram": {
+          "6": 11250
+        },
+        "graph_histogram": {
+          "6": 9447,
+          "16": 1803
+        },
+        "candidate_length_histogram": {
+          "5": 11250
+        },
+        "final_cycles_truncated_by_stop_or_budget": 66,
+        "accepted_run_tokens_not_emitted": 160,
+        "unique_requests": 121,
+        "selected_verified_survival": {
+          "1": {
+            "count": 11250,
+            "predicted_survival": 0.86874136,
+            "observed_survival": 0.8624888888888889,
+            "brier": 0.08810025377511112
+          },
+          "5": {
+            "count": 11250,
+            "predicted_survival": 0.2950608888888889,
+            "observed_survival": 0.3335111111111111,
+            "brier": 0.12643624303644443
+          },
+          "10": {
+            "count": 0,
+            "predicted_survival": null,
+            "observed_survival": null,
+            "brier": null
+          },
+          "15": {
+            "count": 0,
+            "predicted_survival": null,
+            "observed_survival": null,
+            "brier": null
+          }
+        }
+      }
+    },
+    "by_ctx_bin": {
+      "0-8K": {
+        "requests": 0,
+        "cycles": 53,
+        "accepted_drafts": 228,
+        "actual_verified_draft_slots": 295,
+        "nominal_proposed_drafts": 795,
+        "nominal_acceptance_rate": 0.28679245283018867,
+        "actual_cap_acceptance_rate": 0.7728813559322034,
+        "accepted_drafts_per_cycle": 4.30188679245283,
+        "decode_committed_tokens": 280,
+        "decode_committed_tokens_per_cycle": 5.283018867924528,
+        "output_tokens": null,
+        "al_output_tokens": null,
+        "prefill_only_requests": 0,
+        "prefill_only_output_tokens": 0,
+        "nsp_al": null,
+        "wide_cap_cycles": 3,
+        "wide_cap_fraction": 0.05660377358490566,
+        "wide_graph_cycles": 11,
+        "wide_graph_fraction": 0.20754716981132076,
+        "wide_graph_with_short_cap": 8,
+        "wide_graph_accepted_at_most_five": 9,
+        "accepted_drafts_beyond_five": 18,
+        "wide_cap_accepted_at_most_five": 1,
+        "accepted_histogram": {
+          "0": 3,
+          "1": 4,
+          "2": 4,
+          "3": 5,
+          "4": 2,
+          "5": 33,
+          "13": 1,
+          "15": 1
+        },
+        "cap_histogram": {
+          "6": 50,
+          "16": 3
+        },
+        "graph_histogram": {
+          "6": 42,
+          "16": 11
+        },
+        "candidate_length_histogram": {
+          "5": 50,
+          "15": 3
+        },
+        "final_cycles_truncated_by_stop_or_budget": 1,
+        "accepted_run_tokens_not_emitted": 1,
+        "unique_requests": 2,
+        "selected_verified_survival": {
+          "1": {
+            "count": 53,
+            "predicted_survival": 0.9434867924528303,
+            "observed_survival": 0.9433962264150944,
+            "brier": 0.04318162566037735
+          },
+          "5": {
+            "count": 53,
+            "predicted_survival": 0.6141490566037736,
+            "observed_survival": 0.660377358490566,
+            "brier": 0.1473208779245283
+          },
+          "10": {
+            "count": 3,
+            "predicted_survival": 0.7197666666666667,
+            "observed_survival": 0.6666666666666666,
+            "brier": 0.4911245366666666
+          },
+          "15": {
+            "count": 3,
+            "predicted_survival": 0.5999333333333333,
+            "observed_survival": 0.3333333333333333,
+            "brier": 0.7573021466666666
+          }
+        }
+      },
+      "16-24K": {
+        "requests": 0,
+        "cycles": 1516,
+        "accepted_drafts": 5404,
+        "actual_verified_draft_slots": 8358,
+        "nominal_proposed_drafts": 22740,
+        "nominal_acceptance_rate": 0.2376429199648197,
+        "actual_cap_acceptance_rate": 0.6465661641541038,
+        "accepted_drafts_per_cycle": 3.5646437994722957,
+        "decode_committed_tokens": 6884,
+        "decode_committed_tokens_per_cycle": 4.54089709762533,
+        "output_tokens": null,
+        "al_output_tokens": null,
+        "prefill_only_requests": 0,
+        "prefill_only_output_tokens": 0,
+        "nsp_al": null,
+        "wide_cap_cycles": 78,
+        "wide_cap_fraction": 0.051451187335092345,
+        "wide_graph_cycles": 334,
+        "wide_graph_fraction": 0.22031662269129287,
+        "wide_graph_with_short_cap": 256,
+        "wide_graph_accepted_at_most_five": 264,
+        "accepted_drafts_beyond_five": 496,
+        "wide_cap_accepted_at_most_five": 8,
+        "accepted_histogram": {
+          "0": 163,
+          "1": 193,
+          "2": 195,
+          "3": 177,
+          "4": 146,
+          "5": 572,
+          "6": 4,
+          "7": 9,
+          "8": 7,
+          "9": 3,
+          "10": 2,
+          "11": 3,
+          "13": 3,
+          "14": 1,
+          "15": 38
+        },
+        "cap_histogram": {
+          "6": 1438,
+          "14": 1,
+          "16": 77
+        },
+        "graph_histogram": {
+          "6": 1182,
+          "16": 334
+        },
+        "candidate_length_histogram": {
+          "5": 1438,
+          "13": 1,
+          "15": 77
+        },
+        "final_cycles_truncated_by_stop_or_budget": 11,
+        "accepted_run_tokens_not_emitted": 36,
+        "unique_requests": 15,
+        "selected_verified_survival": {
+          "1": {
+            "count": 1516,
+            "predicted_survival": 0.8892492744063325,
+            "observed_survival": 0.8924802110817942,
+            "brier": 0.07320929406992084
+          },
+          "5": {
+            "count": 1516,
+            "predicted_survival": 0.37565395778364113,
+            "observed_survival": 0.4234828496042216,
+            "brier": 0.13787600073878628
+          },
+          "10": {
+            "count": 78,
+            "predicted_survival": 0.7177897435897436,
+            "observed_survival": 0.6025641025641025,
+            "brier": 0.3177142351282051
+          },
+          "15": {
+            "count": 77,
+            "predicted_survival": 0.6605753246753246,
+            "observed_survival": 0.4935064935064935,
+            "brier": 0.3719652946753247
+          }
+        }
+      },
+      "24-32K": {
+        "requests": 0,
+        "cycles": 1993,
+        "accepted_drafts": 6100,
+        "actual_verified_draft_slots": 10675,
+        "nominal_proposed_drafts": 29895,
+        "nominal_acceptance_rate": 0.20404749958186988,
+        "actual_cap_acceptance_rate": 0.5714285714285714,
+        "accepted_drafts_per_cycle": 3.0607124937280483,
+        "decode_committed_tokens": 8051,
+        "decode_committed_tokens_per_cycle": 4.039638735574511,
+        "output_tokens": null,
+        "al_output_tokens": null,
+        "prefill_only_requests": 0,
+        "prefill_only_output_tokens": 0,
+        "nsp_al": null,
+        "wide_cap_cycles": 71,
+        "wide_cap_fraction": 0.03562468640240843,
+        "wide_graph_cycles": 314,
+        "wide_graph_fraction": 0.15755143000501756,
+        "wide_graph_with_short_cap": 243,
+        "wide_graph_accepted_at_most_five": 254,
+        "accepted_drafts_beyond_five": 421,
+        "wide_cap_accepted_at_most_five": 11,
+        "accepted_histogram": {
+          "0": 267,
+          "1": 342,
+          "2": 282,
+          "3": 265,
+          "4": 207,
+          "5": 570,
+          "6": 5,
+          "7": 3,
+          "8": 6,
+          "9": 7,
+          "10": 2,
+          "11": 2,
+          "12": 1,
+          "13": 1,
+          "14": 3,
+          "15": 30
+        },
+        "cap_histogram": {
+          "6": 1922,
+          "16": 71
+        },
+        "graph_histogram": {
+          "6": 1679,
+          "16": 314
+        },
+        "candidate_length_histogram": {
+          "5": 1922,
+          "15": 71
+        },
+        "final_cycles_truncated_by_stop_or_budget": 14,
+        "accepted_run_tokens_not_emitted": 42,
+        "unique_requests": 16,
+        "selected_verified_survival": {
+          "1": {
+            "count": 1993,
+            "predicted_survival": 0.8611343702960361,
+            "observed_survival": 0.8660311088810838,
+            "brier": 0.08840887496236828
+          },
+          "5": {
+            "count": 1993,
+            "predicted_survival": 0.2717806823883593,
+            "observed_survival": 0.3161063723030607,
+            "brier": 0.11809555714500754
+          },
+          "10": {
+            "count": 71,
+            "predicted_survival": 0.6297464788732395,
+            "observed_survival": 0.5492957746478874,
+            "brier": 0.36413987183098595
+          },
+          "15": {
+            "count": 71,
+            "predicted_survival": 0.5585422535211267,
+            "observed_survival": 0.4225352112676056,
+            "brier": 0.3766756705633803
+          }
+        }
+      },
+      "32-40K": {
+        "requests": 0,
+        "cycles": 1660,
+        "accepted_drafts": 5502,
+        "actual_verified_draft_slots": 9205,
+        "nominal_proposed_drafts": 24900,
+        "nominal_acceptance_rate": 0.22096385542168676,
+        "actual_cap_acceptance_rate": 0.5977186311787073,
+        "accepted_drafts_per_cycle": 3.314457831325301,
+        "decode_committed_tokens": 7125,
+        "decode_committed_tokens_per_cycle": 4.292168674698795,
+        "output_tokens": null,
+        "al_output_tokens": null,
+        "prefill_only_requests": 0,
+        "prefill_only_output_tokens": 0,
+        "nsp_al": null,
+        "wide_cap_cycles": 92,
+        "wide_cap_fraction": 0.05542168674698795,
+        "wide_graph_cycles": 354,
+        "wide_graph_fraction": 0.21325301204819277,
+        "wide_graph_with_short_cap": 262,
+        "wide_graph_accepted_at_most_five": 277,
+        "accepted_drafts_beyond_five": 587,
+        "wide_cap_accepted_at_most_five": 15,
+        "accepted_histogram": {
+          "0": 226,
+          "1": 232,
+          "2": 247,
+          "3": 208,
+          "4": 170,
+          "5": 500,
+          "6": 8,
+          "7": 6,
+          "9": 2,
+          "10": 4,
+          "11": 5,
+          "12": 1,
+          "13": 3,
+          "14": 2,
+          "15": 46
+        },
+        "cap_histogram": {
+          "6": 1568,
+          "13": 5,
+          "16": 87
+        },
+        "graph_histogram": {
+          "6": 1306,
+          "16": 354
+        },
+        "candidate_length_histogram": {
+          "5": 1568,
+          "12": 5,
+          "15": 87
+        },
+        "final_cycles_truncated_by_stop_or_budget": 12,
+        "accepted_run_tokens_not_emitted": 37,
+        "unique_requests": 16,
+        "selected_verified_survival": {
+          "1": {
+            "count": 1660,
+            "predicted_survival": 0.8732293975903614,
+            "observed_survival": 0.863855421686747,
+            "brier": 0.0869581684939759
+          },
+          "5": {
+            "count": 1660,
+            "predicted_survival": 0.3163884939759036,
+            "observed_survival": 0.34759036144578315,
+            "brier": 0.11422957158433734
+          },
+          "10": {
+            "count": 92,
+            "predicted_survival": 0.7621891304347825,
+            "observed_survival": 0.6630434782608695,
+            "brier": 0.230921262173913
+          },
+          "15": {
+            "count": 87,
+            "predicted_survival": 0.739451724137931,
+            "observed_survival": 0.5287356321839081,
+            "brier": 0.37464834586206897
+          }
+        }
+      },
+      "40-48K": {
+        "requests": 0,
+        "cycles": 1638,
+        "accepted_drafts": 5475,
+        "actual_verified_draft_slots": 9100,
+        "nominal_proposed_drafts": 24570,
+        "nominal_acceptance_rate": 0.22283272283272285,
+        "actual_cap_acceptance_rate": 0.6016483516483516,
+        "accepted_drafts_per_cycle": 3.3424908424908426,
+        "decode_committed_tokens": 7086,
+        "decode_committed_tokens_per_cycle": 4.326007326007326,
+        "output_tokens": null,
+        "al_output_tokens": null,
+        "prefill_only_requests": 0,
+        "prefill_only_output_tokens": 0,
+        "nsp_al": null,
+        "wide_cap_cycles": 91,
+        "wide_cap_fraction": 0.05555555555555555,
+        "wide_graph_cycles": 347,
+        "wide_graph_fraction": 0.21184371184371184,
+        "wide_graph_with_short_cap": 256,
+        "wide_graph_accepted_at_most_five": 276,
+        "accepted_drafts_beyond_five": 458,
+        "wide_cap_accepted_at_most_five": 20,
+        "accepted_histogram": {
+          "0": 210,
+          "1": 242,
+          "2": 210,
+          "3": 182,
+          "4": 161,
+          "5": 562,
+          "6": 6,
+          "7": 8,
+          "8": 4,
+          "9": 9,
+          "10": 6,
+          "11": 3,
+          "13": 3,
+          "14": 4,
+          "15": 28
+        },
+        "cap_histogram": {
+          "6": 1547,
+          "16": 91
+        },
+        "graph_histogram": {
+          "6": 1291,
+          "16": 347
+        },
+        "candidate_length_histogram": {
+          "5": 1547,
+          "15": 91
+        },
+        "final_cycles_truncated_by_stop_or_budget": 14,
+        "accepted_run_tokens_not_emitted": 27,
+        "unique_requests": 16,
+        "selected_verified_survival": {
+          "1": {
+            "count": 1638,
+            "predicted_survival": 0.8828490231990233,
+            "observed_survival": 0.8717948717948718,
+            "brier": 0.08155156552503051
+          },
+          "5": {
+            "count": 1638,
+            "predicted_survival": 0.33952234432234435,
+            "observed_survival": 0.38644688644688646,
+            "brier": 0.12307990228327227
+          },
+          "10": {
+            "count": 91,
+            "predicted_survival": 0.695978021978022,
+            "observed_survival": 0.4835164835164835,
+            "brier": 0.33185272197802196
+          },
+          "15": {
+            "count": 91,
+            "predicted_survival": 0.6228945054945055,
+            "observed_survival": 0.3076923076923077,
+            "brier": 0.3372082457142857
+          }
+        }
+      },
+      "48-56K": {
+        "requests": 0,
+        "cycles": 1590,
+        "accepted_drafts": 5578,
+        "actual_verified_draft_slots": 9080,
+        "nominal_proposed_drafts": 23850,
+        "nominal_acceptance_rate": 0.2338784067085954,
+        "actual_cap_acceptance_rate": 0.6143171806167401,
+        "accepted_drafts_per_cycle": 3.5081761006289307,
+        "decode_committed_tokens": 7134,
+        "decode_committed_tokens_per_cycle": 4.486792452830189,
+        "output_tokens": null,
+        "al_output_tokens": null,
+        "prefill_only_requests": 0,
+        "prefill_only_output_tokens": 0,
+        "nsp_al": null,
+        "wide_cap_cycles": 114,
+        "wide_cap_fraction": 0.07169811320754717,
+        "wide_graph_cycles": 353,
+        "wide_graph_fraction": 0.2220125786163522,
+        "wide_graph_with_short_cap": 239,
+        "wide_graph_accepted_at_most_five": 262,
+        "accepted_drafts_beyond_five": 644,
+        "wide_cap_accepted_at_most_five": 23,
+        "accepted_histogram": {
+          "0": 193,
+          "1": 233,
+          "2": 202,
+          "3": 167,
+          "4": 179,
+          "5": 525,
+          "6": 8,
+          "7": 6,
+          "8": 8,
+          "9": 9,
+          "10": 2,
+          "11": 4,
+          "13": 4,
+          "14": 2,
+          "15": 48
+        },
+        "cap_histogram": {
+          "6": 1476,
+          "8": 1,
+          "14": 1,
+          "16": 112
+        },
+        "graph_histogram": {
+          "6": 1237,
+          "16": 353
+        },
+        "candidate_length_histogram": {
+          "5": 1476,
+          "7": 1,
+          "13": 1,
+          "15": 112
+        },
+        "final_cycles_truncated_by_stop_or_budget": 13,
+        "accepted_run_tokens_not_emitted": 34,
+        "unique_requests": 16,
+        "selected_verified_survival": {
+          "1": {
+            "count": 1590,
+            "predicted_survival": 0.8849257861635219,
+            "observed_survival": 0.8786163522012579,
+            "brier": 0.0767798316226415
+          },
+          "5": {
+            "count": 1590,
+            "predicted_survival": 0.3442672327044025,
+            "observed_survival": 0.38742138364779877,
+            "brier": 0.1233558708490566
+          },
+          "10": {
+            "count": 113,
+            "predicted_survival": 0.7171938053097345,
+            "observed_survival": 0.5309734513274337,
+            "brier": 0.3377780236283186
+          },
+          "15": {
+            "count": 112,
+            "predicted_survival": 0.6521714285714285,
+            "observed_survival": 0.42857142857142855,
+            "brier": 0.4170387691071428
+          }
+        }
+      },
+      "56-64K": {
+        "requests": 0,
+        "cycles": 1552,
+        "accepted_drafts": 5215,
+        "actual_verified_draft_slots": 8742,
+        "nominal_proposed_drafts": 23280,
+        "nominal_acceptance_rate": 0.22401202749140894,
+        "actual_cap_acceptance_rate": 0.5965454129489819,
+        "accepted_drafts_per_cycle": 3.360180412371134,
+        "decode_committed_tokens": 6736,
+        "decode_committed_tokens_per_cycle": 4.34020618556701,
+        "output_tokens": null,
+        "al_output_tokens": null,
+        "prefill_only_requests": 0,
+        "prefill_only_output_tokens": 0,
+        "nsp_al": null,
+        "wide_cap_cycles": 99,
+        "wide_cap_fraction": 0.06378865979381443,
+        "wide_graph_cycles": 359,
+        "wide_graph_fraction": 0.23131443298969073,
+        "wide_graph_with_short_cap": 260,
+        "wide_graph_accepted_at_most_five": 280,
+        "accepted_drafts_beyond_five": 504,
+        "wide_cap_accepted_at_most_five": 20,
+        "accepted_histogram": {
+          "0": 211,
+          "1": 216,
+          "2": 206,
+          "3": 180,
+          "4": 152,
+          "5": 508,
+          "6": 14,
+          "7": 4,
+          "8": 4,
+          "9": 6,
+          "10": 6,
+          "11": 5,
+          "12": 4,
+          "13": 1,
+          "15": 35
+        },
+        "cap_histogram": {
+          "6": 1453,
+          "14": 4,
+          "16": 95
+        },
+        "graph_histogram": {
+          "6": 1193,
+          "16": 359
+        },
+        "candidate_length_histogram": {
+          "5": 1453,
+          "13": 4,
+          "15": 95
+        },
+        "final_cycles_truncated_by_stop_or_budget": 13,
+        "accepted_run_tokens_not_emitted": 31,
+        "unique_requests": 16,
+        "selected_verified_survival": {
+          "1": {
+            "count": 1552,
+            "predicted_survival": 0.8723179768041238,
+            "observed_survival": 0.8640463917525774,
+            "brier": 0.08645571581829896
+          },
+          "5": {
+            "count": 1552,
+            "predicted_survival": 0.339065206185567,
+            "observed_survival": 0.37822164948453607,
+            "brier": 0.11969648698453608
+          },
+          "10": {
+            "count": 99,
+            "predicted_survival": 0.6328333333333334,
+            "observed_survival": 0.5151515151515151,
+            "brier": 0.3230226536363636
+          },
+          "15": {
+            "count": 95,
+            "predicted_survival": 0.5763021052631578,
+            "observed_survival": 0.3684210526315789,
+            "brier": 0.39617499336842105
+          }
+        }
+      },
+      "64-72K": {
+        "requests": 0,
+        "cycles": 1389,
+        "accepted_drafts": 4599,
+        "actual_verified_draft_slots": 7765,
+        "nominal_proposed_drafts": 20835,
+        "nominal_acceptance_rate": 0.22073434125269978,
+        "actual_cap_acceptance_rate": 0.592273019961365,
+        "accepted_drafts_per_cycle": 3.311015118790497,
+        "decode_committed_tokens": 5966,
+        "decode_committed_tokens_per_cycle": 4.295176385889129,
+        "output_tokens": null,
+        "al_output_tokens": null,
+        "prefill_only_requests": 0,
+        "prefill_only_output_tokens": 0,
+        "nsp_al": null,
+        "wide_cap_cycles": 82,
+        "wide_cap_fraction": 0.05903527717782577,
+        "wide_graph_cycles": 302,
+        "wide_graph_fraction": 0.2174226061915047,
+        "wide_graph_with_short_cap": 220,
+        "wide_graph_accepted_at_most_five": 231,
+        "accepted_drafts_beyond_five": 484,
+        "wide_cap_accepted_at_most_five": 11,
+        "accepted_histogram": {
+          "0": 196,
+          "1": 199,
+          "2": 188,
+          "3": 166,
+          "4": 158,
+          "5": 411,
+          "6": 6,
+          "7": 9,
+          "8": 7,
+          "9": 1,
+          "10": 4,
+          "11": 4,
+          "12": 2,
+          "13": 1,
+          "14": 1,
+          "15": 36
+        },
+        "cap_histogram": {
+          "6": 1307,
+          "16": 82
+        },
+        "graph_histogram": {
+          "6": 1087,
+          "16": 302
+        },
+        "candidate_length_histogram": {
+          "5": 1307,
+          "15": 82
+        },
+        "final_cycles_truncated_by_stop_or_budget": 12,
+        "accepted_run_tokens_not_emitted": 22,
+        "unique_requests": 15,
+        "selected_verified_survival": {
+          "1": {
+            "count": 1389,
+            "predicted_survival": 0.8768465082793377,
+            "observed_survival": 0.8588912886969042,
+            "brier": 0.08742672138228942
+          },
+          "5": {
+            "count": 1389,
+            "predicted_survival": 0.33774175665946726,
+            "observed_survival": 0.34701223902087835,
+            "brier": 0.11190565492440605
+          },
+          "10": {
+            "count": 82,
+            "predicted_survival": 0.7476329268292683,
+            "observed_survival": 0.5853658536585366,
+            "brier": 0.27449344743902443
+          },
+          "15": {
+            "count": 82,
+            "predicted_survival": 0.6968841463414635,
+            "observed_survival": 0.43902439024390244,
+            "brier": 0.356914951097561
+          }
+        }
+      },
+      "8-16K": {
+        "requests": 0,
+        "cycles": 512,
+        "accepted_drafts": 1642,
+        "actual_verified_draft_slots": 2790,
+        "nominal_proposed_drafts": 7680,
+        "nominal_acceptance_rate": 0.21380208333333334,
+        "actual_cap_acceptance_rate": 0.5885304659498208,
+        "accepted_drafts_per_cycle": 3.20703125,
+        "decode_committed_tokens": 2134,
+        "decode_committed_tokens_per_cycle": 4.16796875,
+        "output_tokens": null,
+        "al_output_tokens": null,
+        "prefill_only_requests": 0,
+        "prefill_only_output_tokens": 0,
+        "nsp_al": null,
+        "wide_cap_cycles": 23,
+        "wide_cap_fraction": 0.044921875,
+        "wide_graph_cycles": 82,
+        "wide_graph_fraction": 0.16015625,
+        "wide_graph_with_short_cap": 59,
+        "wide_graph_accepted_at_most_five": 60,
+        "accepted_drafts_beyond_five": 165,
+        "wide_cap_accepted_at_most_five": 1,
+        "accepted_histogram": {
+          "0": 81,
+          "1": 79,
+          "2": 66,
+          "3": 58,
+          "4": 48,
+          "5": 158,
+          "7": 2,
+          "9": 3,
+          "11": 2,
+          "12": 2,
+          "13": 2,
+          "14": 3,
+          "15": 8
+        },
+        "cap_histogram": {
+          "6": 489,
+          "16": 23
+        },
+        "graph_histogram": {
+          "6": 430,
+          "16": 82
+        },
+        "candidate_length_histogram": {
+          "5": 489,
+          "15": 23
+        },
+        "final_cycles_truncated_by_stop_or_budget": 9,
+        "accepted_run_tokens_not_emitted": 20,
+        "unique_requests": 9,
+        "selected_verified_survival": {
+          "1": {
+            "count": 512,
+            "predicted_survival": 0.8484443359375,
+            "observed_survival": 0.841796875,
+            "brier": 0.09568029322265625
+          },
+          "5": {
+            "count": 512,
+            "predicted_survival": 0.305154296875,
+            "observed_survival": 0.3515625,
+            "brier": 0.1392748084375
+          },
+          "10": {
+            "count": 23,
+            "predicted_survival": 0.6335695652173914,
+            "observed_survival": 0.7391304347826086,
+            "brier": 0.24227431695652174
+          },
+          "15": {
+            "count": 23,
+            "predicted_survival": 0.5315434782608696,
+            "observed_survival": 0.34782608695652173,
+            "brier": 0.5175985613043478
+          }
+        }
+      }
+    },
+    "by_instance": {
+      "almarklein__timetagger_cli__a30c76cf20cc": {
+        "requests": 0,
+        "cycles": 610,
+        "accepted_drafts": 2167,
+        "actual_verified_draft_slots": 3350,
+        "nominal_proposed_drafts": 9150,
+        "nominal_acceptance_rate": 0.23683060109289616,
+        "actual_cap_acceptance_rate": 0.6468656716417911,
+        "accepted_drafts_per_cycle": 3.5524590163934424,
+        "decode_committed_tokens": 2754,
+        "decode_committed_tokens_per_cycle": 4.5147540983606556,
+        "output_tokens": null,
+        "al_output_tokens": null,
+        "prefill_only_requests": 0,
+        "prefill_only_output_tokens": 0,
+        "nsp_al": null,
+        "wide_cap_cycles": 30,
+        "wide_cap_fraction": 0.04918032786885246,
+        "wide_graph_cycles": 121,
+        "wide_graph_fraction": 0.19836065573770492,
+        "wide_graph_with_short_cap": 91,
+        "wide_graph_accepted_at_most_five": 98,
+        "accepted_drafts_beyond_five": 149,
+        "wide_cap_accepted_at_most_five": 7,
+        "accepted_histogram": {
+          "0": 71,
+          "1": 70,
+          "2": 63,
+          "3": 73,
+          "4": 62,
+          "5": 248,
+          "6": 1,
+          "7": 1,
+          "8": 4,
+          "9": 2,
+          "10": 2,
+          "11": 2,
+          "12": 2,
+          "15": 9
+        },
+        "cap_histogram": {
+          "6": 580,
+          "16": 30
+        },
+        "graph_histogram": {
+          "6": 489,
+          "16": 121
+        },
+        "candidate_length_histogram": {
+          "5": 580,
+          "15": 30
+        },
+        "final_cycles_truncated_by_stop_or_budget": 7,
+        "accepted_run_tokens_not_emitted": 23,
+        "unique_requests": 7,
+        "selected_verified_survival": {
+          "1": {
+            "count": 610,
+            "predicted_survival": 0.8953847540983607,
+            "observed_survival": 0.8836065573770492,
+            "brier": 0.073923351
+          },
+          "5": {
+            "count": 610,
+            "predicted_survival": 0.4043688524590164,
+            "observed_survival": 0.44426229508196724,
+            "brier": 0.13783145563934426
+          },
+          "10": {
+            "count": 30,
+            "predicted_survival": 0.72969,
+            "observed_survival": 0.5,
+            "brier": 0.229637577
+          },
+          "15": {
+            "count": 30,
+            "predicted_survival": 0.6595666666666666,
+            "observed_survival": 0.3,
+            "brier": 0.37535224933333333
+          }
+        }
+      },
+      "dfurtado__dataclass-csv__b6e2c8de2645": {
+        "requests": 0,
+        "cycles": 710,
+        "accepted_drafts": 2664,
+        "actual_verified_draft_slots": 4195,
+        "nominal_proposed_drafts": 10650,
+        "nominal_acceptance_rate": 0.25014084507042256,
+        "actual_cap_acceptance_rate": 0.635041716328963,
+        "accepted_drafts_per_cycle": 3.752112676056338,
+        "decode_committed_tokens": 3359,
+        "decode_committed_tokens_per_cycle": 4.730985915492957,
+        "output_tokens": null,
+        "al_output_tokens": null,
+        "prefill_only_requests": 0,
+        "prefill_only_output_tokens": 0,
+        "nsp_al": null,
+        "wide_cap_cycles": 66,
+        "wide_cap_fraction": 0.09295774647887324,
+        "wide_graph_cycles": 173,
+        "wide_graph_fraction": 0.24366197183098592,
+        "wide_graph_with_short_cap": 107,
+        "wide_graph_accepted_at_most_five": 113,
+        "accepted_drafts_beyond_five": 446,
+        "wide_cap_accepted_at_most_five": 6,
+        "accepted_histogram": {
+          "0": 86,
+          "1": 98,
+          "2": 92,
+          "3": 87,
+          "4": 60,
+          "5": 227,
+          "6": 5,
+          "7": 7,
+          "8": 3,
+          "9": 2,
+          "10": 1,
+          "11": 2,
+          "13": 3,
+          "14": 1,
+          "15": 36
+        },
+        "cap_histogram": {
+          "6": 644,
+          "13": 5,
+          "16": 61
+        },
+        "graph_histogram": {
+          "6": 537,
+          "16": 173
+        },
+        "candidate_length_histogram": {
+          "5": 644,
+          "12": 5,
+          "15": 61
+        },
+        "final_cycles_truncated_by_stop_or_budget": 8,
+        "accepted_run_tokens_not_emitted": 15,
+        "unique_requests": 9,
+        "selected_verified_survival": {
+          "1": {
+            "count": 710,
+            "predicted_survival": 0.8864852112676056,
+            "observed_survival": 0.8788732394366198,
+            "brier": 0.07470547919718311
+          },
+          "5": {
+            "count": 710,
+            "predicted_survival": 0.37028464788732396,
+            "observed_survival": 0.4042253521126761,
+            "brier": 0.1269877324084507
+          },
+          "10": {
+            "count": 66,
+            "predicted_survival": 0.7785666666666666,
+            "observed_survival": 0.6515151515151515,
+            "brier": 0.2275414715151515
+          },
+          "15": {
+            "count": 61,
+            "predicted_survival": 0.7646819672131148,
+            "observed_survival": 0.5901639344262295,
+            "brier": 0.36069516852459016
+          }
+        }
+      },
+      "esss__conda-devenv__9a8b5c8e26b9": {
+        "requests": 0,
+        "cycles": 657,
+        "accepted_drafts": 2423,
+        "actual_verified_draft_slots": 3665,
+        "nominal_proposed_drafts": 9855,
+        "nominal_acceptance_rate": 0.2458650431253171,
+        "actual_cap_acceptance_rate": 0.661118690313779,
+        "accepted_drafts_per_cycle": 3.6879756468797567,
+        "decode_committed_tokens": 3066,
+        "decode_committed_tokens_per_cycle": 4.666666666666667,
+        "output_tokens": null,
+        "al_output_tokens": null,
+        "prefill_only_requests": 0,
+        "prefill_only_output_tokens": 0,
+        "nsp_al": null,
+        "wide_cap_cycles": 38,
+        "wide_cap_fraction": 0.0578386605783866,
+        "wide_graph_cycles": 149,
+        "wide_graph_fraction": 0.2267884322678843,
+        "wide_graph_with_short_cap": 111,
+        "wide_graph_accepted_at_most_five": 121,
+        "accepted_drafts_beyond_five": 183,
+        "wide_cap_accepted_at_most_five": 10,
+        "accepted_histogram": {
+          "0": 58,
+          "1": 78,
+          "2": 80,
+          "3": 70,
+          "4": 63,
+          "5": 280,
+          "6": 4,
+          "7": 2,
+          "8": 2,
+          "9": 4,
+          "12": 2,
+          "14": 1,
+          "15": 13
+        },
+        "cap_histogram": {
+          "6": 619,
+          "16": 38
+        },
+        "graph_histogram": {
+          "6": 508,
+          "16": 149
+        },
+        "candidate_length_histogram": {
+          "5": 619,
+          "15": 38
+        },
+        "final_cycles_truncated_by_stop_or_budget": 5,
+        "accepted_run_tokens_not_emitted": 14,
+        "unique_requests": 6,
+        "selected_verified_survival": {
+          "1": {
+            "count": 657,
+            "predicted_survival": 0.9098158295281583,
+            "observed_survival": 0.9117199391171994,
+            "brier": 0.05901149792998478
+          },
+          "5": {
+            "count": 657,
+            "predicted_survival": 0.4356671232876712,
+            "observed_survival": 0.4687975646879756,
+            "brier": 0.1048532300913242
+          },
+          "10": {
+            "count": 38,
+            "predicted_survival": 0.6156684210526315,
+            "observed_survival": 0.42105263157894735,
+            "brier": 0.3429839742105263
+          },
+          "15": {
+            "count": 38,
+            "predicted_survival": 0.4981894736842105,
+            "observed_survival": 0.34210526315789475,
+            "brier": 0.3175340784210526
+          }
+        }
+      },
+      "gunthercox__mathparse__60b1179ca976": {
+        "requests": 0,
+        "cycles": 878,
+        "accepted_drafts": 2663,
+        "actual_verified_draft_slots": 4630,
+        "nominal_proposed_drafts": 13170,
+        "nominal_acceptance_rate": 0.20220197418375094,
+        "actual_cap_acceptance_rate": 0.5751619870410367,
+        "accepted_drafts_per_cycle": 3.0330296127562644,
+        "decode_committed_tokens": 3524,
+        "decode_committed_tokens_per_cycle": 4.0136674259681095,
+        "output_tokens": null,
+        "al_output_tokens": null,
+        "prefill_only_requests": 0,
+        "prefill_only_output_tokens": 0,
+        "nsp_al": null,
+        "wide_cap_cycles": 24,
+        "wide_cap_fraction": 0.02733485193621868,
+        "wide_graph_cycles": 129,
+        "wide_graph_fraction": 0.1469248291571754,
+        "wide_graph_with_short_cap": 105,
+        "wide_graph_accepted_at_most_five": 110,
+        "accepted_drafts_beyond_five": 116,
+        "wide_cap_accepted_at_most_five": 5,
+        "accepted_histogram": {
+          "0": 102,
+          "1": 156,
+          "2": 126,
+          "3": 125,
+          "4": 81,
+          "5": 269,
+          "6": 3,
+          "7": 1,
+          "9": 4,
+          "10": 2,
+          "11": 1,
+          "14": 1,
+          "15": 7
+        },
+        "cap_histogram": {
+          "6": 854,
+          "16": 24
+        },
+        "graph_histogram": {
+          "6": 749,
+          "16": 129
+        },
+        "candidate_length_histogram": {
+          "5": 854,
+          "15": 24
+        },
+        "final_cycles_truncated_by_stop_or_budget": 7,
+        "accepted_run_tokens_not_emitted": 17,
+        "unique_requests": 8,
+        "selected_verified_survival": {
+          "1": {
+            "count": 878,
+            "predicted_survival": 0.8648814350797267,
+            "observed_survival": 0.8838268792710706,
+            "brier": 0.07912097966970388
+          },
+          "5": {
+            "count": 878,
+            "predicted_survival": 0.27854487471526196,
+            "observed_survival": 0.32801822323462415,
+            "brier": 0.12235727097949886
+          },
+          "10": {
+            "count": 24,
+            "predicted_survival": 0.5709333333333333,
+            "observed_survival": 0.4583333333333333,
+            "brier": 0.3940418458333333
+          },
+          "15": {
+            "count": 24,
+            "predicted_survival": 0.4937666666666667,
+            "observed_survival": 0.2916666666666667,
+            "brier": 0.45130616083333336
+          }
+        }
+      },
+      "h0rv__d2-python__3de79785d761": {
+        "requests": 0,
+        "cycles": 627,
+        "accepted_drafts": 2231,
+        "actual_verified_draft_slots": 3475,
+        "nominal_proposed_drafts": 9405,
+        "nominal_acceptance_rate": 0.23721424774056352,
+        "actual_cap_acceptance_rate": 0.6420143884892087,
+        "accepted_drafts_per_cycle": 3.558213716108453,
+        "decode_committed_tokens": 2846,
+        "decode_committed_tokens_per_cycle": 4.539074960127592,
+        "output_tokens": null,
+        "al_output_tokens": null,
+        "prefill_only_requests": 0,
+        "prefill_only_output_tokens": 0,
+        "nsp_al": null,
+        "wide_cap_cycles": 34,
+        "wide_cap_fraction": 0.05422647527910686,
+        "wide_graph_cycles": 138,
+        "wide_graph_fraction": 0.22009569377990432,
+        "wide_graph_with_short_cap": 104,
+        "wide_graph_accepted_at_most_five": 106,
+        "accepted_drafts_beyond_five": 187,
+        "wide_cap_accepted_at_most_five": 2,
+        "accepted_histogram": {
+          "0": 60,
+          "1": 87,
+          "2": 79,
+          "3": 73,
+          "4": 60,
+          "5": 236,
+          "6": 3,
+          "7": 5,
+          "8": 3,
+          "9": 5,
+          "10": 2,
+          "11": 1,
+          "14": 1,
+          "15": 12
+        },
+        "cap_histogram": {
+          "6": 593,
+          "16": 34
+        },
+        "graph_histogram": {
+          "6": 489,
+          "16": 138
+        },
+        "candidate_length_histogram": {
+          "5": 593,
+          "15": 34
+        },
+        "final_cycles_truncated_by_stop_or_budget": 8,
+        "accepted_run_tokens_not_emitted": 12,
+        "unique_requests": 8,
+        "selected_verified_survival": {
+          "1": {
+            "count": 627,
+            "predicted_survival": 0.8987767145135567,
+            "observed_survival": 0.9043062200956937,
+            "brier": 0.06476731996810207
+          },
+          "5": {
+            "count": 627,
+            "predicted_survival": 0.38306618819776717,
+            "observed_survival": 0.4274322169059011,
+            "brier": 0.12383686744816588
+          },
+          "10": {
+            "count": 34,
+            "predicted_survival": 0.7196529411764706,
+            "observed_survival": 0.47058823529411764,
+            "brier": 0.29676198352941174
+          },
+          "15": {
+            "count": 34,
+            "predicted_survival": 0.632114705882353,
+            "observed_survival": 0.35294117647058826,
+            "brier": 0.32451161852941174
+          }
+        }
+      },
+      "jpadilla__django-rest-framework-xml__da33b6bd54e8": {
+        "requests": 0,
+        "cycles": 775,
+        "accepted_drafts": 2654,
+        "actual_verified_draft_slots": 4365,
+        "nominal_proposed_drafts": 11625,
+        "nominal_acceptance_rate": 0.2283010752688172,
+        "actual_cap_acceptance_rate": 0.6080183276059564,
+        "accepted_drafts_per_cycle": 3.424516129032258,
+        "decode_committed_tokens": 3410,
+        "decode_committed_tokens_per_cycle": 4.4,
+        "output_tokens": null,
+        "al_output_tokens": null,
+        "prefill_only_requests": 0,
+        "prefill_only_output_tokens": 0,
+        "nsp_al": null,
+        "wide_cap_cycles": 49,
+        "wide_cap_fraction": 0.06322580645161291,
+        "wide_graph_cycles": 156,
+        "wide_graph_fraction": 0.20129032258064516,
+        "wide_graph_with_short_cap": 107,
+        "wide_graph_accepted_at_most_five": 113,
+        "accepted_drafts_beyond_five": 302,
+        "wide_cap_accepted_at_most_five": 6,
+        "accepted_histogram": {
+          "0": 94,
+          "1": 125,
+          "2": 97,
+          "3": 84,
+          "4": 94,
+          "5": 238,
+          "6": 4,
+          "7": 4,
+          "8": 3,
+          "9": 2,
+          "10": 2,
+          "11": 3,
+          "12": 1,
+          "13": 1,
+          "15": 23
+        },
+        "cap_histogram": {
+          "6": 726,
+          "16": 49
+        },
+        "graph_histogram": {
+          "6": 619,
+          "16": 156
+        },
+        "candidate_length_histogram": {
+          "5": 726,
+          "15": 49
+        },
+        "final_cycles_truncated_by_stop_or_budget": 8,
+        "accepted_run_tokens_not_emitted": 19,
+        "unique_requests": 8,
+        "selected_verified_survival": {
+          "1": {
+            "count": 775,
+            "predicted_survival": 0.8754690322580646,
+            "observed_survival": 0.8787096774193548,
+            "brier": 0.07670920323870968
+          },
+          "5": {
+            "count": 775,
+            "predicted_survival": 0.3519464516129033,
+            "observed_survival": 0.36258064516129035,
+            "brier": 0.11903856961290323
+          },
+          "10": {
+            "count": 49,
+            "predicted_survival": 0.700369387755102,
+            "observed_survival": 0.6122448979591837,
+            "brier": 0.2739869948979592
+          },
+          "15": {
+            "count": 49,
+            "predicted_survival": 0.6313775510204082,
+            "observed_survival": 0.46938775510204084,
+            "brier": 0.4019944651020408
+          }
+        }
+      },
+      "manrajgrover__halo__b76fa94abae4": {
+        "requests": 0,
+        "cycles": 780,
+        "accepted_drafts": 2514,
+        "actual_verified_draft_slots": 4290,
+        "nominal_proposed_drafts": 11700,
+        "nominal_acceptance_rate": 0.21487179487179486,
+        "actual_cap_acceptance_rate": 0.586013986013986,
+        "accepted_drafts_per_cycle": 3.223076923076923,
+        "decode_committed_tokens": 3285,
+        "decode_committed_tokens_per_cycle": 4.211538461538462,
+        "output_tokens": null,
+        "al_output_tokens": null,
+        "prefill_only_requests": 0,
+        "prefill_only_output_tokens": 0,
+        "nsp_al": null,
+        "wide_cap_cycles": 39,
+        "wide_cap_fraction": 0.05,
+        "wide_graph_cycles": 148,
+        "wide_graph_fraction": 0.18974358974358974,
+        "wide_graph_with_short_cap": 109,
+        "wide_graph_accepted_at_most_five": 118,
+        "accepted_drafts_beyond_five": 185,
+        "wide_cap_accepted_at_most_five": 9,
+        "accepted_histogram": {
+          "0": 117,
+          "1": 105,
+          "2": 94,
+          "3": 100,
+          "4": 84,
+          "5": 250,
+          "6": 4,
+          "7": 2,
+          "8": 4,
+          "9": 2,
+          "10": 4,
+          "12": 1,
+          "15": 13
+        },
+        "cap_histogram": {
+          "6": 741,
+          "16": 39
+        },
+        "graph_histogram": {
+          "6": 632,
+          "16": 148
+        },
+        "candidate_length_histogram": {
+          "5": 741,
+          "15": 39
+        },
+        "final_cycles_truncated_by_stop_or_budget": 4,
+        "accepted_run_tokens_not_emitted": 9,
+        "unique_requests": 7,
+        "selected_verified_survival": {
+          "1": {
+            "count": 780,
+            "predicted_survival": 0.8701253846153847,
+            "observed_survival": 0.85,
+            "brier": 0.09457171056410257
+          },
+          "5": {
+            "count": 780,
+            "predicted_survival": 0.3211924358974359,
+            "observed_survival": 0.358974358974359,
+            "brier": 0.12933844424358976
+          },
+          "10": {
+            "count": 39,
+            "predicted_survival": 0.6005820512820512,
+            "observed_survival": 0.46153846153846156,
+            "brier": 0.2591084858974359
+          },
+          "15": {
+            "count": 39,
+            "predicted_survival": 0.5378461538461539,
+            "observed_survival": 0.3333333333333333,
+            "brier": 0.33459891076923076
+          }
+        }
+      },
+      "mattupstate__flask-principal__f46b75e42d9f": {
+        "requests": 0,
+        "cycles": 646,
+        "accepted_drafts": 2129,
+        "actual_verified_draft_slots": 3750,
+        "nominal_proposed_drafts": 9690,
+        "nominal_acceptance_rate": 0.2197110423116615,
+        "actual_cap_acceptance_rate": 0.5677333333333333,
+        "accepted_drafts_per_cycle": 3.2956656346749225,
+        "decode_committed_tokens": 2762,
+        "decode_committed_tokens_per_cycle": 4.275541795665634,
+        "output_tokens": null,
+        "al_output_tokens": null,
+        "prefill_only_requests": 0,
+        "prefill_only_output_tokens": 0,
+        "nsp_al": null,
+        "wide_cap_cycles": 52,
+        "wide_cap_fraction": 0.0804953560371517,
+        "wide_graph_cycles": 168,
+        "wide_graph_fraction": 0.26006191950464397,
+        "wide_graph_with_short_cap": 116,
+        "wide_graph_accepted_at_most_five": 123,
+        "accepted_drafts_beyond_five": 279,
+        "wide_cap_accepted_at_most_five": 7,
+        "accepted_histogram": {
+          "0": 87,
+          "1": 106,
+          "2": 107,
+          "3": 68,
+          "4": 64,
+          "5": 169,
+          "6": 5,
+          "7": 3,
+          "8": 5,
+          "9": 5,
+          "10": 3,
+          "11": 3,
+          "13": 4,
+          "14": 2,
+          "15": 15
+        },
+        "cap_histogram": {
+          "6": 594,
+          "16": 52
+        },
+        "graph_histogram": {
+          "6": 478,
+          "16": 168
+        },
+        "candidate_length_histogram": {
+          "5": 594,
+          "15": 52
+        },
+        "final_cycles_truncated_by_stop_or_budget": 5,
+        "accepted_run_tokens_not_emitted": 13,
+        "unique_requests": 7,
+        "selected_verified_survival": {
+          "1": {
+            "count": 646,
+            "predicted_survival": 0.866509133126935,
+            "observed_survival": 0.8653250773993808,
+            "brier": 0.09064183537151703
+          },
+          "5": {
+            "count": 646,
+            "predicted_survival": 0.3011650154798762,
+            "observed_survival": 0.33126934984520123,
+            "brier": 0.11158431622291022
+          },
+          "10": {
+            "count": 52,
+            "predicted_survival": 0.7406653846153847,
+            "observed_survival": 0.5192307692307693,
+            "brier": 0.495187365
+          },
+          "15": {
+            "count": 52,
+            "predicted_survival": 0.663451923076923,
+            "observed_survival": 0.28846153846153844,
+            "brier": 0.49591795673076927
+          }
+        }
+      },
+      "mkaz__termgraph__8ed81e21ce07": {
+        "requests": 0,
+        "cycles": 802,
+        "accepted_drafts": 2794,
+        "actual_verified_draft_slots": 4492,
+        "nominal_proposed_drafts": 12030,
+        "nominal_acceptance_rate": 0.23225270157938488,
+        "actual_cap_acceptance_rate": 0.6219946571682992,
+        "accepted_drafts_per_cycle": 3.483790523690773,
+        "decode_committed_tokens": 3577,
+        "decode_committed_tokens_per_cycle": 4.460099750623441,
+        "output_tokens": null,
+        "al_output_tokens": null,
+        "prefill_only_requests": 0,
+        "prefill_only_output_tokens": 0,
+        "nsp_al": null,
+        "wide_cap_cycles": 49,
+        "wide_cap_fraction": 0.06109725685785536,
+        "wide_graph_cycles": 141,
+        "wide_graph_fraction": 0.17581047381546136,
+        "wide_graph_with_short_cap": 92,
+        "wide_graph_accepted_at_most_five": 96,
+        "accepted_drafts_beyond_five": 336,
+        "wide_cap_accepted_at_most_five": 4,
+        "accepted_histogram": {
+          "0": 106,
+          "1": 105,
+          "2": 119,
+          "3": 79,
+          "4": 87,
+          "5": 261,
+          "6": 8,
+          "7": 2,
+          "8": 1,
+          "11": 3,
+          "13": 3,
+          "14": 1,
+          "15": 27
+        },
+        "cap_histogram": {
+          "6": 753,
+          "14": 4,
+          "16": 45
+        },
+        "graph_histogram": {
+          "6": 661,
+          "16": 141
+        },
+        "candidate_length_histogram": {
+          "5": 753,
+          "13": 4,
+          "15": 45
+        },
+        "final_cycles_truncated_by_stop_or_budget": 5,
+        "accepted_run_tokens_not_emitted": 19,
+        "unique_requests": 7,
+        "selected_verified_survival": {
+          "1": {
+            "count": 802,
+            "predicted_survival": 0.8692044887780548,
+            "observed_survival": 0.8678304239401496,
+            "brier": 0.08170008488778055
+          },
+          "5": {
+            "count": 802,
+            "predicted_survival": 0.3365096009975062,
+            "observed_survival": 0.38154613466334164,
+            "brier": 0.12046775769326683
+          },
+          "10": {
+            "count": 49,
+            "predicted_survival": 0.6743897959183673,
+            "observed_survival": 0.6938775510204082,
+            "brier": 0.1623368724489796
+          },
+          "15": {
+            "count": 45,
+            "predicted_survival": 0.6765644444444444,
+            "observed_survival": 0.6,
+            "brier": 0.22319944800000002
+          }
+        }
+      },
+      "mpytools__mplotutils__c64fe3d766b3": {
+        "requests": 0,
+        "cycles": 707,
+        "accepted_drafts": 2308,
+        "actual_verified_draft_slots": 3915,
+        "nominal_proposed_drafts": 10605,
+        "nominal_acceptance_rate": 0.21763319189061764,
+        "actual_cap_acceptance_rate": 0.5895274584929757,
+        "accepted_drafts_per_cycle": 3.2644978783592644,
+        "decode_committed_tokens": 2991,
+        "decode_committed_tokens_per_cycle": 4.230551626591231,
+        "output_tokens": null,
+        "al_output_tokens": null,
+        "prefill_only_requests": 0,
+        "prefill_only_output_tokens": 0,
+        "nsp_al": null,
+        "wide_cap_cycles": 38,
+        "wide_cap_fraction": 0.05374823196605375,
+        "wide_graph_cycles": 150,
+        "wide_graph_fraction": 0.21216407355021216,
+        "wide_graph_with_short_cap": 112,
+        "wide_graph_accepted_at_most_five": 122,
+        "accepted_drafts_beyond_five": 195,
+        "wide_cap_accepted_at_most_five": 10,
+        "accepted_histogram": {
+          "0": 99,
+          "1": 103,
+          "2": 87,
+          "3": 84,
+          "4": 86,
+          "5": 220,
+          "7": 5,
+          "8": 1,
+          "9": 2,
+          "10": 2,
+          "11": 1,
+          "12": 3,
+          "13": 1,
+          "14": 1,
+          "15": 12
+        },
+        "cap_histogram": {
+          "6": 669,
+          "16": 38
+        },
+        "graph_histogram": {
+          "6": 557,
+          "16": 150
+        },
+        "candidate_length_histogram": {
+          "5": 669,
+          "15": 38
+        },
+        "final_cycles_truncated_by_stop_or_budget": 7,
+        "accepted_run_tokens_not_emitted": 24,
+        "unique_requests": 7,
+        "selected_verified_survival": {
+          "1": {
+            "count": 707,
+            "predicted_survival": 0.87218684582744,
+            "observed_survival": 0.85997171145686,
+            "brier": 0.08914520799151344
+          },
+          "5": {
+            "count": 707,
+            "predicted_survival": 0.3206069306930693,
+            "observed_survival": 0.3507779349363508,
+            "brier": 0.12575597404526168
+          },
+          "10": {
+            "count": 38,
+            "predicted_survival": 0.705978947368421,
+            "observed_survival": 0.5263157894736842,
+            "brier": 0.33143381263157895
+          },
+          "15": {
+            "count": 38,
+            "predicted_survival": 0.6386289473684211,
+            "observed_survival": 0.3157894736842105,
+            "brier": 0.469739575
+          }
+        }
+      },
+      "openwisp__netdiff__10f8f162da5c": {
+        "requests": 0,
+        "cycles": 799,
+        "accepted_drafts": 2668,
+        "actual_verified_draft_slots": 4353,
+        "nominal_proposed_drafts": 11985,
+        "nominal_acceptance_rate": 0.22261159783062162,
+        "actual_cap_acceptance_rate": 0.6129106363427521,
+        "accepted_drafts_per_cycle": 3.3391739674593244,
+        "decode_committed_tokens": 3452,
+        "decode_committed_tokens_per_cycle": 4.320400500625782,
+        "output_tokens": null,
+        "al_output_tokens": null,
+        "prefill_only_requests": 0,
+        "prefill_only_output_tokens": 0,
+        "nsp_al": null,
+        "wide_cap_cycles": 36,
+        "wide_cap_fraction": 0.04505632040050062,
+        "wide_graph_cycles": 169,
+        "wide_graph_fraction": 0.21151439299123906,
+        "wide_graph_with_short_cap": 133,
+        "wide_graph_accepted_at_most_five": 139,
+        "accepted_drafts_beyond_five": 240,
+        "wide_cap_accepted_at_most_five": 6,
+        "accepted_histogram": {
+          "0": 110,
+          "1": 100,
+          "2": 113,
+          "3": 96,
+          "4": 86,
+          "5": 264,
+          "6": 1,
+          "7": 2,
+          "8": 2,
+          "9": 3,
+          "13": 1,
+          "14": 1,
+          "15": 20
+        },
+        "cap_histogram": {
+          "6": 763,
+          "14": 1,
+          "16": 35
+        },
+        "graph_histogram": {
+          "6": 630,
+          "16": 169
+        },
+        "candidate_length_histogram": {
+          "5": 763,
+          "13": 1,
+          "15": 35
+        },
+        "final_cycles_truncated_by_stop_or_budget": 5,
+        "accepted_run_tokens_not_emitted": 15,
+        "unique_requests": 7,
+        "selected_verified_survival": {
+          "1": {
+            "count": 799,
+            "predicted_survival": 0.8853544430538173,
+            "observed_survival": 0.8623279098873592,
+            "brier": 0.08754521602002505
+          },
+          "5": {
+            "count": 799,
+            "predicted_survival": 0.34211539424280346,
+            "observed_survival": 0.36795994993742176,
+            "brier": 0.10853667214017522
+          },
+          "10": {
+            "count": 36,
+            "predicted_survival": 0.7919777777777778,
+            "observed_survival": 0.6111111111111112,
+            "brier": 0.28070610777777777
+          },
+          "15": {
+            "count": 35,
+            "predicted_survival": 0.7661914285714286,
+            "observed_survival": 0.5714285714285714,
+            "brier": 0.36275678714285714
+          }
+        }
+      },
+      "pallets-eco__flask-principal__f46b75e42d9f": {
+        "requests": 0,
+        "cycles": 713,
+        "accepted_drafts": 2173,
+        "actual_verified_draft_slots": 3853,
+        "nominal_proposed_drafts": 10695,
+        "nominal_acceptance_rate": 0.20317905563347358,
+        "actual_cap_acceptance_rate": 0.5639761225019465,
+        "accepted_drafts_per_cycle": 3.047685834502104,
+        "decode_committed_tokens": 2870,
+        "decode_committed_tokens_per_cycle": 4.0252454417952315,
+        "output_tokens": null,
+        "al_output_tokens": null,
+        "prefill_only_requests": 0,
+        "prefill_only_output_tokens": 0,
+        "nsp_al": null,
+        "wide_cap_cycles": 29,
+        "wide_cap_fraction": 0.04067321178120617,
+        "wide_graph_cycles": 122,
+        "wide_graph_fraction": 0.17110799438990182,
+        "wide_graph_with_short_cap": 93,
+        "wide_graph_accepted_at_most_five": 95,
+        "accepted_drafts_beyond_five": 213,
+        "wide_cap_accepted_at_most_five": 2,
+        "accepted_histogram": {
+          "0": 108,
+          "1": 126,
+          "2": 103,
+          "3": 86,
+          "4": 80,
+          "5": 183,
+          "6": 2,
+          "8": 1,
+          "9": 2,
+          "11": 3,
+          "13": 3,
+          "14": 2,
+          "15": 14
+        },
+        "cap_histogram": {
+          "6": 684,
+          "14": 1,
+          "16": 28
+        },
+        "graph_histogram": {
+          "6": 591,
+          "16": 122
+        },
+        "candidate_length_histogram": {
+          "5": 684,
+          "13": 1,
+          "15": 28
+        },
+        "final_cycles_truncated_by_stop_or_budget": 8,
+        "accepted_run_tokens_not_emitted": 16,
+        "unique_requests": 8,
+        "selected_verified_survival": {
+          "1": {
+            "count": 713,
+            "predicted_survival": 0.8639633941093969,
+            "observed_survival": 0.8485273492286115,
+            "brier": 0.09203262635343619
+          },
+          "5": {
+            "count": 713,
+            "predicted_survival": 0.24914263674614306,
+            "observed_survival": 0.29453015427769985,
+            "brier": 0.11635051757363253
+          },
+          "10": {
+            "count": 29,
+            "predicted_survival": 0.786655172413793,
+            "observed_survival": 0.7586206896551724,
+            "brier": 0.3234067075862069
+          },
+          "15": {
+            "count": 28,
+            "predicted_survival": 0.7635821428571428,
+            "observed_survival": 0.5,
+            "brier": 0.44101301321428565
+          }
+        }
+      },
+      "podhmo__alchemyjsonschema__239822ad0685": {
+        "requests": 0,
+        "cycles": 868,
+        "accepted_drafts": 2715,
+        "actual_verified_draft_slots": 4770,
+        "nominal_proposed_drafts": 13020,
+        "nominal_acceptance_rate": 0.20852534562211983,
+        "actual_cap_acceptance_rate": 0.5691823899371069,
+        "accepted_drafts_per_cycle": 3.127880184331797,
+        "decode_committed_tokens": 3577,
+        "decode_committed_tokens_per_cycle": 4.120967741935484,
+        "output_tokens": null,
+        "al_output_tokens": null,
+        "prefill_only_requests": 0,
+        "prefill_only_output_tokens": 0,
+        "nsp_al": null,
+        "wide_cap_cycles": 43,
+        "wide_cap_fraction": 0.04953917050691244,
+        "wide_graph_cycles": 174,
+        "wide_graph_fraction": 0.20046082949308755,
+        "wide_graph_with_short_cap": 131,
+        "wide_graph_accepted_at_most_five": 139,
+        "accepted_drafts_beyond_five": 244,
+        "wide_cap_accepted_at_most_five": 8,
+        "accepted_histogram": {
+          "0": 119,
+          "1": 131,
+          "2": 137,
+          "3": 124,
+          "4": 91,
+          "5": 231,
+          "6": 4,
+          "7": 2,
+          "8": 2,
+          "9": 2,
+          "10": 1,
+          "11": 5,
+          "13": 1,
+          "14": 1,
+          "15": 17
+        },
+        "cap_histogram": {
+          "6": 825,
+          "16": 43
+        },
+        "graph_histogram": {
+          "6": 694,
+          "16": 174
+        },
+        "candidate_length_histogram": {
+          "5": 825,
+          "15": 43
+        },
+        "final_cycles_truncated_by_stop_or_budget": 2,
+        "accepted_run_tokens_not_emitted": 6,
+        "unique_requests": 7,
+        "selected_verified_survival": {
+          "1": {
+            "count": 868,
+            "predicted_survival": 0.8724633640552995,
+            "observed_survival": 0.8629032258064516,
+            "brier": 0.09005661456221199
+          },
+          "5": {
+            "count": 868,
+            "predicted_survival": 0.26759631336405526,
+            "observed_survival": 0.3064516129032258,
+            "brier": 0.12019997688940093
+          },
+          "10": {
+            "count": 43,
+            "predicted_survival": 0.7434906976744186,
+            "observed_survival": 0.5813953488372093,
+            "brier": 0.3008679188372093
+          },
+          "15": {
+            "count": 43,
+            "predicted_survival": 0.6919,
+            "observed_survival": 0.3953488372093023,
+            "brier": 0.43717924069767444
+          }
+        }
+      },
+      "vega__altair_tiles__56317a2bda07": {
+        "requests": 0,
+        "cycles": 781,
+        "accepted_drafts": 2315,
+        "actual_verified_draft_slots": 4255,
+        "nominal_proposed_drafts": 11715,
+        "nominal_acceptance_rate": 0.19760990183525395,
+        "actual_cap_acceptance_rate": 0.5440658049353702,
+        "accepted_drafts_per_cycle": 2.9641485275288093,
+        "decode_committed_tokens": 3079,
+        "decode_committed_tokens_per_cycle": 3.942381562099872,
+        "output_tokens": null,
+        "al_output_tokens": null,
+        "prefill_only_requests": 0,
+        "prefill_only_output_tokens": 0,
+        "nsp_al": null,
+        "wide_cap_cycles": 35,
+        "wide_cap_fraction": 0.04481434058898848,
+        "wide_graph_cycles": 150,
+        "wide_graph_fraction": 0.19206145966709348,
+        "wide_graph_with_short_cap": 115,
+        "wide_graph_accepted_at_most_five": 121,
+        "accepted_drafts_beyond_five": 202,
+        "wide_cap_accepted_at_most_five": 6,
+        "accepted_histogram": {
+          "0": 145,
+          "1": 126,
+          "2": 98,
+          "3": 97,
+          "4": 75,
+          "5": 211,
+          "6": 2,
+          "7": 4,
+          "8": 4,
+          "10": 1,
+          "11": 1,
+          "14": 1,
+          "15": 16
+        },
+        "cap_histogram": {
+          "6": 746,
+          "16": 35
+        },
+        "graph_histogram": {
+          "6": 631,
+          "16": 150
+        },
+        "candidate_length_histogram": {
+          "5": 746,
+          "15": 35
+        },
+        "final_cycles_truncated_by_stop_or_budget": 6,
+        "accepted_run_tokens_not_emitted": 17,
+        "unique_requests": 8,
+        "selected_verified_survival": {
+          "1": {
+            "count": 781,
+            "predicted_survival": 0.8421254801536492,
+            "observed_survival": 0.8143405889884763,
+            "brier": 0.11252155759282971
+          },
+          "5": {
+            "count": 781,
+            "predicted_survival": 0.2553775928297055,
+            "observed_survival": 0.3072983354673495,
+            "brier": 0.12733295883482715
+          },
+          "10": {
+            "count": 35,
+            "predicted_survival": 0.6567314285714286,
+            "observed_survival": 0.5428571428571428,
+            "brier": 0.4147896702857143
+          },
+          "15": {
+            "count": 35,
+            "predicted_survival": 0.6006257142857142,
+            "observed_survival": 0.45714285714285713,
+            "brier": 0.49928387742857144
+          }
+        }
+      },
+      "wearespindle__django-ranged-fileresponse__8f1fcd29b321": {
+        "requests": 0,
+        "cycles": 726,
+        "accepted_drafts": 2771,
+        "actual_verified_draft_slots": 4240,
+        "nominal_proposed_drafts": 10890,
+        "nominal_acceptance_rate": 0.2544536271808999,
+        "actual_cap_acceptance_rate": 0.6535377358490566,
+        "accepted_drafts_per_cycle": 3.816804407713499,
+        "decode_committed_tokens": 3477,
+        "decode_committed_tokens_per_cycle": 4.789256198347108,
+        "output_tokens": null,
+        "al_output_tokens": null,
+        "prefill_only_requests": 0,
+        "prefill_only_output_tokens": 0,
+        "nsp_al": null,
+        "wide_cap_cycles": 61,
+        "wide_cap_fraction": 0.08402203856749312,
+        "wide_graph_cycles": 203,
+        "wide_graph_fraction": 0.2796143250688705,
+        "wide_graph_with_short_cap": 142,
+        "wide_graph_accepted_at_most_five": 153,
+        "accepted_drafts_beyond_five": 378,
+        "wide_cap_accepted_at_most_five": 11,
+        "accepted_histogram": {
+          "0": 72,
+          "1": 90,
+          "2": 97,
+          "3": 78,
+          "4": 70,
+          "5": 269,
+          "6": 4,
+          "7": 4,
+          "9": 2,
+          "10": 5,
+          "11": 2,
+          "12": 1,
+          "13": 2,
+          "14": 2,
+          "15": 28
+        },
+        "cap_histogram": {
+          "6": 665,
+          "16": 61
+        },
+        "graph_histogram": {
+          "6": 523,
+          "16": 203
+        },
+        "candidate_length_histogram": {
+          "5": 665,
+          "15": 61
+        },
+        "final_cycles_truncated_by_stop_or_budget": 9,
+        "accepted_run_tokens_not_emitted": 20,
+        "unique_requests": 9,
+        "selected_verified_survival": {
+          "1": {
+            "count": 726,
+            "predicted_survival": 0.8889677685950412,
+            "observed_survival": 0.9008264462809917,
+            "brier": 0.06855979842975207
+          },
+          "5": {
+            "count": 726,
+            "predicted_survival": 0.38201625344352613,
+            "observed_survival": 0.4393939393939394,
+            "brier": 0.13560178666666667
+          },
+          "10": {
+            "count": 61,
+            "predicted_survival": 0.7038770491803279,
+            "observed_survival": 0.6557377049180327,
+            "brier": 0.3548145119672131
+          },
+          "15": {
+            "count": 61,
+            "predicted_survival": 0.6402573770491804,
+            "observed_survival": 0.45901639344262296,
+            "brier": 0.4007692336065574
+          }
+        }
+      },
+      "yutanagano__sceptr__8c1fa02ec4f9": {
+        "requests": 0,
+        "cycles": 824,
+        "accepted_drafts": 2554,
+        "actual_verified_draft_slots": 4412,
+        "nominal_proposed_drafts": 12360,
+        "nominal_acceptance_rate": 0.20663430420711973,
+        "actual_cap_acceptance_rate": 0.5788757932910245,
+        "accepted_drafts_per_cycle": 3.099514563106796,
+        "decode_committed_tokens": 3367,
+        "decode_committed_tokens_per_cycle": 4.086165048543689,
+        "output_tokens": null,
+        "al_output_tokens": null,
+        "prefill_only_requests": 0,
+        "prefill_only_output_tokens": 0,
+        "nsp_al": null,
+        "wide_cap_cycles": 30,
+        "wide_cap_fraction": 0.03640776699029126,
+        "wide_graph_cycles": 165,
+        "wide_graph_fraction": 0.20024271844660194,
+        "wide_graph_with_short_cap": 135,
+        "wide_graph_accepted_at_most_five": 146,
+        "accepted_drafts_beyond_five": 122,
+        "wide_cap_accepted_at_most_five": 11,
+        "accepted_histogram": {
+          "0": 116,
+          "1": 134,
+          "2": 108,
+          "3": 84,
+          "4": 80,
+          "5": 283,
+          "6": 1,
+          "7": 3,
+          "8": 1,
+          "9": 3,
+          "10": 1,
+          "11": 1,
+          "14": 1,
+          "15": 8
+        },
+        "cap_histogram": {
+          "6": 794,
+          "8": 1,
+          "16": 29
+        },
+        "graph_histogram": {
+          "6": 659,
+          "16": 165
+        },
+        "candidate_length_histogram": {
+          "5": 794,
+          "7": 1,
+          "15": 29
+        },
+        "final_cycles_truncated_by_stop_or_budget": 5,
+        "accepted_run_tokens_not_emitted": 11,
+        "unique_requests": 8,
+        "selected_verified_survival": {
+          "1": {
+            "count": 824,
+            "predicted_survival": 0.8646947815533981,
+            "observed_survival": 0.8592233009708737,
+            "brier": 0.09149992064320388
+          },
+          "5": {
+            "count": 824,
+            "predicted_survival": 0.3264885922330097,
+            "observed_survival": 0.36650485436893204,
+            "brier": 0.12283158665048544
+          },
+          "10": {
+            "count": 29,
+            "predicted_survival": 0.5413620689655173,
+            "observed_survival": 0.3793103448275862,
+            "brier": 0.30627399758620694
+          },
+          "15": {
+            "count": 29,
+            "predicted_survival": 0.4358448275862069,
+            "observed_survival": 0.27586206896551724,
+            "brier": 0.24365498862068966
+          }
+        }
+      }
+    },
+    "selected_verified_survival": {
+      "1": {
+        "count": 11903,
+        "predicted_survival": 0.8756807359489205,
+        "observed_survival": 0.8697807275476771,
+        "brier": 0.08351575713349575
+      },
+      "5": {
+        "count": 11903,
+        "predicted_survival": 0.3296663950264639,
+        "observed_survival": 0.368142485087793,
+        "brier": 0.12199184044946651
+      },
+      "10": {
+        "count": 652,
+        "predicted_survival": 0.6992111963190184,
+        "observed_survival": 0.5659509202453987,
+        "brier": 0.30948052151840494
+      },
+      "15": {
+        "count": 641,
+        "predicted_survival": 0.6404028081123245,
+        "observed_survival": 0.42121684867394693,
+        "brier": 0.38448412262090487
+      }
+    }
+  },
+  "input_coverage": {
+    "prefixes": 121,
+    "source_instances": 16,
+    "min_prompt_tokens": 3659,
+    "max_prompt_tokens": 65825,
+    "exact_frozen_inputs_equal_across_variants": true
+  },
+  "sampling-smoke": {
+    "requests": 1,
+    "cycles": 9,
+    "accepted_drafts": 25,
+    "actual_verified_draft_slots": 45,
+    "nominal_proposed_drafts": 135,
+    "nominal_acceptance_rate": 0.18518518518518517,
+    "actual_cap_acceptance_rate": 0.5555555555555556,
+    "accepted_drafts_per_cycle": 2.7777777777777777,
+    "decode_committed_tokens": 31,
+    "decode_committed_tokens_per_cycle": 3.4444444444444446,
+    "output_tokens": 32,
+    "al_output_tokens": 32,
+    "prefill_only_requests": 0,
+    "prefill_only_output_tokens": 0,
+    "nsp_al": 3.5555555555555554,
+    "wide_cap_cycles": 0,
+    "wide_cap_fraction": 0.0,
+    "wide_graph_cycles": 9,
+    "wide_graph_fraction": 1.0,
+    "wide_graph_with_short_cap": 9,
+    "wide_graph_accepted_at_most_five": 9,
+    "accepted_drafts_beyond_five": 0,
+    "wide_cap_accepted_at_most_five": 0,
+    "accepted_histogram": {
+      "0": 1,
+      "1": 1,
+      "2": 2,
+      "3": 2,
+      "4": 1,
+      "5": 2
+    },
+    "cap_histogram": {
+      "6": 9
+    },
+    "graph_histogram": {
+      "16": 9
+    },
+    "candidate_length_histogram": {
+      "5": 9
+    },
+    "final_cycles_truncated_by_stop_or_budget": 1,
+    "accepted_run_tokens_not_emitted": 3,
+    "prefix_alignment_ctx_minus_dump_prefix": {
+      "1": 9
+    },
+    "excluded_decisions": [
+      {
+        "request_id": "nsp-8e9572d446674f359da68862c59fbae1",
+        "forward_ct": 13271,
+        "prefix_len": 6739,
+        "reason": "uncommitted overlap observation"
+      }
+    ],
+    "excluded_decision_count": 1,
+    "unmeasured_requests_in_dump": 124,
+    "by_source": {
+      "mtp": {
+        "requests": 0,
+        "cycles": 9,
+        "accepted_drafts": 25,
+        "actual_verified_draft_slots": 45,
+        "nominal_proposed_drafts": 135,
+        "nominal_acceptance_rate": 0.18518518518518517,
+        "actual_cap_acceptance_rate": 0.5555555555555556,
+        "accepted_drafts_per_cycle": 2.7777777777777777,
+        "decode_committed_tokens": 31,
+        "decode_committed_tokens_per_cycle": 3.4444444444444446,
+        "output_tokens": null,
+        "al_output_tokens": null,
+        "prefill_only_requests": 0,
+        "prefill_only_output_tokens": 0,
+        "nsp_al": null,
+        "wide_cap_cycles": 0,
+        "wide_cap_fraction": 0.0,
+        "wide_graph_cycles": 9,
+        "wide_graph_fraction": 1.0,
+        "wide_graph_with_short_cap": 9,
+        "wide_graph_accepted_at_most_five": 9,
+        "accepted_drafts_beyond_five": 0,
+        "wide_cap_accepted_at_most_five": 0,
+        "accepted_histogram": {
+          "0": 1,
+          "1": 1,
+          "2": 2,
+          "3": 2,
+          "4": 1,
+          "5": 2
+        },
+        "cap_histogram": {
+          "6": 9
+        },
+        "graph_histogram": {
+          "16": 9
+        },
+        "candidate_length_histogram": {
+          "5": 9
+        },
+        "final_cycles_truncated_by_stop_or_budget": 1,
+        "accepted_run_tokens_not_emitted": 3,
+        "unique_requests": 1,
+        "selected_verified_survival": {
+          "1": {
+            "count": 9,
+            "predicted_survival": 0.8954111111111112,
+            "observed_survival": 0.8888888888888888,
+            "brier": 0.05583048555555556
+          },
+          "5": {
+            "count": 9,
+            "predicted_survival": 0.41065555555555555,
+            "observed_survival": 0.2222222222222222,
+            "brier": 0.08221843888888888
+          },
+          "10": {
+            "count": 0,
+            "predicted_survival": null,
+            "observed_survival": null,
+            "brier": null
+          },
+          "15": {
+            "count": 0,
+            "predicted_survival": null,
+            "observed_survival": null,
+            "brier": null
+          }
+        }
+      }
+    },
+    "by_ctx_bin": {
+      "0-8K": {
+        "requests": 0,
+        "cycles": 9,
+        "accepted_drafts": 25,
+        "actual_verified_draft_slots": 45,
+        "nominal_proposed_drafts": 135,
+        "nominal_acceptance_rate": 0.18518518518518517,
+        "actual_cap_acceptance_rate": 0.5555555555555556,
+        "accepted_drafts_per_cycle": 2.7777777777777777,
+        "decode_committed_tokens": 31,
+        "decode_committed_tokens_per_cycle": 3.4444444444444446,
+        "output_tokens": null,
+        "al_output_tokens": null,
+        "prefill_only_requests": 0,
+        "prefill_only_output_tokens": 0,
+        "nsp_al": null,
+        "wide_cap_cycles": 0,
+        "wide_cap_fraction": 0.0,
+        "wide_graph_cycles": 9,
+        "wide_graph_fraction": 1.0,
+        "wide_graph_with_short_cap": 9,
+        "wide_graph_accepted_at_most_five": 9,
+        "accepted_drafts_beyond_five": 0,
+        "wide_cap_accepted_at_most_five": 0,
+        "accepted_histogram": {
+          "0": 1,
+          "1": 1,
+          "2": 2,
+          "3": 2,
+          "4": 1,
+          "5": 2
+        },
+        "cap_histogram": {
+          "6": 9
+        },
+        "graph_histogram": {
+          "16": 9
+        },
+        "candidate_length_histogram": {
+          "5": 9
+        },
+        "final_cycles_truncated_by_stop_or_budget": 1,
+        "accepted_run_tokens_not_emitted": 3,
+        "unique_requests": 1,
+        "selected_verified_survival": {
+          "1": {
+            "count": 9,
+            "predicted_survival": 0.8954111111111112,
+            "observed_survival": 0.8888888888888888,
+            "brier": 0.05583048555555556
+          },
+          "5": {
+            "count": 9,
+            "predicted_survival": 0.41065555555555555,
+            "observed_survival": 0.2222222222222222,
+            "brier": 0.08221843888888888
+          },
+          "10": {
+            "count": 0,
+            "predicted_survival": null,
+            "observed_survival": null,
+            "brier": null
+          },
+          "15": {
+            "count": 0,
+            "predicted_survival": null,
+            "observed_survival": null,
+            "brier": null
+          }
+        }
+      }
+    },
+    "by_instance": {
+      "wearespindle__django-ranged-fileresponse__8f1fcd29b321": {
+        "requests": 0,
+        "cycles": 9,
+        "accepted_drafts": 25,
+        "actual_verified_draft_slots": 45,
+        "nominal_proposed_drafts": 135,
+        "nominal_acceptance_rate": 0.18518518518518517,
+        "actual_cap_acceptance_rate": 0.5555555555555556,
+        "accepted_drafts_per_cycle": 2.7777777777777777,
+        "decode_committed_tokens": 31,
+        "decode_committed_tokens_per_cycle": 3.4444444444444446,
+        "output_tokens": null,
+        "al_output_tokens": null,
+        "prefill_only_requests": 0,
+        "prefill_only_output_tokens": 0,
+        "nsp_al": null,
+        "wide_cap_cycles": 0,
+        "wide_cap_fraction": 0.0,
+        "wide_graph_cycles": 9,
+        "wide_graph_fraction": 1.0,
+        "wide_graph_with_short_cap": 9,
+        "wide_graph_accepted_at_most_five": 9,
+        "accepted_drafts_beyond_five": 0,
+        "wide_cap_accepted_at_most_five": 0,
+        "accepted_histogram": {
+          "0": 1,
+          "1": 1,
+          "2": 2,
+          "3": 2,
+          "4": 1,
+          "5": 2
+        },
+        "cap_histogram": {
+          "6": 9
+        },
+        "graph_histogram": {
+          "16": 9
+        },
+        "candidate_length_histogram": {
+          "5": 9
+        },
+        "final_cycles_truncated_by_stop_or_budget": 1,
+        "accepted_run_tokens_not_emitted": 3,
+        "unique_requests": 1,
+        "selected_verified_survival": {
+          "1": {
+            "count": 9,
+            "predicted_survival": 0.8954111111111112,
+            "observed_survival": 0.8888888888888888,
+            "brier": 0.05583048555555556
+          },
+          "5": {
+            "count": 9,
+            "predicted_survival": 0.41065555555555555,
+            "observed_survival": 0.2222222222222222,
+            "brier": 0.08221843888888888
+          },
+          "10": {
+            "count": 0,
+            "predicted_survival": null,
+            "observed_survival": null,
+            "brier": null
+          },
+          "15": {
+            "count": 0,
+            "predicted_survival": null,
+            "observed_survival": null,
+            "brier": null
+          }
+        }
+      }
+    },
+    "selected_verified_survival": {
+      "1": {
+        "count": 9,
+        "predicted_survival": 0.8954111111111112,
+        "observed_survival": 0.8888888888888888,
+        "brier": 0.05583048555555556
+      },
+      "5": {
+        "count": 9,
+        "predicted_survival": 0.41065555555555555,
+        "observed_survival": 0.2222222222222222,
+        "brier": 0.08221843888888888
+      },
+      "10": {
+        "count": 0,
+        "predicted_survival": null,
+        "observed_survival": null,
+        "brier": null
+      },
+      "15": {
+        "count": 0,
+        "predicted_survival": null,
+        "observed_survival": null,
+        "brier": null
+      }
+    }
+  },
+  "greedy-recovery": {
+    "requests": 1,
+    "cycles": 7,
+    "accepted_drafts": 31,
+    "actual_verified_draft_slots": 45,
+    "nominal_proposed_drafts": 105,
+    "nominal_acceptance_rate": 0.29523809523809524,
+    "actual_cap_acceptance_rate": 0.6888888888888889,
+    "accepted_drafts_per_cycle": 4.428571428571429,
+    "decode_committed_tokens": 31,
+    "decode_committed_tokens_per_cycle": 4.428571428571429,
+    "output_tokens": 32,
+    "al_output_tokens": 32,
+    "prefill_only_requests": 0,
+    "prefill_only_output_tokens": 0,
+    "nsp_al": 4.571428571428571,
+    "wide_cap_cycles": 1,
+    "wide_cap_fraction": 0.14285714285714285,
+    "wide_graph_cycles": 3,
+    "wide_graph_fraction": 0.42857142857142855,
+    "wide_graph_with_short_cap": 2,
+    "wide_graph_accepted_at_most_five": 2,
+    "accepted_drafts_beyond_five": 10,
+    "wide_cap_accepted_at_most_five": 0,
+    "accepted_histogram": {
+      "0": 2,
+      "1": 1,
+      "5": 3,
+      "15": 1
+    },
+    "cap_histogram": {
+      "6": 6,
+      "16": 1
+    },
+    "graph_histogram": {
+      "6": 4,
+      "16": 3
+    },
+    "candidate_length_histogram": {
+      "5": 6,
+      "15": 1
+    },
+    "final_cycles_truncated_by_stop_or_budget": 1,
+    "accepted_run_tokens_not_emitted": 7,
+    "prefix_alignment_ctx_minus_dump_prefix": {
+      "1": 7
+    },
+    "excluded_decisions": [
+      {
+        "request_id": "nsp-bea6492d2d614678b94aa8f52f0874d1",
+        "forward_ct": 13281,
+        "prefix_len": 6743,
+        "reason": "uncommitted overlap observation"
+      }
+    ],
+    "excluded_decision_count": 1,
+    "unmeasured_requests_in_dump": 124,
+    "by_source": {
+      "extension": {
+        "requests": 0,
+        "cycles": 1,
+        "accepted_drafts": 15,
+        "actual_verified_draft_slots": 15,
+        "nominal_proposed_drafts": 15,
+        "nominal_acceptance_rate": 1.0,
+        "actual_cap_acceptance_rate": 1.0,
+        "accepted_drafts_per_cycle": 15.0,
+        "decode_committed_tokens": 9,
+        "decode_committed_tokens_per_cycle": 9.0,
+        "output_tokens": null,
+        "al_output_tokens": null,
+        "prefill_only_requests": 0,
+        "prefill_only_output_tokens": 0,
+        "nsp_al": null,
+        "wide_cap_cycles": 1,
+        "wide_cap_fraction": 1.0,
+        "wide_graph_cycles": 1,
+        "wide_graph_fraction": 1.0,
+        "wide_graph_with_short_cap": 0,
+        "wide_graph_accepted_at_most_five": 0,
+        "accepted_drafts_beyond_five": 10,
+        "wide_cap_accepted_at_most_five": 0,
+        "accepted_histogram": {
+          "15": 1
+        },
+        "cap_histogram": {
+          "16": 1
+        },
+        "graph_histogram": {
+          "16": 1
+        },
+        "candidate_length_histogram": {
+          "15": 1
+        },
+        "final_cycles_truncated_by_stop_or_budget": 1,
+        "accepted_run_tokens_not_emitted": 7,
+        "unique_requests": 1,
+        "selected_verified_survival": {
+          "1": {
+            "count": 1,
+            "predicted_survival": 1.0,
+            "observed_survival": 1.0,
+            "brier": 0.0
+          },
+          "5": {
+            "count": 1,
+            "predicted_survival": 1.0,
+            "observed_survival": 1.0,
+            "brier": 0.0
+          },
+          "10": {
+            "count": 1,
+            "predicted_survival": 0.3294,
+            "observed_survival": 1.0,
+            "brier": 0.44970435999999997
+          },
+          "15": {
+            "count": 1,
+            "predicted_survival": 0.1085,
+            "observed_survival": 1.0,
+            "brier": 0.79477225
+          }
+        }
+      },
+      "mtp": {
+        "requests": 0,
+        "cycles": 6,
+        "accepted_drafts": 16,
+        "actual_verified_draft_slots": 30,
+        "nominal_proposed_drafts": 90,
+        "nominal_acceptance_rate": 0.17777777777777778,
+        "actual_cap_acceptance_rate": 0.5333333333333333,
+        "accepted_drafts_per_cycle": 2.6666666666666665,
+        "decode_committed_tokens": 22,
+        "decode_committed_tokens_per_cycle": 3.6666666666666665,
+        "output_tokens": null,
+        "al_output_tokens": null,
+        "prefill_only_requests": 0,
+        "prefill_only_output_tokens": 0,
+        "nsp_al": null,
+        "wide_cap_cycles": 0,
+        "wide_cap_fraction": 0.0,
+        "wide_graph_cycles": 2,
+        "wide_graph_fraction": 0.3333333333333333,
+        "wide_graph_with_short_cap": 2,
+        "wide_graph_accepted_at_most_five": 2,
+        "accepted_drafts_beyond_five": 0,
+        "wide_cap_accepted_at_most_five": 0,
+        "accepted_histogram": {
+          "0": 2,
+          "1": 1,
+          "5": 3
+        },
+        "cap_histogram": {
+          "6": 6
+        },
+        "graph_histogram": {
+          "6": 4,
+          "16": 2
+        },
+        "candidate_length_histogram": {
+          "5": 6
+        },
+        "final_cycles_truncated_by_stop_or_budget": 0,
+        "accepted_run_tokens_not_emitted": 0,
+        "unique_requests": 1,
+        "selected_verified_survival": {
+          "1": {
+            "count": 6,
+            "predicted_survival": 0.8442666666666666,
+            "observed_survival": 0.6666666666666666,
+            "brier": 0.18805684666666667
+          },
+          "5": {
+            "count": 6,
+            "predicted_survival": 0.40071666666666667,
+            "observed_survival": 0.5,
+            "brier": 0.048901305000000006
+          },
+          "10": {
+            "count": 0,
+            "predicted_survival": null,
+            "observed_survival": null,
+            "brier": null
+          },
+          "15": {
+            "count": 0,
+            "predicted_survival": null,
+            "observed_survival": null,
+            "brier": null
+          }
+        }
+      }
+    },
+    "by_ctx_bin": {
+      "0-8K": {
+        "requests": 0,
+        "cycles": 7,
+        "accepted_drafts": 31,
+        "actual_verified_draft_slots": 45,
+        "nominal_proposed_drafts": 105,
+        "nominal_acceptance_rate": 0.29523809523809524,
+        "actual_cap_acceptance_rate": 0.6888888888888889,
+        "accepted_drafts_per_cycle": 4.428571428571429,
+        "decode_committed_tokens": 31,
+        "decode_committed_tokens_per_cycle": 4.428571428571429,
+        "output_tokens": null,
+        "al_output_tokens": null,
+        "prefill_only_requests": 0,
+        "prefill_only_output_tokens": 0,
+        "nsp_al": null,
+        "wide_cap_cycles": 1,
+        "wide_cap_fraction": 0.14285714285714285,
+        "wide_graph_cycles": 3,
+        "wide_graph_fraction": 0.42857142857142855,
+        "wide_graph_with_short_cap": 2,
+        "wide_graph_accepted_at_most_five": 2,
+        "accepted_drafts_beyond_five": 10,
+        "wide_cap_accepted_at_most_five": 0,
+        "accepted_histogram": {
+          "0": 2,
+          "1": 1,
+          "5": 3,
+          "15": 1
+        },
+        "cap_histogram": {
+          "6": 6,
+          "16": 1
+        },
+        "graph_histogram": {
+          "6": 4,
+          "16": 3
+        },
+        "candidate_length_histogram": {
+          "5": 6,
+          "15": 1
+        },
+        "final_cycles_truncated_by_stop_or_budget": 1,
+        "accepted_run_tokens_not_emitted": 7,
+        "unique_requests": 1,
+        "selected_verified_survival": {
+          "1": {
+            "count": 7,
+            "predicted_survival": 0.8665142857142857,
+            "observed_survival": 0.7142857142857143,
+            "brier": 0.16119158285714286
+          },
+          "5": {
+            "count": 7,
+            "predicted_survival": 0.48632857142857144,
+            "observed_survival": 0.5714285714285714,
+            "brier": 0.04191540428571429
+          },
+          "10": {
+            "count": 1,
+            "predicted_survival": 0.3294,
+            "observed_survival": 1.0,
+            "brier": 0.44970435999999997
+          },
+          "15": {
+            "count": 1,
+            "predicted_survival": 0.1085,
+            "observed_survival": 1.0,
+            "brier": 0.79477225
+          }
+        }
+      }
+    },
+    "by_instance": {
+      "wearespindle__django-ranged-fileresponse__8f1fcd29b321": {
+        "requests": 0,
+        "cycles": 7,
+        "accepted_drafts": 31,
+        "actual_verified_draft_slots": 45,
+        "nominal_proposed_drafts": 105,
+        "nominal_acceptance_rate": 0.29523809523809524,
+        "actual_cap_acceptance_rate": 0.6888888888888889,
+        "accepted_drafts_per_cycle": 4.428571428571429,
+        "decode_committed_tokens": 31,
+        "decode_committed_tokens_per_cycle": 4.428571428571429,
+        "output_tokens": null,
+        "al_output_tokens": null,
+        "prefill_only_requests": 0,
+        "prefill_only_output_tokens": 0,
+        "nsp_al": null,
+        "wide_cap_cycles": 1,
+        "wide_cap_fraction": 0.14285714285714285,
+        "wide_graph_cycles": 3,
+        "wide_graph_fraction": 0.42857142857142855,
+        "wide_graph_with_short_cap": 2,
+        "wide_graph_accepted_at_most_five": 2,
+        "accepted_drafts_beyond_five": 10,
+        "wide_cap_accepted_at_most_five": 0,
+        "accepted_histogram": {
+          "0": 2,
+          "1": 1,
+          "5": 3,
+          "15": 1
+        },
+        "cap_histogram": {
+          "6": 6,
+          "16": 1
+        },
+        "graph_histogram": {
+          "6": 4,
+          "16": 3
+        },
+        "candidate_length_histogram": {
+          "5": 6,
+          "15": 1
+        },
+        "final_cycles_truncated_by_stop_or_budget": 1,
+        "accepted_run_tokens_not_emitted": 7,
+        "unique_requests": 1,
+        "selected_verified_survival": {
+          "1": {
+            "count": 7,
+            "predicted_survival": 0.8665142857142857,
+            "observed_survival": 0.7142857142857143,
+            "brier": 0.16119158285714286
+          },
+          "5": {
+            "count": 7,
+            "predicted_survival": 0.48632857142857144,
+            "observed_survival": 0.5714285714285714,
+            "brier": 0.04191540428571429
+          },
+          "10": {
+            "count": 1,
+            "predicted_survival": 0.3294,
+            "observed_survival": 1.0,
+            "brier": 0.44970435999999997
+          },
+          "15": {
+            "count": 1,
+            "predicted_survival": 0.1085,
+            "observed_survival": 1.0,
+            "brier": 0.79477225
+          }
+        }
+      }
+    },
+    "selected_verified_survival": {
+      "1": {
+        "count": 7,
+        "predicted_survival": 0.8665142857142857,
+        "observed_survival": 0.7142857142857143,
+        "brier": 0.16119158285714286
+      },
+      "5": {
+        "count": 7,
+        "predicted_survival": 0.48632857142857144,
+        "observed_survival": 0.5714285714285714,
+        "brier": 0.04191540428571429
+      },
+      "10": {
+        "count": 1,
+        "predicted_survival": 0.3294,
+        "observed_survival": 1.0,
+        "brier": 0.44970435999999997
+      },
+      "15": {
+        "count": 1,
+        "predicted_survival": 0.1085,
+        "observed_survival": 1.0,
+        "brier": 0.79477225
+      }
+    }
+  },
+  "schema_version": 1,
+  "bin_width": 8192,
+  "input_inventory": {
+    "dspark/measured/result.json": {
+      "bytes": 71098168,
+      "sha256": "2e8d66cb72b1f930b0566deab82471eebe981f94a109ca358299989869fee2d6"
+    },
+    "hybrid/measured/result.json": {
+      "bytes": 71198337,
+      "sha256": "5c710fba79e51f6f9c43c9b8bc0ce1fef44af233ffed850eb77de02f028fcae0"
+    },
+    "dspark/measured/native-cycles.json": {
+      "bytes": 1820360,
+      "sha256": "836ea856a4900e57f33c527678bc019e7055e53048386fcd404072b30774bfcb"
+    },
+    "hybrid/measured/native-cycles.json": {
+      "bytes": 1713615,
+      "sha256": "0b89f79304cba1ad2bf7a6af5c75da6e24cf9532c6ea603f73ac36424bd055df"
+    },
+    "dspark/decision-records.json": {
+      "bytes": 7688003,
+      "sha256": "e2152ba7ce6173975688ec4afc7a2151b1c5a65598b9e1039c1353d8f9b51e35"
+    },
+    "hybrid/decision-records.json": {
+      "bytes": 19124368,
+      "sha256": "6f4fa61cc1ccf7144569f9395f36b6454c07db872ff645a972ac98c3d15db113"
+    },
+    "hybrid/decision-records-after-smoke.json": {
+      "bytes": 19153538,
+      "sha256": "d2d651a809397233e19afa0b59e5767907b1e2ba4c990384eb6bfa5747fabe11"
+    },
+    "hybrid/sampling-smoke/native-cycles.json": {
+      "bytes": 1616,
+      "sha256": "233a1189c5b471cc6912c0316d0304ca6b4f620de0dc0611c09a0316c7974854"
+    },
+    "hybrid/sampling-smoke/result.json": {
+      "bytes": 114870,
+      "sha256": "61174c401e9036075e34a4217b628fc436f9045f5551b132b3a48a86ffe6aa78"
+    },
+    "hybrid/sampling-smoke/eval.json": {
+      "bytes": 665,
+      "sha256": "599225beea400bf25b3250114cb43ae5ea78b042f21b5d53ea87107c6dfc6d6c"
+    },
+    "hybrid/greedy-recovery/native-cycles.json": {
+      "bytes": 1341,
+      "sha256": "eca3a3d9f2f5e307aca724c69b986f7e7bb0e9c028e126d6d2a01a2c2bc11ba5"
+    },
+    "hybrid/greedy-recovery/result.json": {
+      "bytes": 115456,
+      "sha256": "d4cbd605c11237313e16749de977147cd586af6348c787bdfa9bcfb5e9b60728"
+    },
+    "hybrid/greedy-recovery/eval.json": {
+      "bytes": 666,
+      "sha256": "a1045c5bb99599af587aaf1b7a1026c952c9caa9304c1eda3df155f2c198916b"
+    },
+    "experiment.json": {
+      "bytes": 485,
+      "sha256": "f68a30cb5d5c8c6b20df610b17f756aa9124a451b584cc34a77be10c48516908"
+    }
+  },
+  "timing_scope": "diagnostic only: decision telemetry enabled",
+  "numerical_equivalence_tested": false,
+  "definitions": {
+    "actual_cap_acceptance_rate": "accepted drafts / sum(verify cap - 1)",
+    "nominal_acceptance_rate": "accepted drafts / native proposed drafts (5 or 15 per cycle)",
+    "nsp_al": "output tokens from requests with verifies, including their initial prefill token, / verify cycles; prefill-only requests excluded",
+    "decode_committed_tokens_per_cycle": "output tokens committed by verify / verify cycles",
+    "bins": "native committed-cycle ctx_len; no prompt-bin substitution",
+    "selected_verified_survival": "selected candidates and positions actually verified; rounded native probabilities"
+  },
+  "managed_run": {
+    "uuid": "e55816f5-d63a-432a-92d6-936c0f262609",
+    "job_id": "j-1794568802-960669",
+    "terminal_phase": "Succeeded",
+    "terminal_reconciled_at": "2026-11-13T11:50:42.903119+00:00"
+  }
+}

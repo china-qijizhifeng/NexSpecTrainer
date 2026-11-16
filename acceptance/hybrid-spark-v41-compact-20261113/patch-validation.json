@@ -1,0 +1,18 @@
+[
+  {
+    "state": "validated",
+    "base_revision": "38d9e4a3fe4a493b0ae468477a274e83defda81a",
+    "patch_sha256": "11dbad2c1f20d1ace66c944cbcf23273c79c1c4f02f28ceacb51c788922ef197",
+    "files": 15
+  },
+  {
+    "state": "applied",
+    "base_revision": "38d9e4a3fe4a493b0ae468477a274e83defda81a",
+    "patch_sha256": "11dbad2c1f20d1ace66c944cbcf23273c79c1c4f02f28ceacb51c788922ef197",
+    "files": 15
+  },
+  {
+    "state": "already-applied",
+    "patch_sha256": "11dbad2c1f20d1ace66c944cbcf23273c79c1c4f02f28ceacb51c788922ef197"
+  }
+]

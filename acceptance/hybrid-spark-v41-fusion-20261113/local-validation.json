@@ -1,0 +1,33 @@
+{
+  "flag": "fused_verify_io",
+  "default": false,
+  "cpu_bitwise": {
+    "bitwise_cases": 22,
+    "graph_replays": 0,
+    "device": "cpu",
+    "source": {
+      "python/sglang/kernels/ops/speculative/cache_locs.py": "05a0bf25a31b334b88275d803bf9da19b4ffd01f8521e94380e00d544bb0a586",
+      "python/sglang/kernels/ops/speculative/dspark/dspark_verify_window.py": "63e0ca54556dbf6bcf9a9c77ad15371875911828fe418289110d3e813dd26506"
+    }
+  },
+  "gpu_bitwise": {
+    "bitwise_cases": 22,
+    "graph_replays": 5,
+    "device": "cuda",
+    "source": {
+      "python/sglang/kernels/ops/speculative/cache_locs.py": "05a0bf25a31b334b88275d803bf9da19b4ffd01f8521e94380e00d544bb0a586",
+      "python/sglang/kernels/ops/speculative/dspark/dspark_verify_window.py": "63e0ca54556dbf6bcf9a9c77ad15371875911828fe418289110d3e813dd26506"
+    }
+  },
+  "runtime_unit_tests": 13,
+  "profile_analysis_tests": 4,
+  "source_sha256": {
+    "specforge/hybrid/config.py": "09ba667fea626c64ff24976339eb9d782c0b07e40a1377e6fc5cc432ce7698e2",
+    "specforge/hybrid/sglang_runtime.py": "60a7aed7d31b5c58349803e6798eeb6dbad3129b34829b193e0d3f4a0950b2a5",
+    "specforge/hybrid/verify_io.py": "d0808b37d5467a3ae215d5715d1b69209ac9fd2b508fddd72b5e07b0807a05b7",
+    "specforge/hybrid/verify_io_kernels.py": "b46a84d563b00bd7484f5bb76ad177485ed36841b7de8f8bb248e513101fd889",
+    "patches/sglang/v41-hybrid-spark-38d9e4a3fe/hybrid-runtime.patch": "65b17573eb94371c119100c3af1e20cbe1e07d425f54f4a74eae0341ad6f8fa0",
+    "patches/sglang/v41-hybrid-spark-38d9e4a3fe/manifest.json": "b3168f99821a401351b079a00d7964940fd8e7332116008a31909fadad695982",
+    "tests/test_runtime/test_hybrid_runtime.py": "5b549e78338cbf9d69e7b77043cbf50b3a7d34a9468f7bd3b2fd860e7af6421b"
+  }
+}

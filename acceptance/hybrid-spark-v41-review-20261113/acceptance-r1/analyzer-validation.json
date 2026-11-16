@@ -1,0 +1,29 @@
+{
+  "analyzer_sha256": "254573906191585c19f174c75f0f754c5aa6c9f4228383d7359728aee3ba684f",
+  "synthetic_contracts_verified": [
+    "committed cycle alignment with inferred prefix convention",
+    "uncommitted overlap forward excluded",
+    "native ctx bin crossing",
+    "actual cap denominator and native histogram agreement",
+    "terminal output truncation accounted separately"
+  ],
+  "numerical_equivalence_tested": false,
+  "receipt_seed_contract": "seed starts at42 and increments per request; DSPARK and Hybrid inputs/sampling must match",
+  "real_run_validation": {
+    "requests_per_variant": 121,
+    "committed_cycles": {
+      "dspark": 12668,
+      "hybrid": 11903
+    },
+    "inferred_ctx_minus_decision_prefix": 1,
+    "uncommitted_observations_excluded": {
+      "dspark": 101,
+      "hybrid": 96
+    },
+    "sampling_smoke": "32 tokens; all MTP with non_greedy_batch",
+    "greedy_recovery": "32 tokens",
+    "native_cap_and_accepted_histograms": "all requests exactly match committed per-cycle audit",
+    "dspark_survival": "not exported; recorded as unavailable",
+    "output_equality_tested": false
+  }
+}

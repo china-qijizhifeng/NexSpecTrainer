@@ -1,0 +1,16 @@
+{
+  "new-1": {
+    "ranks": 8,
+    "cycles": 23,
+    "graph_choices_equal": true,
+    "proposal_paths_equal": true,
+    "trace_removed_before_measurement": true
+  },
+  "new-2": {
+    "ranks": 8,
+    "cycles": 37,
+    "graph_choices_equal": true,
+    "proposal_paths_equal": true,
+    "trace_removed_before_measurement": true
+  }
+}

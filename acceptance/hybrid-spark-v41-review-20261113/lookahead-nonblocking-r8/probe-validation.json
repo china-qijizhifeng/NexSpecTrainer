@@ -1,0 +1,7 @@
+{
+  "ranks": 8,
+  "cycles": 38,
+  "graph_choices_equal": true,
+  "proposal_paths_equal": true,
+  "trace_removed_before_measurement": true
+}

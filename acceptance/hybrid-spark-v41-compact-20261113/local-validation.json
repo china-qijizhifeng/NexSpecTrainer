@@ -1,0 +1,109 @@
+{
+  "native_cpu_contract": {
+    "staging": {
+      "passed": true,
+      "cases": 4
+    },
+    "admission": {
+      "passed": true,
+      "cases": 5
+    },
+    "sparse_request_indices": {
+      "passed": true,
+      "cases": 5
+    },
+    "sparse_metadata_wiring": {
+      "passed": true,
+      "cases": 3
+    },
+    "forward_and_commit": {
+      "passed": true,
+      "cases": 14
+    },
+    "graph_replay": {
+      "passed": true,
+      "cases": 0
+    },
+    "device": "cpu",
+    "source": {
+      "python/sglang/srt/layers/engram.py": "18f74611e6563338637132b6ea8ed9bdbcf151a4ca85661fbe52013cf946d183",
+      "python/sglang/kernels/ops/embeddings/engram_hash.py": "74e277b533ebe990b5f76bfcfa247a4d5d1c8a0dd4fcc379285b9ca83ea35efc"
+    }
+  },
+  "unit_tests": {
+    "command": "python3 -m unittest tests.test_runtime.test_hybrid_runtime tests.test_data.test_hybrid_feature_file",
+    "total": 24,
+    "passed": 13,
+    "skipped": 11,
+    "exit_code": 0
+  },
+  "patch": [
+    {
+      "state": "validated",
+      "base_revision": "38d9e4a3fe4a493b0ae468477a274e83defda81a",
+      "patch_sha256": "6bfd00839f743587a822652678882312871669eaed171ed8e4e54b1dd0f5b2c1",
+      "files": 16
+    },
+    {
+      "state": "applied",
+      "base_revision": "38d9e4a3fe4a493b0ae468477a274e83defda81a",
+      "patch_sha256": "6bfd00839f743587a822652678882312871669eaed171ed8e4e54b1dd0f5b2c1",
+      "files": 16
+    },
+    {
+      "state": "already-applied",
+      "patch_sha256": "6bfd00839f743587a822652678882312871669eaed171ed8e4e54b1dd0f5b2c1"
+    }
+  ],
+  "patch_context_normalization": {
+    "snapshot_patch_sha256": "ec23b75fc22f65f14bc26267dbc74fb562609ee2a50848e0de9591af47e18a9d",
+    "current_patch_sha256": "11dbad2c1f20d1ace66c944cbcf23273c79c1c4f02f28ceacb51c788922ef197",
+    "empty_context_lines": 35,
+    "runtime_source_sha256_unchanged": true,
+    "note": "Historical r1 normalization only. Final r2 content is pinned by patch and snapshot fields."
+  },
+  "diff_whitespace_check": "passed",
+  "graph_replay_note": "CPU reports zero graph replay cases; CUDA replay is a separate GPU gate.",
+  "runtime_tests_r2": {
+    "command": "python3 -m unittest tests.test_runtime.test_hybrid_runtime",
+    "total": 12,
+    "passed": 12,
+    "skipped": 0,
+    "exit_code": 0
+  },
+  "snapshot": {
+    "commit": "59d2404d4e7e8190d7b1c8a9f4d67fdcd2c82983",
+    "ref": "refs/codex/hybrid-compact-20261113-r2",
+    "patch_sha256": "6bfd00839f743587a822652678882312871669eaed171ed8e4e54b1dd0f5b2c1"
+  },
+  "gpu_native_contract": {
+    "staging": 4,
+    "admission": 5,
+    "forward_and_commit": 14,
+    "graph_replay": 30,
+    "sparse_request_indices": 9,
+    "sparse_metadata_wiring": 3
+  },
+  "gpu_run": {
+    "uuid": "e58649f7-6e5e-40b1-84bc-80aa22989507",
+    "source_commit": "59d2404d4e7e8190d7b1c8a9f4d67fdcd2c82983",
+    "nsp_evals": {
+      "total": 26,
+      "succeeded": 26
+    },
+    "strict_equality_passed": false,
+    "all_resource_replicas_terminal": true,
+    "terminal_reconciled_at": "2026-11-13T07:21:52.285551+00:00"
+  },
+  "analysis_tests": {
+    "command": "python3 -m unittest discover -s acceptance/hybrid-spark-v41-opt-20261113/profile -p test_analyze_profile.py -v",
+    "total": 4,
+    "passed": 4,
+    "failure_reproduced_before_fix": "GPU annotation on two streams counted 13 retained cycles instead of 5; External id grouping fixes the count."
+  },
+  "analysis_sources": {
+    "acceptance/hybrid-spark-v41-compact-20261113/analyze_compact.py": "f45c44a560afbe04afef76e06621be485e71f6ed88141092e6f5dd6a9dfb28bd",
+    "acceptance/hybrid-spark-v41-opt-20261113/profile/analyze_profile.py": "6bd6302c5e3ca70cd9b01442abfc228fdc6e1fa1fdd98a21fb7153392b38da09",
+    "acceptance/hybrid-spark-v41-opt-20261113/profile/test_analyze_profile.py": "b290022c42d02dc0549001176926c49373cb47ebf17795acd2373f45e3428383"
+  }
+}

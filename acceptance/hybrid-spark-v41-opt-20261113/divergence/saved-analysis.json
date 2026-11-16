@@ -1,0 +1,1631 @@
+{
+  "scope": "offline replay of saved receipts; cycle counts do not attest equal candidates or KV values",
+  "comparisons": [
+    {
+      "first": "full-r3_before",
+      "second": "full-r4_before",
+      "requests": 18,
+      "exact_matches": 12,
+      "differences": [
+        {
+          "sample_id": "denovo-d39830ad81d8c5f76c44b63d-ctx0-8192-prefix-6705",
+          "first_difference": 13,
+          "first_token": 105659,
+          "second_token": 270,
+          "first_length": 118,
+          "second_length": 175,
+          "first": {
+            "cycle": 2,
+            "start": 8,
+            "offset": 5,
+            "committed": 6,
+            "accepted": 5,
+            "position": "bonus",
+            "prior_long_commits": 0
+          },
+          "second": {
+            "cycle": 2,
+            "start": 8,
+            "offset": 5,
+            "committed": 6,
+            "accepted": 5,
+            "position": "bonus",
+            "prior_long_commits": 0
+          },
+          "identical_initial_cycle_counts": 3
+        },
+        {
+          "sample_id": "denovo-41153e2e89a4456c79517dd5-ctx8192-16384-prefix-13018",
+          "first_difference": 11,
+          "first_token": 11499,
+          "second_token": 7407,
+          "first_length": 256,
+          "second_length": 245,
+          "first": {
+            "cycle": 2,
+            "start": 11,
+            "offset": 0,
+            "committed": 1,
+            "accepted": 0,
+            "position": "bonus",
+            "prior_long_commits": 0
+          },
+          "second": {
+            "cycle": 2,
+            "start": 11,
+            "offset": 0,
+            "committed": 2,
+            "accepted": 1,
+            "position": "accepted_draft",
+            "prior_long_commits": 0
+          },
+          "identical_initial_cycle_counts": 2
+        },
+        {
+          "sample_id": "denovo-20740c7f2c0f241deb0ee965-ctx24576-32768-prefix-28672",
+          "first_difference": 119,
+          "first_token": 33913,
+          "second_token": 4085,
+          "first_length": 256,
+          "second_length": 256,
+          "first": {
+            "cycle": 28,
+            "start": 116,
+            "offset": 3,
+            "committed": 4,
+            "accepted": 3,
+            "position": "bonus",
+            "prior_long_commits": 1
+          },
+          "second": {
+            "cycle": 27,
+            "start": 116,
+            "offset": 3,
+            "committed": 4,
+            "accepted": 3,
+            "position": "bonus",
+            "prior_long_commits": 1
+          },
+          "identical_initial_cycle_counts": 11
+        },
+        {
+          "sample_id": "denovo-3d92a40db805bcd98e10b93a-ctx32768-40960-prefix-36665",
+          "first_difference": 64,
+          "first_token": 19508,
+          "second_token": 47024,
+          "first_length": 97,
+          "second_length": 99,
+          "first": {
+            "cycle": 7,
+            "start": 64,
+            "offset": 0,
+            "committed": 6,
+            "accepted": 5,
+            "position": "accepted_draft",
+            "prior_long_commits": 3
+          },
+          "second": {
+            "cycle": 7,
+            "start": 64,
+            "offset": 0,
+            "committed": 6,
+            "accepted": 5,
+            "position": "accepted_draft",
+            "prior_long_commits": 3
+          },
+          "identical_initial_cycle_counts": 8
+        },
+        {
+          "sample_id": "denovo-3d92a40db805bcd98e10b93a-ctx49152-57344-prefix-53248",
+          "first_difference": 80,
+          "first_token": 1485,
+          "second_token": 4609,
+          "first_length": 256,
+          "second_length": 256,
+          "first": {
+            "cycle": 16,
+            "start": 80,
+            "offset": 0,
+            "committed": 1,
+            "accepted": 0,
+            "position": "bonus",
+            "prior_long_commits": 2
+          },
+          "second": {
+            "cycle": 16,
+            "start": 80,
+            "offset": 0,
+            "committed": 1,
+            "accepted": 0,
+            "position": "bonus",
+            "prior_long_commits": 2
+          },
+          "identical_initial_cycle_counts": 17
+        },
+        {
+          "sample_id": "denovo-20740c7f2c0f241deb0ee965-ctx57344-65536-prefix-61440",
+          "first_difference": 50,
+          "first_token": 1990,
+          "second_token": 5538,
+          "first_length": 256,
+          "second_length": 256,
+          "first": {
+            "cycle": 17,
+            "start": 48,
+            "offset": 2,
+            "committed": 3,
+            "accepted": 2,
+            "position": "bonus",
+            "prior_long_commits": 0
+          },
+          "second": {
+            "cycle": 17,
+            "start": 48,
+            "offset": 2,
+            "committed": 3,
+            "accepted": 2,
+            "position": "bonus",
+            "prior_long_commits": 0
+          },
+          "identical_initial_cycle_counts": 18
+        }
+      ]
+    },
+    {
+      "first": "full-r3_before",
+      "second": "full-r4_static",
+      "requests": 18,
+      "exact_matches": 12,
+      "differences": [
+        {
+          "sample_id": "denovo-d39830ad81d8c5f76c44b63d-ctx0-8192-prefix-6705",
+          "first_difference": 13,
+          "first_token": 105659,
+          "second_token": 270,
+          "first_length": 118,
+          "second_length": 172,
+          "first": {
+            "cycle": 2,
+            "start": 8,
+            "offset": 5,
+            "committed": 6,
+            "accepted": 5,
+            "position": "bonus",
+            "prior_long_commits": 0
+          },
+          "second": {
+            "cycle": 2,
+            "start": 8,
+            "offset": 5,
+            "committed": 6,
+            "accepted": 5,
+            "position": "bonus",
+            "prior_long_commits": 0
+          },
+          "identical_initial_cycle_counts": 3
+        },
+        {
+          "sample_id": "denovo-41153e2e89a4456c79517dd5-ctx8192-16384-prefix-13018",
+          "first_difference": 11,
+          "first_token": 11499,
+          "second_token": 7407,
+          "first_length": 256,
+          "second_length": 256,
+          "first": {
+            "cycle": 2,
+            "start": 11,
+            "offset": 0,
+            "committed": 1,
+            "accepted": 0,
+            "position": "bonus",
+            "prior_long_commits": 0
+          },
+          "second": {
+            "cycle": 2,
+            "start": 11,
+            "offset": 0,
+            "committed": 2,
+            "accepted": 1,
+            "position": "accepted_draft",
+            "prior_long_commits": 0
+          },
+          "identical_initial_cycle_counts": 2
+        },
+        {
+          "sample_id": "denovo-20740c7f2c0f241deb0ee965-ctx24576-32768-prefix-28672",
+          "first_difference": 71,
+          "first_token": 7727,
+          "second_token": 58666,
+          "first_length": 256,
+          "second_length": 256,
+          "first": {
+            "cycle": 12,
+            "start": 67,
+            "offset": 4,
+            "committed": 5,
+            "accepted": 4,
+            "position": "bonus",
+            "prior_long_commits": 1
+          },
+          "second": {
+            "cycle": 12,
+            "start": 67,
+            "offset": 4,
+            "committed": 6,
+            "accepted": 5,
+            "position": "accepted_draft",
+            "prior_long_commits": 1
+          },
+          "identical_initial_cycle_counts": 12
+        },
+        {
+          "sample_id": "denovo-3d92a40db805bcd98e10b93a-ctx32768-40960-prefix-36665",
+          "first_difference": 64,
+          "first_token": 19508,
+          "second_token": 47024,
+          "first_length": 97,
+          "second_length": 99,
+          "first": {
+            "cycle": 7,
+            "start": 64,
+            "offset": 0,
+            "committed": 6,
+            "accepted": 5,
+            "position": "accepted_draft",
+            "prior_long_commits": 3
+          },
+          "second": {
+            "cycle": 7,
+            "start": 64,
+            "offset": 0,
+            "committed": 6,
+            "accepted": 5,
+            "position": "accepted_draft",
+            "prior_long_commits": 3
+          },
+          "identical_initial_cycle_counts": 8
+        },
+        {
+          "sample_id": "denovo-20740c7f2c0f241deb0ee965-ctx57344-65536-prefix-61440",
+          "first_difference": 50,
+          "first_token": 1990,
+          "second_token": 5538,
+          "first_length": 256,
+          "second_length": 256,
+          "first": {
+            "cycle": 17,
+            "start": 48,
+            "offset": 2,
+            "committed": 3,
+            "accepted": 2,
+            "position": "bonus",
+            "prior_long_commits": 0
+          },
+          "second": {
+            "cycle": 17,
+            "start": 48,
+            "offset": 2,
+            "committed": 3,
+            "accepted": 2,
+            "position": "bonus",
+            "prior_long_commits": 0
+          },
+          "identical_initial_cycle_counts": 18
+        },
+        {
+          "sample_id": "denovo-20740c7f2c0f241deb0ee965-ctx65536-73728-prefix-65536",
+          "first_difference": 170,
+          "first_token": 3295,
+          "second_token": 3283,
+          "first_length": 256,
+          "second_length": 256,
+          "first": {
+            "cycle": 36,
+            "start": 168,
+            "offset": 2,
+            "committed": 6,
+            "accepted": 5,
+            "position": "accepted_draft",
+            "prior_long_commits": 4
+          },
+          "second": {
+            "cycle": 35,
+            "start": 168,
+            "offset": 2,
+            "committed": 3,
+            "accepted": 2,
+            "position": "bonus",
+            "prior_long_commits": 4
+          },
+          "identical_initial_cycle_counts": 15
+        }
+      ]
+    },
+    {
+      "first": "full-r3_before",
+      "second": "full-r5_before",
+      "requests": 18,
+      "exact_matches": 12,
+      "differences": [
+        {
+          "sample_id": "denovo-d39830ad81d8c5f76c44b63d-ctx0-8192-prefix-6705",
+          "first_difference": 13,
+          "first_token": 105659,
+          "second_token": 270,
+          "first_length": 118,
+          "second_length": 172,
+          "first": {
+            "cycle": 2,
+            "start": 8,
+            "offset": 5,
+            "committed": 6,
+            "accepted": 5,
+            "position": "bonus",
+            "prior_long_commits": 0
+          },
+          "second": {
+            "cycle": 2,
+            "start": 8,
+            "offset": 5,
+            "committed": 6,
+            "accepted": 5,
+            "position": "bonus",
+            "prior_long_commits": 0
+          },
+          "identical_initial_cycle_counts": 3
+        },
+        {
+          "sample_id": "denovo-41153e2e89a4456c79517dd5-ctx8192-16384-prefix-13018",
+          "first_difference": 11,
+          "first_token": 11499,
+          "second_token": 7407,
+          "first_length": 256,
+          "second_length": 241,
+          "first": {
+            "cycle": 2,
+            "start": 11,
+            "offset": 0,
+            "committed": 1,
+            "accepted": 0,
+            "position": "bonus",
+            "prior_long_commits": 0
+          },
+          "second": {
+            "cycle": 2,
+            "start": 11,
+            "offset": 0,
+            "committed": 2,
+            "accepted": 1,
+            "position": "accepted_draft",
+            "prior_long_commits": 0
+          },
+          "identical_initial_cycle_counts": 2
+        },
+        {
+          "sample_id": "denovo-20740c7f2c0f241deb0ee965-ctx24576-32768-prefix-28672",
+          "first_difference": 119,
+          "first_token": 33913,
+          "second_token": 4085,
+          "first_length": 256,
+          "second_length": 256,
+          "first": {
+            "cycle": 28,
+            "start": 116,
+            "offset": 3,
+            "committed": 4,
+            "accepted": 3,
+            "position": "bonus",
+            "prior_long_commits": 1
+          },
+          "second": {
+            "cycle": 29,
+            "start": 116,
+            "offset": 3,
+            "committed": 4,
+            "accepted": 3,
+            "position": "bonus",
+            "prior_long_commits": 1
+          },
+          "identical_initial_cycle_counts": 20
+        },
+        {
+          "sample_id": "denovo-3d92a40db805bcd98e10b93a-ctx32768-40960-prefix-36665",
+          "first_difference": 64,
+          "first_token": 19508,
+          "second_token": 47024,
+          "first_length": 97,
+          "second_length": 96,
+          "first": {
+            "cycle": 7,
+            "start": 64,
+            "offset": 0,
+            "committed": 6,
+            "accepted": 5,
+            "position": "accepted_draft",
+            "prior_long_commits": 3
+          },
+          "second": {
+            "cycle": 7,
+            "start": 64,
+            "offset": 0,
+            "committed": 1,
+            "accepted": 0,
+            "position": "bonus",
+            "prior_long_commits": 3
+          },
+          "identical_initial_cycle_counts": 7
+        },
+        {
+          "sample_id": "denovo-20740c7f2c0f241deb0ee965-ctx57344-65536-prefix-61440",
+          "first_difference": 50,
+          "first_token": 1990,
+          "second_token": 5538,
+          "first_length": 256,
+          "second_length": 256,
+          "first": {
+            "cycle": 17,
+            "start": 48,
+            "offset": 2,
+            "committed": 3,
+            "accepted": 2,
+            "position": "bonus",
+            "prior_long_commits": 0
+          },
+          "second": {
+            "cycle": 17,
+            "start": 48,
+            "offset": 2,
+            "committed": 3,
+            "accepted": 2,
+            "position": "bonus",
+            "prior_long_commits": 0
+          },
+          "identical_initial_cycle_counts": 18
+        },
+        {
+          "sample_id": "denovo-20740c7f2c0f241deb0ee965-ctx65536-73728-prefix-65536",
+          "first_difference": 170,
+          "first_token": 3295,
+          "second_token": 3283,
+          "first_length": 256,
+          "second_length": 256,
+          "first": {
+            "cycle": 36,
+            "start": 168,
+            "offset": 2,
+            "committed": 6,
+            "accepted": 5,
+            "position": "accepted_draft",
+            "prior_long_commits": 4
+          },
+          "second": {
+            "cycle": 35,
+            "start": 168,
+            "offset": 2,
+            "committed": 3,
+            "accepted": 2,
+            "position": "bonus",
+            "prior_long_commits": 4
+          },
+          "identical_initial_cycle_counts": 22
+        }
+      ]
+    },
+    {
+      "first": "full-r3_before",
+      "second": "full-r5_graph",
+      "requests": 18,
+      "exact_matches": 13,
+      "differences": [
+        {
+          "sample_id": "denovo-41153e2e89a4456c79517dd5-ctx8192-16384-prefix-13018",
+          "first_difference": 11,
+          "first_token": 11499,
+          "second_token": 7407,
+          "first_length": 256,
+          "second_length": 132,
+          "first": {
+            "cycle": 2,
+            "start": 11,
+            "offset": 0,
+            "committed": 1,
+            "accepted": 0,
+            "position": "bonus",
+            "prior_long_commits": 0
+          },
+          "second": {
+            "cycle": 2,
+            "start": 11,
+            "offset": 0,
+            "committed": 2,
+            "accepted": 1,
+            "position": "accepted_draft",
+            "prior_long_commits": 0
+          },
+          "identical_initial_cycle_counts": 2
+        },
+        {
+          "sample_id": "denovo-20740c7f2c0f241deb0ee965-ctx24576-32768-prefix-28672",
+          "first_difference": 86,
+          "first_token": 59662,
+          "second_token": 344,
+          "first_length": 256,
+          "second_length": 256,
+          "first": {
+            "cycle": 19,
+            "start": 86,
+            "offset": 0,
+            "committed": 1,
+            "accepted": 0,
+            "position": "bonus",
+            "prior_long_commits": 1
+          },
+          "second": {
+            "cycle": 19,
+            "start": 86,
+            "offset": 0,
+            "committed": 6,
+            "accepted": 5,
+            "position": "accepted_draft",
+            "prior_long_commits": 1
+          },
+          "identical_initial_cycle_counts": 11
+        },
+        {
+          "sample_id": "denovo-3d92a40db805bcd98e10b93a-ctx32768-40960-prefix-36665",
+          "first_difference": 64,
+          "first_token": 19508,
+          "second_token": 47024,
+          "first_length": 97,
+          "second_length": 99,
+          "first": {
+            "cycle": 7,
+            "start": 64,
+            "offset": 0,
+            "committed": 6,
+            "accepted": 5,
+            "position": "accepted_draft",
+            "prior_long_commits": 3
+          },
+          "second": {
+            "cycle": 7,
+            "start": 64,
+            "offset": 0,
+            "committed": 1,
+            "accepted": 0,
+            "position": "bonus",
+            "prior_long_commits": 3
+          },
+          "identical_initial_cycle_counts": 7
+        },
+        {
+          "sample_id": "denovo-20740c7f2c0f241deb0ee965-ctx57344-65536-prefix-61440",
+          "first_difference": 50,
+          "first_token": 1990,
+          "second_token": 5538,
+          "first_length": 256,
+          "second_length": 256,
+          "first": {
+            "cycle": 17,
+            "start": 48,
+            "offset": 2,
+            "committed": 3,
+            "accepted": 2,
+            "position": "bonus",
+            "prior_long_commits": 0
+          },
+          "second": {
+            "cycle": 17,
+            "start": 48,
+            "offset": 2,
+            "committed": 3,
+            "accepted": 2,
+            "position": "bonus",
+            "prior_long_commits": 0
+          },
+          "identical_initial_cycle_counts": 18
+        },
+        {
+          "sample_id": "denovo-20740c7f2c0f241deb0ee965-ctx65536-73728-prefix-65536",
+          "first_difference": 142,
+          "first_token": 20370,
+          "second_token": 2275,
+          "first_length": 256,
+          "second_length": 256,
+          "first": {
+            "cycle": 26,
+            "start": 142,
+            "offset": 0,
+            "committed": 1,
+            "accepted": 0,
+            "position": "bonus",
+            "prior_long_commits": 4
+          },
+          "second": {
+            "cycle": 26,
+            "start": 142,
+            "offset": 0,
+            "committed": 4,
+            "accepted": 3,
+            "position": "accepted_draft",
+            "prior_long_commits": 4
+          },
+          "identical_initial_cycle_counts": 15
+        }
+      ]
+    },
+    {
+      "first": "full-r4_before",
+      "second": "full-r4_static",
+      "requests": 18,
+      "exact_matches": 12,
+      "differences": [
+        {
+          "sample_id": "denovo-d39830ad81d8c5f76c44b63d-ctx0-8192-prefix-6705",
+          "first_difference": 81,
+          "first_token": 5720,
+          "second_token": 342,
+          "first_length": 175,
+          "second_length": 172,
+          "first": {
+            "cycle": 18,
+            "start": 79,
+            "offset": 2,
+            "committed": 3,
+            "accepted": 2,
+            "position": "bonus",
+            "prior_long_commits": 0
+          },
+          "second": {
+            "cycle": 18,
+            "start": 79,
+            "offset": 2,
+            "committed": 4,
+            "accepted": 3,
+            "position": "accepted_draft",
+            "prior_long_commits": 0
+          },
+          "identical_initial_cycle_counts": 8
+        },
+        {
+          "sample_id": "denovo-41153e2e89a4456c79517dd5-ctx8192-16384-prefix-13018",
+          "first_difference": 40,
+          "first_token": 477,
+          "second_token": 305,
+          "first_length": 245,
+          "second_length": 256,
+          "first": {
+            "cycle": 13,
+            "start": 40,
+            "offset": 0,
+            "committed": 1,
+            "accepted": 0,
+            "position": "bonus",
+            "prior_long_commits": 0
+          },
+          "second": {
+            "cycle": 14,
+            "start": 40,
+            "offset": 0,
+            "committed": 5,
+            "accepted": 4,
+            "position": "accepted_draft",
+            "prior_long_commits": 0
+          },
+          "identical_initial_cycle_counts": 5
+        },
+        {
+          "sample_id": "denovo-20740c7f2c0f241deb0ee965-ctx24576-32768-prefix-28672",
+          "first_difference": 71,
+          "first_token": 7727,
+          "second_token": 58666,
+          "first_length": 256,
+          "second_length": 256,
+          "first": {
+            "cycle": 12,
+            "start": 68,
+            "offset": 3,
+            "committed": 4,
+            "accepted": 3,
+            "position": "bonus",
+            "prior_long_commits": 1
+          },
+          "second": {
+            "cycle": 12,
+            "start": 67,
+            "offset": 4,
+            "committed": 6,
+            "accepted": 5,
+            "position": "accepted_draft",
+            "prior_long_commits": 1
+          },
+          "identical_initial_cycle_counts": 11
+        },
+        {
+          "sample_id": "denovo-3d92a40db805bcd98e10b93a-ctx49152-57344-prefix-53248",
+          "first_difference": 80,
+          "first_token": 4609,
+          "second_token": 1485,
+          "first_length": 256,
+          "second_length": 256,
+          "first": {
+            "cycle": 16,
+            "start": 80,
+            "offset": 0,
+            "committed": 1,
+            "accepted": 0,
+            "position": "bonus",
+            "prior_long_commits": 2
+          },
+          "second": {
+            "cycle": 16,
+            "start": 80,
+            "offset": 0,
+            "committed": 1,
+            "accepted": 0,
+            "position": "bonus",
+            "prior_long_commits": 2
+          },
+          "identical_initial_cycle_counts": 17
+        },
+        {
+          "sample_id": "denovo-20740c7f2c0f241deb0ee965-ctx57344-65536-prefix-61440",
+          "first_difference": 88,
+          "first_token": 90812,
+          "second_token": 2605,
+          "first_length": 256,
+          "second_length": 256,
+          "first": {
+            "cycle": 28,
+            "start": 85,
+            "offset": 3,
+            "committed": 6,
+            "accepted": 5,
+            "position": "accepted_draft",
+            "prior_long_commits": 0
+          },
+          "second": {
+            "cycle": 28,
+            "start": 85,
+            "offset": 3,
+            "committed": 4,
+            "accepted": 3,
+            "position": "bonus",
+            "prior_long_commits": 0
+          },
+          "identical_initial_cycle_counts": 24
+        },
+        {
+          "sample_id": "denovo-20740c7f2c0f241deb0ee965-ctx65536-73728-prefix-65536",
+          "first_difference": 170,
+          "first_token": 3295,
+          "second_token": 3283,
+          "first_length": 256,
+          "second_length": 256,
+          "first": {
+            "cycle": 35,
+            "start": 168,
+            "offset": 2,
+            "committed": 6,
+            "accepted": 5,
+            "position": "accepted_draft",
+            "prior_long_commits": 4
+          },
+          "second": {
+            "cycle": 35,
+            "start": 168,
+            "offset": 2,
+            "committed": 3,
+            "accepted": 2,
+            "position": "bonus",
+            "prior_long_commits": 4
+          },
+          "identical_initial_cycle_counts": 35
+        }
+      ]
+    },
+    {
+      "first": "full-r4_before",
+      "second": "full-r5_before",
+      "requests": 18,
+      "exact_matches": 11,
+      "differences": [
+        {
+          "sample_id": "denovo-d39830ad81d8c5f76c44b63d-ctx0-8192-prefix-6705",
+          "first_difference": 81,
+          "first_token": 5720,
+          "second_token": 342,
+          "first_length": 175,
+          "second_length": 172,
+          "first": {
+            "cycle": 18,
+            "start": 79,
+            "offset": 2,
+            "committed": 3,
+            "accepted": 2,
+            "position": "bonus",
+            "prior_long_commits": 0
+          },
+          "second": {
+            "cycle": 18,
+            "start": 79,
+            "offset": 2,
+            "committed": 4,
+            "accepted": 3,
+            "position": "accepted_draft",
+            "prior_long_commits": 0
+          },
+          "identical_initial_cycle_counts": 8
+        },
+        {
+          "sample_id": "denovo-41153e2e89a4456c79517dd5-ctx8192-16384-prefix-13018",
+          "first_difference": 40,
+          "first_token": 477,
+          "second_token": 305,
+          "first_length": 245,
+          "second_length": 241,
+          "first": {
+            "cycle": 13,
+            "start": 40,
+            "offset": 0,
+            "committed": 1,
+            "accepted": 0,
+            "position": "bonus",
+            "prior_long_commits": 0
+          },
+          "second": {
+            "cycle": 13,
+            "start": 40,
+            "offset": 0,
+            "committed": 3,
+            "accepted": 2,
+            "position": "accepted_draft",
+            "prior_long_commits": 0
+          },
+          "identical_initial_cycle_counts": 13
+        },
+        {
+          "sample_id": "denovo-20740c7f2c0f241deb0ee965-ctx24576-32768-prefix-28672",
+          "first_difference": 143,
+          "first_token": 2408,
+          "second_token": 8561,
+          "first_length": 256,
+          "second_length": 256,
+          "first": {
+            "cycle": 35,
+            "start": 143,
+            "offset": 0,
+            "committed": 1,
+            "accepted": 0,
+            "position": "bonus",
+            "prior_long_commits": 1
+          },
+          "second": {
+            "cycle": 38,
+            "start": 143,
+            "offset": 0,
+            "committed": 1,
+            "accepted": 0,
+            "position": "bonus",
+            "prior_long_commits": 1
+          },
+          "identical_initial_cycle_counts": 11
+        },
+        {
+          "sample_id": "denovo-3d92a40db805bcd98e10b93a-ctx32768-40960-prefix-36665",
+          "first_difference": 82,
+          "first_token": 361,
+          "second_token": 89154,
+          "first_length": 99,
+          "second_length": 96,
+          "first": {
+            "cycle": 10,
+            "start": 81,
+            "offset": 1,
+            "committed": 6,
+            "accepted": 5,
+            "position": "accepted_draft",
+            "prior_long_commits": 3
+          },
+          "second": {
+            "cycle": 12,
+            "start": 81,
+            "offset": 1,
+            "committed": 2,
+            "accepted": 1,
+            "position": "bonus",
+            "prior_long_commits": 3
+          },
+          "identical_initial_cycle_counts": 7
+        },
+        {
+          "sample_id": "denovo-3d92a40db805bcd98e10b93a-ctx49152-57344-prefix-53248",
+          "first_difference": 80,
+          "first_token": 4609,
+          "second_token": 1485,
+          "first_length": 256,
+          "second_length": 256,
+          "first": {
+            "cycle": 16,
+            "start": 80,
+            "offset": 0,
+            "committed": 1,
+            "accepted": 0,
+            "position": "bonus",
+            "prior_long_commits": 2
+          },
+          "second": {
+            "cycle": 16,
+            "start": 80,
+            "offset": 0,
+            "committed": 1,
+            "accepted": 0,
+            "position": "bonus",
+            "prior_long_commits": 2
+          },
+          "identical_initial_cycle_counts": 17
+        },
+        {
+          "sample_id": "denovo-20740c7f2c0f241deb0ee965-ctx57344-65536-prefix-61440",
+          "first_difference": 128,
+          "first_token": 292,
+          "second_token": 4321,
+          "first_length": 256,
+          "second_length": 256,
+          "first": {
+            "cycle": 43,
+            "start": 127,
+            "offset": 1,
+            "committed": 2,
+            "accepted": 1,
+            "position": "bonus",
+            "prior_long_commits": 0
+          },
+          "second": {
+            "cycle": 45,
+            "start": 127,
+            "offset": 1,
+            "committed": 4,
+            "accepted": 3,
+            "position": "accepted_draft",
+            "prior_long_commits": 0
+          },
+          "identical_initial_cycle_counts": 21
+        },
+        {
+          "sample_id": "denovo-20740c7f2c0f241deb0ee965-ctx65536-73728-prefix-65536",
+          "first_difference": 170,
+          "first_token": 3295,
+          "second_token": 3283,
+          "first_length": 256,
+          "second_length": 256,
+          "first": {
+            "cycle": 35,
+            "start": 168,
+            "offset": 2,
+            "committed": 6,
+            "accepted": 5,
+            "position": "accepted_draft",
+            "prior_long_commits": 4
+          },
+          "second": {
+            "cycle": 35,
+            "start": 168,
+            "offset": 2,
+            "committed": 3,
+            "accepted": 2,
+            "position": "bonus",
+            "prior_long_commits": 4
+          },
+          "identical_initial_cycle_counts": 15
+        }
+      ]
+    },
+    {
+      "first": "full-r4_before",
+      "second": "full-r5_graph",
+      "requests": 18,
+      "exact_matches": 13,
+      "differences": [
+        {
+          "sample_id": "denovo-d39830ad81d8c5f76c44b63d-ctx0-8192-prefix-6705",
+          "first_difference": 13,
+          "first_token": 270,
+          "second_token": 105659,
+          "first_length": 175,
+          "second_length": 118,
+          "first": {
+            "cycle": 2,
+            "start": 8,
+            "offset": 5,
+            "committed": 6,
+            "accepted": 5,
+            "position": "bonus",
+            "prior_long_commits": 0
+          },
+          "second": {
+            "cycle": 2,
+            "start": 8,
+            "offset": 5,
+            "committed": 6,
+            "accepted": 5,
+            "position": "bonus",
+            "prior_long_commits": 0
+          },
+          "identical_initial_cycle_counts": 3
+        },
+        {
+          "sample_id": "denovo-41153e2e89a4456c79517dd5-ctx8192-16384-prefix-13018",
+          "first_difference": 40,
+          "first_token": 477,
+          "second_token": 305,
+          "first_length": 245,
+          "second_length": 132,
+          "first": {
+            "cycle": 13,
+            "start": 40,
+            "offset": 0,
+            "committed": 1,
+            "accepted": 0,
+            "position": "bonus",
+            "prior_long_commits": 0
+          },
+          "second": {
+            "cycle": 14,
+            "start": 40,
+            "offset": 0,
+            "committed": 5,
+            "accepted": 4,
+            "position": "accepted_draft",
+            "prior_long_commits": 0
+          },
+          "identical_initial_cycle_counts": 7
+        },
+        {
+          "sample_id": "denovo-20740c7f2c0f241deb0ee965-ctx24576-32768-prefix-28672",
+          "first_difference": 86,
+          "first_token": 59662,
+          "second_token": 344,
+          "first_length": 256,
+          "second_length": 256,
+          "first": {
+            "cycle": 19,
+            "start": 86,
+            "offset": 0,
+            "committed": 1,
+            "accepted": 0,
+            "position": "bonus",
+            "prior_long_commits": 1
+          },
+          "second": {
+            "cycle": 19,
+            "start": 86,
+            "offset": 0,
+            "committed": 6,
+            "accepted": 5,
+            "position": "accepted_draft",
+            "prior_long_commits": 1
+          },
+          "identical_initial_cycle_counts": 19
+        },
+        {
+          "sample_id": "denovo-3d92a40db805bcd98e10b93a-ctx49152-57344-prefix-53248",
+          "first_difference": 80,
+          "first_token": 4609,
+          "second_token": 1485,
+          "first_length": 256,
+          "second_length": 256,
+          "first": {
+            "cycle": 16,
+            "start": 80,
+            "offset": 0,
+            "committed": 1,
+            "accepted": 0,
+            "position": "bonus",
+            "prior_long_commits": 2
+          },
+          "second": {
+            "cycle": 16,
+            "start": 80,
+            "offset": 0,
+            "committed": 1,
+            "accepted": 0,
+            "position": "bonus",
+            "prior_long_commits": 2
+          },
+          "identical_initial_cycle_counts": 17
+        },
+        {
+          "sample_id": "denovo-20740c7f2c0f241deb0ee965-ctx65536-73728-prefix-65536",
+          "first_difference": 142,
+          "first_token": 20370,
+          "second_token": 2275,
+          "first_length": 256,
+          "second_length": 256,
+          "first": {
+            "cycle": 26,
+            "start": 142,
+            "offset": 0,
+            "committed": 1,
+            "accepted": 0,
+            "position": "bonus",
+            "prior_long_commits": 4
+          },
+          "second": {
+            "cycle": 26,
+            "start": 142,
+            "offset": 0,
+            "committed": 4,
+            "accepted": 3,
+            "position": "accepted_draft",
+            "prior_long_commits": 4
+          },
+          "identical_initial_cycle_counts": 26
+        }
+      ]
+    },
+    {
+      "first": "full-r4_static",
+      "second": "full-r5_before",
+      "requests": 18,
+      "exact_matches": 13,
+      "differences": [
+        {
+          "sample_id": "denovo-41153e2e89a4456c79517dd5-ctx8192-16384-prefix-13018",
+          "first_difference": 47,
+          "first_token": 1733,
+          "second_token": 19888,
+          "first_length": 256,
+          "second_length": 241,
+          "first": {
+            "cycle": 16,
+            "start": 46,
+            "offset": 1,
+            "committed": 2,
+            "accepted": 1,
+            "position": "bonus",
+            "prior_long_commits": 0
+          },
+          "second": {
+            "cycle": 15,
+            "start": 46,
+            "offset": 1,
+            "committed": 2,
+            "accepted": 1,
+            "position": "bonus",
+            "prior_long_commits": 0
+          },
+          "identical_initial_cycle_counts": 5
+        },
+        {
+          "sample_id": "denovo-20740c7f2c0f241deb0ee965-ctx24576-32768-prefix-28672",
+          "first_difference": 71,
+          "first_token": 58666,
+          "second_token": 7727,
+          "first_length": 256,
+          "second_length": 256,
+          "first": {
+            "cycle": 12,
+            "start": 67,
+            "offset": 4,
+            "committed": 6,
+            "accepted": 5,
+            "position": "accepted_draft",
+            "prior_long_commits": 1
+          },
+          "second": {
+            "cycle": 12,
+            "start": 67,
+            "offset": 4,
+            "committed": 5,
+            "accepted": 4,
+            "position": "bonus",
+            "prior_long_commits": 1
+          },
+          "identical_initial_cycle_counts": 12
+        },
+        {
+          "sample_id": "denovo-3d92a40db805bcd98e10b93a-ctx32768-40960-prefix-36665",
+          "first_difference": 82,
+          "first_token": 361,
+          "second_token": 89154,
+          "first_length": 99,
+          "second_length": 96,
+          "first": {
+            "cycle": 10,
+            "start": 81,
+            "offset": 1,
+            "committed": 6,
+            "accepted": 5,
+            "position": "accepted_draft",
+            "prior_long_commits": 3
+          },
+          "second": {
+            "cycle": 12,
+            "start": 81,
+            "offset": 1,
+            "committed": 2,
+            "accepted": 1,
+            "position": "bonus",
+            "prior_long_commits": 3
+          },
+          "identical_initial_cycle_counts": 7
+        },
+        {
+          "sample_id": "denovo-20740c7f2c0f241deb0ee965-ctx57344-65536-prefix-61440",
+          "first_difference": 88,
+          "first_token": 2605,
+          "second_token": 90812,
+          "first_length": 256,
+          "second_length": 256,
+          "first": {
+            "cycle": 28,
+            "start": 85,
+            "offset": 3,
+            "committed": 4,
+            "accepted": 3,
+            "position": "bonus",
+            "prior_long_commits": 0
+          },
+          "second": {
+            "cycle": 29,
+            "start": 85,
+            "offset": 3,
+            "committed": 6,
+            "accepted": 5,
+            "position": "accepted_draft",
+            "prior_long_commits": 0
+          },
+          "identical_initial_cycle_counts": 21
+        },
+        {
+          "sample_id": "denovo-20740c7f2c0f241deb0ee965-ctx65536-73728-prefix-65536",
+          "first_difference": 194,
+          "first_token": 349,
+          "second_token": 2869,
+          "first_length": 256,
+          "second_length": 256,
+          "first": {
+            "cycle": 45,
+            "start": 194,
+            "offset": 0,
+            "committed": 1,
+            "accepted": 0,
+            "position": "bonus",
+            "prior_long_commits": 4
+          },
+          "second": {
+            "cycle": 46,
+            "start": 194,
+            "offset": 0,
+            "committed": 2,
+            "accepted": 1,
+            "position": "accepted_draft",
+            "prior_long_commits": 4
+          },
+          "identical_initial_cycle_counts": 15
+        }
+      ]
+    },
+    {
+      "first": "full-r4_static",
+      "second": "full-r5_graph",
+      "requests": 18,
+      "exact_matches": 13,
+      "differences": [
+        {
+          "sample_id": "denovo-d39830ad81d8c5f76c44b63d-ctx0-8192-prefix-6705",
+          "first_difference": 13,
+          "first_token": 270,
+          "second_token": 105659,
+          "first_length": 172,
+          "second_length": 118,
+          "first": {
+            "cycle": 2,
+            "start": 8,
+            "offset": 5,
+            "committed": 6,
+            "accepted": 5,
+            "position": "bonus",
+            "prior_long_commits": 0
+          },
+          "second": {
+            "cycle": 2,
+            "start": 8,
+            "offset": 5,
+            "committed": 6,
+            "accepted": 5,
+            "position": "bonus",
+            "prior_long_commits": 0
+          },
+          "identical_initial_cycle_counts": 3
+        },
+        {
+          "sample_id": "denovo-41153e2e89a4456c79517dd5-ctx8192-16384-prefix-13018",
+          "first_difference": 52,
+          "first_token": 1473,
+          "second_token": 223,
+          "first_length": 256,
+          "second_length": 132,
+          "first": {
+            "cycle": 18,
+            "start": 50,
+            "offset": 2,
+            "committed": 3,
+            "accepted": 2,
+            "position": "bonus",
+            "prior_long_commits": 0
+          },
+          "second": {
+            "cycle": 18,
+            "start": 51,
+            "offset": 1,
+            "committed": 6,
+            "accepted": 5,
+            "position": "accepted_draft",
+            "prior_long_commits": 0
+          },
+          "identical_initial_cycle_counts": 5
+        },
+        {
+          "sample_id": "denovo-20740c7f2c0f241deb0ee965-ctx24576-32768-prefix-28672",
+          "first_difference": 71,
+          "first_token": 58666,
+          "second_token": 7727,
+          "first_length": 256,
+          "second_length": 256,
+          "first": {
+            "cycle": 12,
+            "start": 67,
+            "offset": 4,
+            "committed": 6,
+            "accepted": 5,
+            "position": "accepted_draft",
+            "prior_long_commits": 1
+          },
+          "second": {
+            "cycle": 12,
+            "start": 68,
+            "offset": 3,
+            "committed": 4,
+            "accepted": 3,
+            "position": "bonus",
+            "prior_long_commits": 1
+          },
+          "identical_initial_cycle_counts": 11
+        },
+        {
+          "sample_id": "denovo-20740c7f2c0f241deb0ee965-ctx57344-65536-prefix-61440",
+          "first_difference": 88,
+          "first_token": 2605,
+          "second_token": 90812,
+          "first_length": 256,
+          "second_length": 256,
+          "first": {
+            "cycle": 28,
+            "start": 85,
+            "offset": 3,
+            "committed": 4,
+            "accepted": 3,
+            "position": "bonus",
+            "prior_long_commits": 0
+          },
+          "second": {
+            "cycle": 28,
+            "start": 85,
+            "offset": 3,
+            "committed": 6,
+            "accepted": 5,
+            "position": "accepted_draft",
+            "prior_long_commits": 0
+          },
+          "identical_initial_cycle_counts": 28
+        },
+        {
+          "sample_id": "denovo-20740c7f2c0f241deb0ee965-ctx65536-73728-prefix-65536",
+          "first_difference": 142,
+          "first_token": 20370,
+          "second_token": 2275,
+          "first_length": 256,
+          "second_length": 256,
+          "first": {
+            "cycle": 26,
+            "start": 142,
+            "offset": 0,
+            "committed": 1,
+            "accepted": 0,
+            "position": "bonus",
+            "prior_long_commits": 4
+          },
+          "second": {
+            "cycle": 26,
+            "start": 142,
+            "offset": 0,
+            "committed": 4,
+            "accepted": 3,
+            "position": "accepted_draft",
+            "prior_long_commits": 4
+          },
+          "identical_initial_cycle_counts": 26
+        }
+      ]
+    },
+    {
+      "first": "full-r5_before",
+      "second": "full-r5_graph",
+      "requests": 18,
+      "exact_matches": 12,
+      "differences": [
+        {
+          "sample_id": "denovo-d39830ad81d8c5f76c44b63d-ctx0-8192-prefix-6705",
+          "first_difference": 13,
+          "first_token": 270,
+          "second_token": 105659,
+          "first_length": 172,
+          "second_length": 118,
+          "first": {
+            "cycle": 2,
+            "start": 8,
+            "offset": 5,
+            "committed": 6,
+            "accepted": 5,
+            "position": "bonus",
+            "prior_long_commits": 0
+          },
+          "second": {
+            "cycle": 2,
+            "start": 8,
+            "offset": 5,
+            "committed": 6,
+            "accepted": 5,
+            "position": "bonus",
+            "prior_long_commits": 0
+          },
+          "identical_initial_cycle_counts": 3
+        },
+        {
+          "sample_id": "denovo-41153e2e89a4456c79517dd5-ctx8192-16384-prefix-13018",
+          "first_difference": 47,
+          "first_token": 19888,
+          "second_token": 1733,
+          "first_length": 241,
+          "second_length": 132,
+          "first": {
+            "cycle": 15,
+            "start": 46,
+            "offset": 1,
+            "committed": 2,
+            "accepted": 1,
+            "position": "bonus",
+            "prior_long_commits": 0
+          },
+          "second": {
+            "cycle": 16,
+            "start": 46,
+            "offset": 1,
+            "committed": 2,
+            "accepted": 1,
+            "position": "bonus",
+            "prior_long_commits": 0
+          },
+          "identical_initial_cycle_counts": 7
+        },
+        {
+          "sample_id": "denovo-20740c7f2c0f241deb0ee965-ctx24576-32768-prefix-28672",
+          "first_difference": 86,
+          "first_token": 59662,
+          "second_token": 344,
+          "first_length": 256,
+          "second_length": 256,
+          "first": {
+            "cycle": 19,
+            "start": 86,
+            "offset": 0,
+            "committed": 1,
+            "accepted": 0,
+            "position": "bonus",
+            "prior_long_commits": 1
+          },
+          "second": {
+            "cycle": 19,
+            "start": 86,
+            "offset": 0,
+            "committed": 6,
+            "accepted": 5,
+            "position": "accepted_draft",
+            "prior_long_commits": 1
+          },
+          "identical_initial_cycle_counts": 11
+        },
+        {
+          "sample_id": "denovo-3d92a40db805bcd98e10b93a-ctx32768-40960-prefix-36665",
+          "first_difference": 82,
+          "first_token": 89154,
+          "second_token": 361,
+          "first_length": 96,
+          "second_length": 99,
+          "first": {
+            "cycle": 12,
+            "start": 81,
+            "offset": 1,
+            "committed": 2,
+            "accepted": 1,
+            "position": "bonus",
+            "prior_long_commits": 3
+          },
+          "second": {
+            "cycle": 12,
+            "start": 81,
+            "offset": 1,
+            "committed": 6,
+            "accepted": 5,
+            "position": "accepted_draft",
+            "prior_long_commits": 3
+          },
+          "identical_initial_cycle_counts": 12
+        },
+        {
+          "sample_id": "denovo-20740c7f2c0f241deb0ee965-ctx57344-65536-prefix-61440",
+          "first_difference": 128,
+          "first_token": 4321,
+          "second_token": 292,
+          "first_length": 256,
+          "second_length": 256,
+          "first": {
+            "cycle": 45,
+            "start": 127,
+            "offset": 1,
+            "committed": 4,
+            "accepted": 3,
+            "position": "accepted_draft",
+            "prior_long_commits": 0
+          },
+          "second": {
+            "cycle": 44,
+            "start": 127,
+            "offset": 1,
+            "committed": 2,
+            "accepted": 1,
+            "position": "bonus",
+            "prior_long_commits": 0
+          },
+          "identical_initial_cycle_counts": 21
+        },
+        {
+          "sample_id": "denovo-20740c7f2c0f241deb0ee965-ctx65536-73728-prefix-65536",
+          "first_difference": 142,
+          "first_token": 20370,
+          "second_token": 2275,
+          "first_length": 256,
+          "second_length": 256,
+          "first": {
+            "cycle": 24,
+            "start": 138,
+            "offset": 4,
+            "committed": 6,
+            "accepted": 5,
+            "position": "accepted_draft",
+            "prior_long_commits": 4
+          },
+          "second": {
+            "cycle": 26,
+            "start": 142,
+            "offset": 0,
+            "committed": 4,
+            "accepted": 3,
+            "position": "accepted_draft",
+            "prior_long_commits": 4
+          },
+          "identical_initial_cycle_counts": 15
+        }
+      ]
+    }
+  ],
+  "source_sha256": {
+    "full-r3/artifacts/run/full-model/before/nsp/runs/ev_8df34c424e4b47b3bd2fe78e/attempts/0001/requests.jsonl": "b7cc62ffb76adf564f15021f6599aa23f5478411d6bc61e968881e78f834a35a",
+    "full-r4/artifacts/run/full-model/before/nsp/runs/ev_e2308078ecd44045b446ede6/attempts/0001/requests.jsonl": "6b91ab03297db5d2777956a5d743653bb07535d59ddf1d76b8bb810393b202b8",
+    "full-r4/artifacts/run/full-model/static/nsp/runs/ev_86771a55693a41688f618303/attempts/0001/requests.jsonl": "1afbdf2a4744d6e9e858c65449427842d514a788d9faab111923d15d878efb19",
+    "full-r5/artifacts/run/full-model/before/nsp/runs/ev_e1e73007039842caae975c30/attempts/0001/requests.jsonl": "ab21f76c8f773cdae8a5d9bfd055083b4972c2ae5ef9dbb66c56bee4f73b8d03",
+    "full-r5/artifacts/run/full-model/graph/nsp/runs/ev_b5df742fdfa6496a86629919/attempts/0001/requests.jsonl": "62fbfb25f5b7aa915b598dddc3ae4466ad304bc23769029d41849cbe23b48850"
+  }
+}

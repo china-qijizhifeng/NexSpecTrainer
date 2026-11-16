@@ -1,0 +1,33 @@
+{
+  "verified_at": "2026-11-14T08:38:19.229845+00:00",
+  "source_commit": "f78ca0890e79481f09979eba6010ce794656fe59",
+  "managed_uuid": "90a23753-a753-43b5-8a16-458bd53ef683",
+  "run_dir": "/mnt/work/shom/training_runs/hybrid-v41-lookahead-f78ca08-r9",
+  "jobs": {
+    "observer": {
+      "job_id": "j-1794640729-853178",
+      "phase": "Succeeded",
+      "replica_phases": [
+        "Succeeded"
+      ]
+    },
+    "control": {
+      "job_id": "j-1794640730-840542",
+      "phase": "Succeeded",
+      "replica_phases": [
+        "Succeeded"
+      ]
+    },
+    "gpu": {
+      "job_id": "j-1794640772-512544",
+      "phase": "Succeeded",
+      "replica_phases": [
+        "Succeeded"
+      ]
+    }
+  },
+  "all_terminal": true,
+  "managed_terminal_reconciled_at": "2026-11-14T08:27:32.988425+00:00",
+  "measurement_state": "completed",
+  "archive_files_verified": 932
+}

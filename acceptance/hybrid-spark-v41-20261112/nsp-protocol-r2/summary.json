@@ -1,0 +1,18 @@
+{
+  "scope": "real HTTP/detached nsp protocol fixtures",
+  "gpu_tested": false,
+  "passed": true,
+  "eval_run_id": "ev_ae9c01e7552b4a019d7a6e83",
+  "calibration_run_id": "ca_7bc1d9bcdccc416394bbf8da",
+  "measured_requests": 8,
+  "warmup_requests": 2,
+  "peak_http_concurrency": 4,
+  "serving_copied_checkpoint": false,
+  "checkpoint_identity_persisted": true,
+  "expected_failures": [
+    "missing-cycles",
+    "malformed-output",
+    "warmup-calibration"
+  ],
+  "calibrator_sha256": "a63a4f16df34ded83de97b43c1c977ebd80e1585f53e94e3289512f9893a41b0"
+}

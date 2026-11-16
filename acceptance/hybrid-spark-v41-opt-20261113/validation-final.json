@@ -1,0 +1,55 @@
+{
+  "pytest": {
+    "command": "PYTHONPATH=/tmp/hybrid-v41-testdeps python3 -m pytest -q tests/test_runtime/test_hybrid_runtime.py tests/test_nsp/test_serving_cli.py tests/test_nsp/test_metrics.py tests/test_nsp/test_store.py",
+    "passed": 28,
+    "failed": 0,
+    "log": "pytest-final.log"
+  },
+  "native_cpu_epilogue": {
+    "passed": true,
+    "scenarios": 512,
+    "evidence": "epilogue-final.json",
+    "scope": "patched native methods with synthetic logits; no model or TP"
+  },
+  "sampler_width_contract": {
+    "passed": true,
+    "evidence": "sampler-width-contract.json"
+  },
+  "patch": {
+    "pristine_preflight_apply_idempotence": "passed",
+    "evidence": [
+      "patch-check-r4.json",
+      "delivery-patch-identity.json"
+    ]
+  },
+  "gpu_module": {
+    "passed": true,
+    "evidence": "northjob-r1/runtime-results.json",
+    "scope": "H100 proposal/layout and synthetic native epilogue; excludes model forward, TP, HTTP"
+  },
+  "full_model_default": {
+    "nsp_runs_succeeded": 2,
+    "strict_output_gate_passed": false,
+    "exact_outputs": 12,
+    "requests": 18,
+    "performance_improvement_established": false,
+    "evidence": "full-r5-analysis.json"
+  },
+  "full_model_fused": {
+    "nsp_runs_succeeded": 2,
+    "strict_output_gate_passed": false,
+    "exact_outputs": 12,
+    "requests": 18,
+    "default_enabled": false,
+    "evidence": "full-r4-analysis.json"
+  },
+  "compact_verify": {
+    "available": false,
+    "reason": "pinned Engram requires fixed-width verify blocks; six-token model graph capture failed",
+    "rejected_before_weight_loading": true
+  },
+  "resources": {
+    "all_runs_and_replicas_terminal": true,
+    "evidence": "resource-receipts.json"
+  }
+}

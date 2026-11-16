@@ -1,0 +1,366 @@
+{
+  "analysis_sha256": "0806ba945d5086f6c7a0085c7e3a6a65fba5b57a1263c6cbfd0fa2fb212e7859",
+  "completed": [
+    "dspark-1",
+    "old-1",
+    "new-1"
+  ],
+  "populations": {
+    "all_validation": {
+      "dspark": {
+        "requests": 121,
+        "source_groups": 15,
+        "unique_prefixes": 121,
+        "output_tokens": 52335,
+        "verify_cycles": 12831,
+        "nsp_al": 4.078793546878654,
+        "accepted_drafts": 39587,
+        "actual_draft_slots": 64155,
+        "cap_acceptance_rate": 0.6170524510950043,
+        "decode_output_tokens": 47106,
+        "decode_seconds": 132.3027487527579,
+        "decode_tokens_per_second": 356.0470242990175,
+        "decode_intervals": 11624,
+        "http_seconds": 519.3219018243253,
+        "http_tokens_per_second": 100.77564573370088,
+        "graph_cycles": {
+          "6": 12831
+        },
+        "wide_graph_fraction": 0.0,
+        "wide_graph_short_cap_cycles": 0,
+        "wide_graph_short_cap_fraction": null,
+        "uncommitted_overlap_forwards": 97,
+        "short_requests_without_decode_window": 1,
+        "http_latency_p50_seconds": 4.1630251463502645,
+        "http_latency_p95_seconds": 6.660960165783763
+      },
+      "old": {
+        "requests": 121,
+        "source_groups": 15,
+        "unique_prefixes": 121,
+        "output_tokens": 52107,
+        "verify_cycles": 12459,
+        "nsp_al": 4.182277871418252,
+        "accepted_drafts": 39771,
+        "actual_draft_slots": 65212,
+        "cap_acceptance_rate": 0.6098724161197325,
+        "decode_output_tokens": 46489,
+        "decode_seconds": 132.5758761111647,
+        "decode_tokens_per_second": 350.6595721910903,
+        "decode_intervals": 11252,
+        "http_seconds": 518.2949868738651,
+        "http_tokens_per_second": 100.53541191723126,
+        "graph_cycles": {
+          "16": 1064,
+          "6": 11395
+        },
+        "wide_graph_fraction": 0.08540011236856891,
+        "wide_graph_short_cap_cycles": 768,
+        "wide_graph_short_cap_fraction": 0.7218045112781954,
+        "uncommitted_overlap_forwards": 97,
+        "short_requests_without_decode_window": 1,
+        "http_latency_p50_seconds": 4.1630647499114275,
+        "http_latency_p95_seconds": 6.783074451610446
+      },
+      "new": {
+        "requests": 121,
+        "source_groups": 15,
+        "unique_prefixes": 121,
+        "output_tokens": 51693,
+        "verify_cycles": 12216,
+        "nsp_al": 4.231581532416503,
+        "accepted_drafts": 39580,
+        "actual_draft_slots": 64150,
+        "cap_acceptance_rate": 0.6169914263445051,
+        "decode_output_tokens": 45977,
+        "decode_seconds": 129.80023028701544,
+        "decode_tokens_per_second": 354.2135472204883,
+        "decode_intervals": 11009,
+        "http_seconds": 511.8135832119733,
+        "http_tokens_per_second": 100.99966412691077,
+        "graph_cycles": {
+          "16": 1095,
+          "6": 11121
+        },
+        "wide_graph_fraction": 0.08963654223968566,
+        "wide_graph_short_cap_cycles": 783,
+        "wide_graph_short_cap_fraction": 0.7150684931506849,
+        "uncommitted_overlap_forwards": 101,
+        "short_requests_without_decode_window": 1,
+        "http_latency_p50_seconds": 4.162490945309401,
+        "http_latency_p95_seconds": 6.608354574069381
+      }
+    },
+    "fold0_heldout": {
+      "dspark": {
+        "requests": 29,
+        "source_groups": 4,
+        "unique_prefixes": 29,
+        "output_tokens": 12893,
+        "verify_cycles": 3222,
+        "nsp_al": 4.00155183116077,
+        "accepted_drafts": 9679,
+        "actual_draft_slots": 16110,
+        "cap_acceptance_rate": 0.6008069522036003,
+        "decode_output_tokens": 11713,
+        "decode_seconds": 33.37431387603283,
+        "decode_tokens_per_second": 350.9585258743396,
+        "decode_intervals": 2932,
+        "http_seconds": 130.30494370497763,
+        "http_tokens_per_second": 98.9448261394513,
+        "graph_cycles": {
+          "6": 3222
+        },
+        "wide_graph_fraction": 0.0,
+        "wide_graph_short_cap_cycles": 0,
+        "wide_graph_short_cap_fraction": null,
+        "uncommitted_overlap_forwards": 26,
+        "short_requests_without_decode_window": 0,
+        "http_latency_p50_seconds": 4.244527595117688,
+        "http_latency_p95_seconds": 6.748662454634904
+      },
+      "old": {
+        "requests": 29,
+        "source_groups": 4,
+        "unique_prefixes": 29,
+        "output_tokens": 13385,
+        "verify_cycles": 3250,
+        "nsp_al": 4.118461538461538,
+        "accepted_drafts": 10160,
+        "actual_draft_slots": 16912,
+        "cap_acceptance_rate": 0.6007568590350048,
+        "decode_output_tokens": 12250,
+        "decode_seconds": 34.87325567379594,
+        "decode_tokens_per_second": 351.27204969293285,
+        "decode_intervals": 2960,
+        "http_seconds": 131.59862629137933,
+        "http_tokens_per_second": 101.71078815339287,
+        "graph_cycles": {
+          "16": 260,
+          "6": 2990
+        },
+        "wide_graph_fraction": 0.08,
+        "wide_graph_short_cap_cycles": 191,
+        "wide_graph_short_cap_fraction": 0.7346153846153847,
+        "uncommitted_overlap_forwards": 24,
+        "short_requests_without_decode_window": 0,
+        "http_latency_p50_seconds": 4.295302972197533,
+        "http_latency_p95_seconds": 6.728790969401597
+      },
+      "new": {
+        "requests": 29,
+        "source_groups": 4,
+        "unique_prefixes": 29,
+        "output_tokens": 13373,
+        "verify_cycles": 3229,
+        "nsp_al": 4.141529885413441,
+        "accepted_drafts": 10167,
+        "actual_draft_slots": 16862,
+        "cap_acceptance_rate": 0.6029533863124185,
+        "decode_output_tokens": 12178,
+        "decode_seconds": 34.636708464473486,
+        "decode_tokens_per_second": 351.5923001889989,
+        "decode_intervals": 2939,
+        "http_seconds": 130.44213018007576,
+        "http_tokens_per_second": 102.52055820875151,
+        "graph_cycles": {
+          "16": 259,
+          "6": 2970
+        },
+        "wide_graph_fraction": 0.08021059151440074,
+        "wide_graph_short_cap_cycles": 184,
+        "wide_graph_short_cap_fraction": 0.7104247104247104,
+        "uncommitted_overlap_forwards": 25,
+        "short_requests_without_decode_window": 0,
+        "http_latency_p50_seconds": 4.385137211531401,
+        "http_latency_p95_seconds": 6.739981545880437
+      }
+    }
+  },
+  "comparisons": {
+    "all_validation": {
+      "new_over_old": {
+        "ratios": {
+          "decode_tokens_per_second": 1.0101351148271556,
+          "http_tokens_per_second": 1.0046177978567565,
+          "nsp_al": 1.011788710007815
+        },
+        "per_repeat_ratios": {
+          "1": {
+            "decode_tokens_per_second": 1.0101351148271556,
+            "http_tokens_per_second": 1.0046177978567565,
+            "nsp_al": 1.011788710007815
+          }
+        },
+        "source_cluster_bootstrap_95_percent": {
+          "decode_tokens_per_second": [
+            0.9954931205535554,
+            1.0262198274487069
+          ],
+          "http_tokens_per_second": [
+            0.997491707667749,
+            1.011479383600931
+          ]
+        },
+        "bootstrap": {
+          "draws": 2000,
+          "seed": 42,
+          "clusters": 15,
+          "unit": "canonical source; retain all prefixes and repeats together; conditional on this allocation"
+        }
+      },
+      "new_over_dspark": {
+        "ratios": {
+          "decode_tokens_per_second": 0.994850463693275,
+          "http_tokens_per_second": 1.0022229417790272,
+          "nsp_al": 1.0374591123041206
+        },
+        "per_repeat_ratios": {
+          "1": {
+            "decode_tokens_per_second": 0.994850463693275,
+            "http_tokens_per_second": 1.0022229417790272,
+            "nsp_al": 1.0374591123041206
+          }
+        },
+        "source_cluster_bootstrap_95_percent": {
+          "decode_tokens_per_second": [
+            0.9772176221131361,
+            1.0136574577988442
+          ],
+          "http_tokens_per_second": [
+            0.9857342506515582,
+            1.0205710021259395
+          ]
+        },
+        "bootstrap": {
+          "draws": 2000,
+          "seed": 42,
+          "clusters": 15,
+          "unit": "canonical source; retain all prefixes and repeats together; conditional on this allocation"
+        }
+      },
+      "old_over_dspark": {
+        "ratios": {
+          "decode_tokens_per_second": 0.9848687062656009,
+          "http_tokens_per_second": 0.9976161520502241,
+          "nsp_al": 1.0253713073118866
+        },
+        "per_repeat_ratios": {
+          "1": {
+            "decode_tokens_per_second": 0.9848687062656009,
+            "http_tokens_per_second": 0.9976161520502241,
+            "nsp_al": 1.0253713073118866
+          }
+        },
+        "source_cluster_bootstrap_95_percent": {
+          "decode_tokens_per_second": [
+            0.9680857708919025,
+            1.0034908370917495
+          ],
+          "http_tokens_per_second": [
+            0.982983620062599,
+            1.0137230903342158
+          ]
+        },
+        "bootstrap": {
+          "draws": 2000,
+          "seed": 42,
+          "clusters": 15,
+          "unit": "canonical source; retain all prefixes and repeats together; conditional on this allocation"
+        }
+      }
+    },
+    "fold0_heldout": {
+      "new_over_old": {
+        "ratios": {
+          "decode_tokens_per_second": 1.0009116879533853,
+          "http_tokens_per_second": 1.0079614962194317,
+          "nsp_al": 1.0056012049005365
+        },
+        "per_repeat_ratios": {
+          "1": {
+            "decode_tokens_per_second": 1.0009116879533853,
+            "http_tokens_per_second": 1.0079614962194317,
+            "nsp_al": 1.0056012049005365
+          }
+        },
+        "source_cluster_bootstrap_95_percent": {
+          "decode_tokens_per_second": [
+            0.9787386373435971,
+            1.028581923378097
+          ],
+          "http_tokens_per_second": [
+            0.9985081024555126,
+            1.0137981299253946
+          ]
+        },
+        "bootstrap": {
+          "draws": 2000,
+          "seed": 42,
+          "clusters": 4,
+          "unit": "canonical source; retain all prefixes and repeats together; conditional on this allocation"
+        }
+      },
+      "new_over_dspark": {
+        "ratios": {
+          "decode_tokens_per_second": 1.0018058382057549,
+          "http_tokens_per_second": 1.0361386462417008,
+          "nsp_al": 1.0349809424340422
+        },
+        "per_repeat_ratios": {
+          "1": {
+            "decode_tokens_per_second": 1.0018058382057549,
+            "http_tokens_per_second": 1.0361386462417008,
+            "nsp_al": 1.0349809424340422
+          }
+        },
+        "source_cluster_bootstrap_95_percent": {
+          "decode_tokens_per_second": [
+            0.9870884680491764,
+            1.0275480554950098
+          ],
+          "http_tokens_per_second": [
+            1.000257167095857,
+            1.082756206045583
+          ]
+        },
+        "bootstrap": {
+          "draws": 2000,
+          "seed": 42,
+          "clusters": 4,
+          "unit": "canonical source; retain all prefixes and repeats together; conditional on this allocation"
+        }
+      },
+      "old_over_dspark": {
+        "ratios": {
+          "decode_tokens_per_second": 1.000893335808874,
+          "http_tokens_per_second": 1.0279545896623565,
+          "nsp_al": 1.0292160922146185
+        },
+        "per_repeat_ratios": {
+          "1": {
+            "decode_tokens_per_second": 1.000893335808874,
+            "http_tokens_per_second": 1.0279545896623565,
+            "nsp_al": 1.0292160922146185
+          }
+        },
+        "source_cluster_bootstrap_95_percent": {
+          "decode_tokens_per_second": [
+            0.965427340513438,
+            1.0216228717721154
+          ],
+          "http_tokens_per_second": [
+            0.9913309286331206,
+            1.0717887189541655
+          ]
+        },
+        "bootstrap": {
+          "draws": 2000,
+          "seed": 42,
+          "clusters": 4,
+          "unit": "canonical source; retain all prefixes and repeats together; conditional on this allocation"
+        }
+      }
+    }
+  }
+}

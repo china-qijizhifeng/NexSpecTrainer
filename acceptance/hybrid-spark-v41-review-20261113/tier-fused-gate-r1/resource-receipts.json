@@ -1,0 +1,26 @@
+{
+  "verified_at": "2026-11-13T22:34:48.093021+00:00",
+  "source_commit": "fd87558ef471c1ba08861124ef80a7d5e0aabcd5",
+  "managed_uuid": "70760252-a322-487c-9be8-0b451a69f1f2",
+  "run_dir": "/mnt/work/shom/training_runs/hybrid-v41-av-fused-gate-fd87558-r1",
+  "jobs": {
+    "control": {
+      "job_id": "j-1794608841-346120",
+      "phase": "Succeeded",
+      "replica_phases": [
+        "Succeeded"
+      ]
+    },
+    "gpu": {
+      "job_id": "j-1794608856-219512",
+      "phase": "Succeeded",
+      "replica_phases": [
+        "Succeeded"
+      ]
+    }
+  },
+  "all_terminal": true,
+  "managed_terminal_reconciled_at": "2026-11-13T22:29:58.826500+00:00",
+  "archive_files_verified": 25,
+  "measurement_state": "completed"
+}

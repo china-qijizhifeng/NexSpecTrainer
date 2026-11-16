@@ -1,0 +1,24 @@
+{
+  "timestamp": 1794572868.381314,
+  "jobs": {
+    "observer": {
+      "job_id": "j-1794572105-758321",
+      "phase": "Stopped",
+      "replica_phases": [
+        "Stopped"
+      ]
+    },
+    "control": {
+      "job_id": "j-1794572107-133488",
+      "phase": "Failed",
+      "replica_phases": [
+        "Failed"
+      ]
+    }
+  },
+  "gpu_created": false,
+  "all_terminal": true,
+  "receipts_collected": false,
+  "failure_stage": "platform pod sandbox network; controller never executed",
+  "evidence": "control-events-final.json"
+}

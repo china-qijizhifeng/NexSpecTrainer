@@ -1,0 +1,61 @@
+{
+  "verified_at": "2026-11-13T13:42:06.519802+00:00",
+  "source_commit": "3d5df4a47b2fc9dbc3eb62602301faea5fa9a0cb",
+  "managed_uuid": "2792f1c1-47ae-486f-a85f-dfb1616874c9",
+  "run_dir": "/mnt/work/shom/training_runs/hybrid-v41-review-av-3d5df4a-r3",
+  "jobs": {
+    "observer": {
+      "job_id": "j-1794573011-510741",
+      "name": "hybrid-v41-review-av-cost-r3-observer",
+      "phase": "Succeeded",
+      "replica_phases": [
+        "Succeeded"
+      ]
+    },
+    "control": {
+      "job_id": "j-1794573012-816605",
+      "name": "hybrid-v41-review-av-cost-r3-control",
+      "phase": "Succeeded",
+      "replica_phases": [
+        "Succeeded"
+      ]
+    },
+    "gpu": {
+      "job_id": "j-1794573035-899858",
+      "name": "hybrid-v41-review-av-2792f1c1-47ae-486f-a85f-dfb1616874c9",
+      "phase": "Failed",
+      "replica_phases": [
+        "Failed"
+      ]
+    }
+  },
+  "all_terminal": true,
+  "managed_terminal_reconciled_at": "2026-11-13T13:25:06.162335+00:00",
+  "archive": {
+    "files": 1574,
+    "bytes": 425288918,
+    "archive_bytes": 92338374,
+    "sha256": "a97f083b76a8b8bee4b679fd486d79336dd1ffa129e9d2a1c84cac2fda70a143"
+  },
+  "per_file_sha256_verified": 1573,
+  "cost_cells": 432,
+  "cost_collection_completed": true,
+  "native_load_checked": true,
+  "actual_av_completed": false,
+  "actual_av_requests": 0,
+  "failure_stage": "actual AV control reset rejected HTTP null; before warmup or measured requests",
+  "measured_table_sha256": {
+    "ctx-00000-bs1.json": "5ff7ad2fc02fa1f896956ce9ba095ad19df7e12f990ce494aefb9f211fe8379a",
+    "ctx-08192-bs1.json": "1c17f0a68e896bb0d0f2d92a1513efc1baaf6f687e8f975cd5a2f7589b5a5624",
+    "ctx-16384-bs1.json": "a379d67f39f2d7575bc95ffa8a2ed577a7083a4f546478875d931dcd7bdf9a2f",
+    "ctx-24576-bs1.json": "72d0d637ce62a95dabaaf0ea3068ef4a9537e039c85c393d89fbaf41171cc36c",
+    "ctx-32768-bs1.json": "0b2a06dabb42ea3796ca5869bd20cc45a95744cbfeaa482379e6f93f8cf79fdb",
+    "ctx-40960-bs1.json": "951c47f50ed4154bf5a97644ca7ae17871fb7d2880c2c9bfab17dc6243b87aab",
+    "ctx-49152-bs1.json": "f8b9a50ab444431af116028e84bef382ec52e6abfbdfcc228eef09ddef2f85b9",
+    "ctx-57344-bs1.json": "4276a028010c910f42b3ebd4c756c83accab4324383f8a72f8131431b732a322",
+    "ctx-65536-bs1.json": "0e127cb0b6d6ae11a124240a239e9e045cfe882c420fcf17fca2ac3d6ddcece7",
+    "equal-bin-bs1.json": "1d31c2432200e3d256f481333d6922ab92eb279fd332e591d3323dd0fb06c88c"
+  },
+  "numerical_equivalence_tested": false,
+  "baseline_speedup_measured": false
+}

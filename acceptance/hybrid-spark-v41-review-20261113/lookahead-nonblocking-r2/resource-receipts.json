@@ -1,0 +1,51 @@
+{
+  "source_commit": "89e11bd91bdfe3e601daee5251a901c1378c6d5c",
+  "run_dir": "/mnt/work/shom/training_runs/hybrid-v41-lookahead-89e11bd-r2",
+  "managed_uuid": "fbaaf8a6-e39d-469b-9c31-123830d93cae",
+  "all_terminal": true,
+  "measurement_state": "failed-during-first-measured-request",
+  "jobs": {
+    "observer": {
+      "job_id": "j-1794625076-608862",
+      "phase": "Succeeded",
+      "replicas": [
+        {
+          "Name": "j-1794625076-608862-68mqk",
+          "ReplicaIndex": "0",
+          "Phase": "Succeeded",
+          "NodeName": "lg-cmc-cpu-0184.host.lg.shzhisuan.com",
+          "EndTime": "2026-11-14T03:23:46Z"
+        }
+      ]
+    },
+    "control": {
+      "job_id": "j-1794625077-538351",
+      "phase": "Succeeded",
+      "replicas": [
+        {
+          "Name": "j-1794625077-538351-lbcv2",
+          "ReplicaIndex": "0",
+          "Phase": "Succeeded",
+          "NodeName": "lg-cmc-cpu-0178.host.lg.shzhisuan.com",
+          "EndTime": "2026-11-14T03:24:59Z"
+        }
+      ]
+    },
+    "gpu": {
+      "job_id": "j-1794625116-141250",
+      "phase": "Failed",
+      "replicas": [
+        {
+          "Name": "j-1794625116-141250-cfcd2",
+          "ReplicaIndex": "0",
+          "Phase": "Failed",
+          "NodeName": "lg-cmc-gpu-0284.host.lg.shzhisuan.com",
+          "EndTime": "2026-11-14T03:23:33Z"
+        }
+      ]
+    }
+  },
+  "receipts_sha256_verified": 111,
+  "formal_requests_completed": 0,
+  "warmup_requests_completed": 2
+}

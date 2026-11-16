@@ -1,0 +1,45 @@
+{
+  "timestamp": 1794564914.389448,
+  "jobs": {
+    "observer": {
+      "job_id": "j-1794563339-808270",
+      "phase": "Succeeded",
+      "replicas": [
+        {
+          "Name": "j-1794563339-808270-bhr72",
+          "ReplicaIndex": "0",
+          "Phase": "Succeeded",
+          "NodeName": "lg-cmc-cpu-0174.host.lg.shzhisuan.com",
+          "EndTime": "2026-11-13T10:12:55Z"
+        }
+      ]
+    },
+    "control": {
+      "job_id": "j-1794563696-492300",
+      "phase": "Succeeded",
+      "replicas": [
+        {
+          "Name": "j-1794563696-492300-6c2fm",
+          "ReplicaIndex": "0",
+          "Phase": "Succeeded",
+          "NodeName": "lg-cmc-cpu-0178.host.lg.shzhisuan.com",
+          "EndTime": "2026-11-13T10:14:02Z"
+        }
+      ]
+    },
+    "gpu": {
+      "job_id": "j-1794563718-554647",
+      "phase": "Succeeded",
+      "replicas": [
+        {
+          "Name": "j-1794563718-554647-cfcd2",
+          "ReplicaIndex": "0",
+          "Phase": "Succeeded",
+          "NodeName": "lg-cmc-gpu-0634.host.lg.shzhisuan.com",
+          "EndTime": "2026-11-13T10:12:46Z"
+        }
+      ]
+    }
+  },
+  "receipts_collected": true
+}

@@ -1,0 +1,17 @@
+{
+  "state": "passed",
+  "command": [
+    "uv", "run", "--no-project", "--python", "3.12",
+    "--with", "msgspec", "--with", "torch==2.10.0", "--with", "numpy",
+    "--with", "pytest", "--with", "requests", "--with", "click",
+    "--with", "pydantic", "--with", "pyyaml", "--with", "psutil",
+    "python", "-m", "pytest", "tests/test_nsp/test_serving_cli.py", "-q"
+  ],
+  "result": "7 passed in 6.37s",
+  "scope": "real detached CLI/HTTP/persistent receipt transport fixtures; no model quality or GPU performance claim",
+  "new_contracts": [
+    "native ignore_eos=true appears in sampling_params and request/result sampling receipts",
+    "default false leaves existing sampling request shape unchanged",
+    "OpenAI ignore_eos=true fails during nsp eval --plan before HTTP requests"
+  ]
+}
